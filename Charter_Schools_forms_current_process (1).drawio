@@ -1,0 +1,675 @@
+<mxfile host="app.diagrams.net" type="device" pages="5">
+ <diagram id="ccs-timeoff" name="Time Off Request">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+   <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="e1" value="Time Off Request – current process" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=40;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-350" width="777" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" value="The request loops between app, list, flow and supervisor." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=24;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-272" width="782" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="In the app" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="SharePoint list" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="214" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e6" value="Power Automate flow" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="428" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e7" value="Email sent" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="642" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e8" value="&lt;b&gt;The app:&lt;/b&gt; a loading screen, one form screen, a closing screen. A link with an item ID opens that item. Cancel asks to confirm first.&lt;br&gt;&lt;b&gt;The flow:&lt;/b&gt; in Dev or UAT mode every email goes to a test mailbox with a subject prefix. A failed run alerts nobody." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="880" y="-136" width="830" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="e9" value="&lt;b&gt;Requester&lt;/b&gt; opens the app to start a new request" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e10" value="Loading screen sets the supervisor: Entra manager, else Staff Supervisors list" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e11" value="Fills in dates, hours, time type and FMLA. Submit is off until required fields are set" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="352" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e12" value="&lt;b&gt;Submit&lt;/b&gt; saves the request, then shows the closing screen" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="528" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e13" value="&lt;b&gt;Time Off list (RTSA)&lt;/b&gt;&lt;br&gt;item saved" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="296" y="528" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e14" value="&lt;b&gt;Flow&lt;/b&gt; checks the list every 5 minutes. Runs only on the 4 steps in the table" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="592" y="528" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e15" value="Sets the item's next step (table, column 3)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="888" y="528" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e16" value="&lt;b&gt;Email to supervisor&lt;/b&gt; with a link to the request (Sick: both get it)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1184" y="528" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e17" value="&lt;b&gt;Supervisor&lt;/b&gt; opens the link. The app loads that request by its ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1480" y="528" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e18" value="App treats the user as supervisor if their email matches the request's" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1480" y="352" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e19" value="Sees the request read-only and adds Supervisor Comments" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1480" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e20" value="&lt;b&gt;Approve&lt;/b&gt; or &lt;b&gt;Deny&lt;/b&gt; saves the decision, then the closing screen" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1480" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e21" value="&lt;b&gt;Time Off list (RTSA)&lt;/b&gt;&lt;br&gt;item updated" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1184" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e22" value="&lt;b&gt;Same flow&lt;/b&gt; runs again and sets step Approved or Denied" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="888" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e23" value="&lt;b&gt;Email to requester:&lt;/b&gt; approved or denied, with supervisor comments" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="592" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e24" value="&lt;table border=&quot;1&quot; width=&quot;100%&quot; height=&quot;100%&quot; cellpadding=&quot;6&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;border-color:#B3B3B3;&quot;&gt;&lt;tr&gt;&lt;th align=&quot;left&quot; width=&quot;170&quot;&gt;Button&lt;/th&gt;&lt;th align=&quot;left&quot; width=&quot;330&quot;&gt;App saves: Approval / step&lt;/th&gt;&lt;th align=&quot;left&quot; width=&quot;180&quot;&gt;Flow sets step to&lt;/th&gt;&lt;th align=&quot;left&quot; width=&quot;360&quot;&gt;Flow emails&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot; width=&quot;170&quot;&gt;Submit (not Sick)&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;330&quot;&gt;Under Review / Submitted&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;180&quot;&gt;Pending Review&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;360&quot;&gt;Supervisor, with a link to the request&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot; width=&quot;170&quot;&gt;Submit (Sick)&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;330&quot;&gt;Approved / Auto-Sick&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;180&quot;&gt;Approved&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;360&quot;&gt;Supervisor and requester&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot; width=&quot;170&quot;&gt;Approve&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;330&quot;&gt;Approved / Supervisor Approved&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;180&quot;&gt;Approved&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;360&quot;&gt;Requester, with supervisor comments&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot; width=&quot;170&quot;&gt;Deny&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;330&quot;&gt;Denied / Supervisor Denied&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;180&quot;&gt;Denied&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;360&quot;&gt;Requester, with supervisor comments&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;whiteSpace=wrap;overflow=fill;fontSize=12;strokeColor=#B3B3B3;fillColor=#FFFFFF;align=left;" vertex="1" parent="1">
+     <mxGeometry x="336" y="212" width="1040" height="180" as="geometry"/>
+    </mxCell>
+    <mxCell id="e25" value="As coded: a Sick submit writes only the two status fields. The form fields are not saved with it." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="658" width="667" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="e26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e9" target="e10">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e10" target="e11">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e11" target="e12">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e12" target="e13">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e13" target="e14">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e14" target="e15">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e15" target="e16">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e16" target="e17">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e17" target="e18">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e18" target="e19">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e19" target="e20">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e20" target="e21">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e21" target="e22">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e22" target="e23">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+ <diagram id="ccs-activity" name="School Activity Form">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+   <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="e1" value="School Activity Form – current process" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=40;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-350" width="867" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" value="One save to the list; the flow emails every change." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=24;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-272" width="701" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="In the app" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="SharePoint list" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="214" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e6" value="Power Automate flow" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="428" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e7" value="Email sent" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="642" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e8" value="&lt;b&gt;The app:&lt;/b&gt; a loading screen, one form screen, a closing screen. A link with an item ID opens that item. Cancel asks to confirm first.&lt;br&gt;&lt;b&gt;The flow:&lt;/b&gt; in Dev or UAT mode every email goes to a test mailbox with a subject prefix. A failed run alerts nobody." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="880" y="-136" width="830" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="e9" value="&lt;b&gt;User&lt;/b&gt; opens the app: new entry, or a link with an item ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e10" value="Loading screen loads that item, or starts a blank one" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="296" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e11" value="Picks School, Activity Date, School Years and &lt;b&gt;Why are you here&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="592" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e12" value="Each purpose opens its section: Status Update, School-Related Visit" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="888" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e13" value="&lt;b&gt;Save&lt;/b&gt; (off until valid): one write with the base fields and the open sections" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1184" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e14" value="Closing screen: &quot;Your changes have been saved&quot;, plus a New Activity Log button" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1480" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e15" value="&lt;b&gt;School Activity Log list&lt;/b&gt;&lt;br&gt;item created or changed" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1184" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e16" value="&lt;b&gt;Flow&lt;/b&gt; checks the list every 5 minutes. Runs on every create and every edit" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="888" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e17" value="Builds the email: details, plus the section for each chosen purpose" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="592" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e18" value="&lt;b&gt;Always:&lt;/b&gt; email to the default recipient" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="296" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e19" value="&lt;b&gt;If category is Compliance or Governance:&lt;/b&gt; second email, details and status only" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="296" y="352" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e9" target="e10">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e10" target="e11">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e11" target="e12">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e12" target="e13">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e13" target="e14">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e13" target="e15">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e15" target="e16">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e16" target="e17">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e17" target="e18">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e17" target="e19">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+ <diagram id="ccs-chronology" name="School Chronology Form">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+   <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="e1" value="School Chronology Form – current process" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=40;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-350" width="912" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" value="One save; the flow emails, but fails without links." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=24;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-272" width="701" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="In the app" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="SharePoint list" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="214" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e6" value="Power Automate flow" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="428" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e7" value="Email sent" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="642" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e8" value="&lt;b&gt;The app:&lt;/b&gt; a loading screen, one form screen, a closing screen. A link with an item ID opens that item. Cancel asks to confirm first.&lt;br&gt;&lt;b&gt;The flow:&lt;/b&gt; in Dev or UAT mode every email goes to a test mailbox with a subject prefix. A failed run alerts nobody." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="880" y="-136" width="830" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="e9" value="&lt;b&gt;User&lt;/b&gt; opens the app: new entry, or a link with an item ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e10" value="Loads that item, or a blank one, and splits its saved links into a list" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="296" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e11" value="Fills in School, Activity Date, School Years, Category and Body" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="592" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e12" value="Adds links one at a time with the plus icon; the bin removes one" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="888" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e13" value="&lt;b&gt;Save&lt;/b&gt; (off until valid): one write. Links are joined into one text with ;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1184" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e14" value="Closing screen: &quot;Your changes have been saved&quot;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1480" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e15" value="&lt;b&gt;School Chronology Log list&lt;/b&gt;&lt;br&gt;item created or changed" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1184" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e16" value="&lt;b&gt;Flow&lt;/b&gt; checks the list every 5 minutes. Runs on every create and every edit" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="888" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e17" value="Splits the Links text on ; to build the list of links" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="592" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e18" value="&lt;b&gt;Email to the default recipient:&lt;/b&gt; details, body and links" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="296" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e19" value="&lt;b&gt;No links:&lt;/b&gt; the split step fails. Run ends Failed, no email (2 runs seen)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="592" y="352" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e9" target="e10">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e10" target="e11">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e11" target="e12">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e12" target="e13">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e13" target="e14">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e13" target="e15">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e15" target="e16">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e16" target="e17">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e17" target="e18">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e17" target="e19">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+ <diagram id="ccs-insurance" name="Insurance Certificate Review">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+   <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="e1" value="Insurance Certificate Review – current process" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=40;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-350" width="1046" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" value="One save to one list; no flow, no email." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=24;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-272" width="553" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="In the app" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="SharePoint list" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="214" y="-132" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e6" value="&lt;b&gt;The app:&lt;/b&gt; a loading screen, one form screen, a closing screen. A link with an item ID opens that item. Cancel asks to confirm first." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="880" y="-136" width="830" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e7" value="&lt;b&gt;User&lt;/b&gt; opens the app: new review, or a link with an item ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e8" value="Loading screen loads that item, or starts a blank one" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="296" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e9" value="Fills in School, Review Date and six policies: expiry, carrier, agent" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="592" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e10" value="Answers the certificate questions; due date; questions or concerns" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="888" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e11" value="&lt;b&gt;Save&lt;/b&gt; is always on: nothing checks required fields. One write to the list" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1184" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e12" value="Closing screen: &quot;Your changes have been saved&quot;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1480" y="0" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e13" value="&lt;b&gt;Academy Insurance list&lt;/b&gt;&lt;br&gt;item created or changed" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="1184" y="176" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e14" value="No flow: nothing runs after the save." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=24;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="212" width="513" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e7" target="e8">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e8" target="e9">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e9" target="e10">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e10" target="e11">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e11" target="e12">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e11" target="e13">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+ <diagram id="ccs-all" name="All four forms">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+   <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="e8" value="Time Off Request" style="swimlane;whiteSpace=wrap;html=1;startSize=32;fontSize=16;fontStyle=1;align=left;spacingLeft=10;fillColor=#EEEEEE;strokeColor=#B3B3B3;swimlaneFillColor=#FAFAFA;rounded=1;arcSize=2;collapsible=0;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-32" width="1760" height="762" as="geometry"/>
+    </mxCell>
+    <mxCell id="e9" value="Insurance Certificate Review" style="swimlane;whiteSpace=wrap;html=1;startSize=32;fontSize=16;fontStyle=1;align=left;spacingLeft=10;fillColor=#EEEEEE;strokeColor=#B3B3B3;swimlaneFillColor=#FAFAFA;rounded=1;arcSize=2;collapsible=0;" vertex="1" parent="1">
+     <mxGeometry x="0" y="782" width="1760" height="368" as="geometry"/>
+    </mxCell>
+    <mxCell id="e10" value="School Activity Form" style="swimlane;whiteSpace=wrap;html=1;startSize=32;fontSize=16;fontStyle=1;align=left;spacingLeft=10;fillColor=#EEEEEE;strokeColor=#B3B3B3;swimlaneFillColor=#FAFAFA;rounded=1;arcSize=2;collapsible=0;" vertex="1" parent="1">
+     <mxGeometry x="1856" y="-32" width="1760" height="544" as="geometry"/>
+    </mxCell>
+    <mxCell id="e11" value="School Chronology Form" style="swimlane;whiteSpace=wrap;html=1;startSize=32;fontSize=16;fontStyle=1;align=left;spacingLeft=10;fillColor=#EEEEEE;strokeColor=#B3B3B3;swimlaneFillColor=#FAFAFA;rounded=1;arcSize=2;collapsible=0;" vertex="1" parent="1">
+     <mxGeometry x="1856" y="564" width="1760" height="544" as="geometry"/>
+    </mxCell>
+    <mxCell id="e1" value="How the four custom forms work today" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=40;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-290" width="822" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" value="Each app saves to one list; three trigger email flows." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=24;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-212" width="741" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3" value="In the app" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="0" y="-150" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="SharePoint list" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="214" y="-150" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="Power Automate flow" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="428" y="-150" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e6" value="Email sent" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="1">
+     <mxGeometry x="642" y="-150" width="190" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e7" value="&lt;b&gt;All four apps:&lt;/b&gt; a loading screen, one form screen, a closing screen. A link with an item ID opens that item. Cancel asks to confirm first.&lt;br&gt;&lt;b&gt;All three flows:&lt;/b&gt; in Dev or UAT mode every email goes to a test mailbox with a subject prefix. A failed run alerts nobody." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+     <mxGeometry x="900" y="-152" width="1500" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e12" value="&lt;b&gt;Requester&lt;/b&gt; opens the app to start a new request" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="24" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e13" value="Loading screen sets the supervisor: Entra manager, else Staff Supervisors list" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="24" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e14" value="Fills in dates, hours, time type and FMLA. Submit is off until required fields are set" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="24" y="408" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e15" value="&lt;b&gt;Submit&lt;/b&gt; saves the request, then shows the closing screen" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="24" y="584" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e16" value="&lt;b&gt;Time Off list (RTSA)&lt;/b&gt;&lt;br&gt;item saved" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="320" y="584" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e17" value="&lt;b&gt;Flow&lt;/b&gt; checks the list every 5 minutes. Runs only on the 4 steps in the table" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="616" y="584" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e18" value="Sets the item's next step (table, column 3)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="912" y="584" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e19" value="&lt;b&gt;Email to supervisor&lt;/b&gt; with a link to the request (Sick: both get it)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="1208" y="584" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e20" value="&lt;b&gt;Supervisor&lt;/b&gt; opens the link. The app loads that request by its ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="1504" y="584" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e21" value="App treats the user as supervisor if their email matches the request's" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="1504" y="408" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e22" value="Sees the request read-only and adds Supervisor Comments" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="1504" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e23" value="&lt;b&gt;Approve&lt;/b&gt; or &lt;b&gt;Deny&lt;/b&gt; saves the decision, then the closing screen" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="1504" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e24" value="&lt;b&gt;Time Off list (RTSA)&lt;/b&gt;&lt;br&gt;item updated" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="1208" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e25" value="&lt;b&gt;Same flow&lt;/b&gt; runs again and sets step Approved or Denied" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="912" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e26" value="&lt;b&gt;Email to requester:&lt;/b&gt; approved or denied, with supervisor comments" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="e8">
+     <mxGeometry x="616" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e27" value="&lt;table border=&quot;1&quot; width=&quot;100%&quot; height=&quot;100%&quot; cellpadding=&quot;6&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;border-color:#B3B3B3;&quot;&gt;&lt;tr&gt;&lt;th align=&quot;left&quot; width=&quot;170&quot;&gt;Button&lt;/th&gt;&lt;th align=&quot;left&quot; width=&quot;330&quot;&gt;App saves: Approval / step&lt;/th&gt;&lt;th align=&quot;left&quot; width=&quot;180&quot;&gt;Flow sets step to&lt;/th&gt;&lt;th align=&quot;left&quot; width=&quot;360&quot;&gt;Flow emails&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot; width=&quot;170&quot;&gt;Submit (not Sick)&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;330&quot;&gt;Under Review / Submitted&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;180&quot;&gt;Pending Review&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;360&quot;&gt;Supervisor, with a link to the request&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot; width=&quot;170&quot;&gt;Submit (Sick)&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;330&quot;&gt;Approved / Auto-Sick&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;180&quot;&gt;Approved&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;360&quot;&gt;Supervisor and requester&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot; width=&quot;170&quot;&gt;Approve&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;330&quot;&gt;Approved / Supervisor Approved&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;180&quot;&gt;Approved&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;360&quot;&gt;Requester, with supervisor comments&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot; width=&quot;170&quot;&gt;Deny&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;330&quot;&gt;Denied / Supervisor Denied&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;180&quot;&gt;Denied&lt;/td&gt;&lt;td align=&quot;left&quot; width=&quot;360&quot;&gt;Requester, with supervisor comments&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;whiteSpace=wrap;overflow=fill;fontSize=12;strokeColor=#B3B3B3;fillColor=#FFFFFF;align=left;" vertex="1" parent="e8">
+     <mxGeometry x="360" y="268" width="1040" height="180" as="geometry"/>
+    </mxCell>
+    <mxCell id="e28" value="As coded: a Sick submit writes only the two status fields. The form fields are not saved with it." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="e8">
+     <mxGeometry x="24" y="714" width="667" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="e29" value="&lt;b&gt;User&lt;/b&gt; opens the app: new entry, or a link with an item ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="24" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e30" value="Loading screen loads that item, or starts a blank one" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="320" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e31" value="Picks School, Activity Date, School Years and &lt;b&gt;Why are you here&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="616" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e32" value="Each purpose opens its section: Status Update, School-Related Visit" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="912" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e33" value="&lt;b&gt;Save&lt;/b&gt; (off until valid): one write with the base fields and the open sections" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="1208" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e34" value="Closing screen: &quot;Your changes have been saved&quot;, plus a New Activity Log button" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="1504" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e35" value="&lt;b&gt;School Activity Log list&lt;/b&gt;&lt;br&gt;item created or changed" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="1208" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e36" value="&lt;b&gt;Flow&lt;/b&gt; checks the list every 5 minutes. Runs on every create and every edit" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="912" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e37" value="Builds the email: details, plus the section for each chosen purpose" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="616" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e38" value="&lt;b&gt;Always:&lt;/b&gt; email to the default recipient" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="320" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e39" value="&lt;b&gt;If category is Compliance or Governance:&lt;/b&gt; second email, details and status only" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="e10">
+     <mxGeometry x="320" y="408" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e40" value="&lt;b&gt;User&lt;/b&gt; opens the app: new entry, or a link with an item ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="24" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e41" value="Loads that item, or a blank one, and splits its saved links into a list" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="320" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e42" value="Fills in School, Activity Date, School Years, Category and Body" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="616" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e43" value="Adds links one at a time with the plus icon; the bin removes one" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="912" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e44" value="&lt;b&gt;Save&lt;/b&gt; (off until valid): one write. Links are joined into one text with ;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="1208" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e45" value="Closing screen: &quot;Your changes have been saved&quot;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="1504" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e46" value="&lt;b&gt;School Chronology Log list&lt;/b&gt;&lt;br&gt;item created or changed" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="1208" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e47" value="&lt;b&gt;Flow&lt;/b&gt; checks the list every 5 minutes. Runs on every create and every edit" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="912" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e48" value="Splits the Links text on ; to build the list of links" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="616" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e49" value="&lt;b&gt;Email to the default recipient:&lt;/b&gt; details, body and links" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="320" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e50" value="&lt;b&gt;No links:&lt;/b&gt; the split step fails. Run ends Failed, no email (2 runs seen)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;spacing=8;" vertex="1" parent="e11">
+     <mxGeometry x="616" y="408" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e51" value="&lt;b&gt;User&lt;/b&gt; opens the app: new review, or a link with an item ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e9">
+     <mxGeometry x="24" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e52" value="Loading screen loads that item, or starts a blank one" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e9">
+     <mxGeometry x="320" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e53" value="Fills in School, Review Date and six policies: expiry, carrier, agent" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e9">
+     <mxGeometry x="616" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e54" value="Answers the certificate questions; due date; questions or concerns" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e9">
+     <mxGeometry x="912" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e55" value="&lt;b&gt;Save&lt;/b&gt; is always on: nothing checks required fields. One write to the list" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e9">
+     <mxGeometry x="1208" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e56" value="Closing screen: &quot;Your changes have been saved&quot;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;spacing=8;" vertex="1" parent="e9">
+     <mxGeometry x="1504" y="56" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e57" value="&lt;b&gt;Academy Insurance list&lt;/b&gt;&lt;br&gt;item created or changed" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;spacing=8;" vertex="1" parent="e9">
+     <mxGeometry x="1208" y="232" width="232" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="e58" value="No flow: nothing runs after the save." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=24;strokeColor=none;fillColor=none;" vertex="1" parent="e9">
+     <mxGeometry x="24" y="268" width="513" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e12" target="e13">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e13" target="e14">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e14" target="e15">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e15" target="e16">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e16" target="e17">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e17" target="e18">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e65" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e18" target="e19">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e19" target="e20">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e67" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e20" target="e21">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e68" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e21" target="e22">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e69" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e22" target="e23">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e23" target="e24">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e71" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e24" target="e25">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e72" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e25" target="e26">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e73" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e29" target="e30">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e74" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e30" target="e31">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e75" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e31" target="e32">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e76" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e32" target="e33">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e77" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e33" target="e34">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e78" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e33" target="e35">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e79" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e35" target="e36">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e36" target="e37">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e81" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e37" target="e38">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e82" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e37" target="e39">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e83" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e40" target="e41">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e84" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e41" target="e42">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e85" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e42" target="e43">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e86" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e43" target="e44">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e87" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e44" target="e45">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e88" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e44" target="e46">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e89" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e46" target="e47">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e90" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e47" target="e48">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e91" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e48" target="e49">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e92" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e48" target="e50">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e93" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e51" target="e52">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e94" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e52" target="e53">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e95" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e53" target="e54">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e96" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e54" target="e55">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e97" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e55" target="e56">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e98" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="e55" target="e57">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+</mxfile>
