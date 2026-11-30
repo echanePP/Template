@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charter Schools Forms Mock-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a strip of mock-up controls on top, then the app drawn inside a device frame
+   (desktop or phone width). Everything inside .app uses the
+   theme tokens below, named after the conventions file (gblTheme / gblHex). */
+:root{
+  --primary:#6A0032; --primary-deep:#4F0026; --primary-soft:#F6E9EE; --primary-ink:#6A0032; --on-primary:#FFFFFF;
+  --accent:#FFC82E; --accent-line:#D9BBC6; --accent-soft:#FFF4D1;
+  --ink:#241A1E; --muted:#6B5F64; --faint:#978B90;
+  --paper:#F6F3F4; --surface:#FFFFFF; --soft:#FBF9FA; --line:#E6DDE1;
+  --ok:#2E7A4D; --ok-soft:#E5F2EA; --warn:#8A5200; --warn-soft:#FBEFD9;
+  --alert:#B3261E; --alert-soft:#FBE6E4; --sky:#2C5FC4; --sky-soft:#E6EDFA;
+  --scrim:rgba(26,13,19,.5); --stage:#E7E0E3; --shadow:0 18px 50px rgba(36,26,30,.22);
+  --font:"Segoe UI","Open Sans",Arial,sans-serif;
+  --ctl-h:40px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --primary:#B8456E; --primary-deep:#963257; --primary-soft:#3A1C28; --primary-ink:#F2A9C4; --on-primary:#FFFFFF;
+    --accent:#FFC82E; --accent-line:#5E3A49; --accent-soft:#3A2E0E;
+    --ink:#F4EDEF; --muted:#B9ADB2; --faint:#877B80;
+    --paper:#140F11; --surface:#1F181B; --soft:#1A1316; --line:#382D32;
+    --ok:#62C28E; --ok-soft:#163224; --warn:#E3A650; --warn-soft:#382811;
+    --alert:#F27F75; --alert-soft:#3C1917; --sky:#86A9F2; --sky-soft:#1A253D;
+    --scrim:rgba(0,0,0,.6); --stage:#0B0809; --shadow:0 18px 50px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --primary:#B8456E; --primary-deep:#963257; --primary-soft:#3A1C28; --primary-ink:#F2A9C4; --on-primary:#FFFFFF;
+  --accent:#FFC82E; --accent-line:#5E3A49; --accent-soft:#3A2E0E;
+  --ink:#F4EDEF; --muted:#B9ADB2; --faint:#877B80;
+  --paper:#140F11; --surface:#1F181B; --soft:#1A1316; --line:#382D32;
+  --ok:#62C28E; --ok-soft:#163224; --warn:#E3A650; --warn-soft:#382811;
+  --alert:#F27F75; --alert-soft:#3C1917; --sky:#86A9F2; --sky-soft:#1A253D;
+  --scrim:rgba(0,0,0,.6); --stage:#0B0809; --shadow:0 18px 50px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--stage);color:var(--ink);font:14px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+svg{display:block}
+[hidden]{display:none!important}
+
+/* ---------- mock-up controls (not part of the app) ---------- */
+.mk-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.mk-id{display:flex;flex-direction:column;margin-right:auto;min-width:200px}
+.mk-id b{font-size:15px}
+.mk-id span{font-size:12px;color:var(--muted)}
+.mk-group{display:flex;flex-direction:column;gap:4px}
+.mk-group > span{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;background:var(--soft);padding:2px;gap:2px}
+.seg button{height:30px;padding:0 11px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--primary-ink);box-shadow:0 0 0 1px var(--accent-line)}
+.mk-stage{display:grid;grid-template-columns:minmax(0,1fr);padding:20px;align-items:start;max-width:1240px;margin:0 auto}
+.mk-stage.phone{grid-template-columns:minmax(0,430px);justify-content:center}
+.device{height:clamp(560px,calc(100vh - 150px),860px);border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.mk-stage.phone .device{width:100%;max-width:400px;margin:0 auto;border-radius:26px;border:6px solid var(--ink)}
+
+/* ---------- the app ---------- */
+.app{position:relative;display:flex;flex-direction:column;height:100%;background:var(--paper);container-type:inline-size;container-name:app;overflow:hidden}
+.top{flex:none;height:59px;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:3px solid var(--accent)}
+.top .tt{display:flex;flex-direction:column;min-width:0;margin-right:auto}
+.top .tt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .tt span{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver{height:22px;padding:0 9px;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap}
+.app-body{flex:1;overflow-y:auto;padding:20px}
+.col{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.card > h3{margin:0;font-size:15px;display:flex;align-items:center;gap:10px}
+.card > h3 small{font-weight:400;color:var(--muted);font-size:12.5px}
+.hero{flex-direction:row;align-items:center;gap:14px}
+.hero .tile{flex:none;width:52px;height:52px;border-radius:14px;background:var(--primary-soft);display:grid;place-items:center}
+.hero .ht{display:flex;flex-direction:column;min-width:0;margin-right:auto}
+.hero .ht b{font-size:17px}
+.hero .ht span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.span2{grid-column:1/-1}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld > label,.fld > .lbl{font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:18px}
+.req{color:var(--alert)}
+.opt{font-weight:400;color:var(--faint)}
+.hint{font-size:12px;color:var(--faint)}
+.msg{font-size:12px;color:var(--alert);display:flex;gap:5px;align-items:center}
+.ctl{height:var(--ctl-h);width:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 12px;min-width:0}
+textarea.ctl{height:auto;min-height:92px;padding:10px 12px;resize:vertical;line-height:1.45}
+.ctl::placeholder{color:var(--faint)}
+.ctl.ro{background:var(--soft);color:var(--muted);display:flex;align-items:center;gap:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lblrow{display:flex;align-items:center;gap:8px}
+.lblrow .lbl{margin-right:auto}
+.link{background:none;border:0;padding:0;color:var(--primary-ink);font-weight:600;font-size:12.5px;display:inline-flex;gap:5px;align-items:center;text-decoration:underline;text-underline-offset:2px}
+.btn{height:var(--ctl-h);padding:0 16px;border-radius:8px;font-weight:600;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn.primary:hover:not(:disabled){background:var(--primary-deep)}
+.btn.outline{background:transparent;border-color:var(--accent-line);color:var(--primary-ink)}
+.btn.outline:hover{background:var(--primary-soft)}
+.btn.deny{background:transparent;border-color:var(--alert);color:var(--alert)}
+.btn.sm{height:32px;padding:0 11px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:11px;border:1px solid var(--line);font-size:12px;font-weight:600;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.alert{background:var(--alert-soft);color:var(--alert)} .pill.sky{background:var(--sky-soft);color:var(--sky)}
+.pill.pri{background:var(--primary-soft);color:var(--primary-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:34px;padding:0 13px;border-radius:17px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--accent-line);color:var(--primary-ink);font-weight:600}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13px}
+.note.ok{background:var(--ok-soft);color:var(--ok)} .note.sky{background:var(--sky-soft);color:var(--sky)} .note.warn{background:var(--warn-soft);color:var(--warn)}
+.note svg{flex:none;margin-top:1px}
+/* drawn toggle */
+.tgl{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;text-align:left;color:var(--ink);min-height:36px;width:100%}
+.tgl .tx{display:flex;flex-direction:column}
+.tgl .tx small{color:var(--muted);font-size:12px}
+/* purpose cards */
+.purposes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.purpose{display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-align:left;color:var(--ink)}
+.purpose[aria-pressed="true"]{border-color:var(--accent-line);background:var(--primary-soft)}
+.purpose b{display:block}
+.purpose small{color:var(--muted)}
+.reveal{animation:reveal .28s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* picker */
+.pick{position:relative}
+.pick-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.pick-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-btn .ph{color:var(--faint)}
+.pick-pop{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column;gap:6px}
+.pick-pop ul{list-style:none;margin:0;padding:0;max-height:190px;overflow:auto}
+.pick-pop li{padding:8px 10px;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.pick-pop li:hover,.pick-pop li.on{background:var(--primary-soft);color:var(--primary-ink)}
+.pick-pop li small{color:var(--faint)}
+/* timeline */
+.tl{display:flex;align-items:flex-start}
+.tl .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:12.5px;color:var(--muted);text-align:center}
+.tl .st:not(:first-child)::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:2px;background:var(--line);z-index:0}
+.tl .st.done:not(:first-child)::before,.tl .st.now:not(:first-child)::before{background:var(--ok)}
+.tl .st.bad:not(:first-child)::before{background:var(--alert)}
+.tl .st svg{position:relative;z-index:1;background:var(--surface);border-radius:50%}
+.tl .st.now,.tl .st.done{color:var(--ink);font-weight:600}
+.tl .st.bad{color:var(--alert);font-weight:600}
+/* summary rows (approver view) */
+.sum{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;font-size:13.5px}
+.sum dt{color:var(--muted)} .sum dd{margin:0;font-weight:600}
+/* insurance */
+.pol{display:grid;grid-template-columns:150px 150px minmax(0,1fr) minmax(0,1fr) 124px;gap:10px;align-items:center}
+.pol.head{font-size:12px;font-weight:600;color:var(--muted)}
+.pol .nm{font-weight:600}
+.pf{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pf > span{display:none;font-size:12px;font-weight:600;color:var(--muted)}
+.lnk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 40px;gap:8px;align-items:start}
+.icon-btn{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted)}
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+/* footer */
+.foot{flex:none;min-height:68px;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.need{margin-right:auto;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;min-width:0;max-width:60%}
+.need b{color:var(--ink)}
+.need.ready{color:var(--ok)}
+/* bars */
+.bar{position:absolute;left:16px;right:16px;top:71px;z-index:40;border-radius:12px;border:1px solid var(--line);padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow);animation:reveal .25s ease-out}
+.bar.err{background:var(--alert-soft);color:var(--alert)} .bar.good{background:var(--ok-soft);color:var(--ok)}
+.bar span{margin-right:auto;font-weight:600}
+/* overlays */
+.ovl{position:absolute;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ovl.busy{z-index:60}
+.mcard{width:min(460px,100%);max-height:100%;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px;display:flex;flex-direction:column;gap:12px;animation:reveal .22s ease-out}
+.mcard.wide{width:min(680px,100%)}
+.mhead{display:flex;gap:12px;align-items:center}
+.mhead .tile{flex:none;width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary-ink);display:grid;place-items:center}
+.mhead .tile.alert{background:var(--alert-soft);color:var(--alert)}
+.mhead .mt{display:flex;flex-direction:column;margin-right:auto}
+.mhead .mt b{font-size:16px} .mhead .mt span{font-size:12.5px;color:var(--muted)}
+.mfoot{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.card.is-done{align-items:center;text-align:center;padding:30px 24px}
+.card.is-done h2{margin:0;font-size:20px;text-wrap:balance}
+.card.is-done p{margin:0;color:var(--muted);max-width:46ch}
+/* phone width inside the app (conventions: cIs1Up) */
+@container app (max-width: 699px){
+  .app-body{padding:14px}
+  .card{padding:16px}
+  .grid,.purposes{grid-template-columns:minmax(0,1fr)}
+  .hero .pill{display:none}
+  .top .ver{display:none}
+  .pol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px;border:1px solid var(--line);border-radius:12px}
+  .pol.head{display:none}
+  .pol .nm{grid-column:1;grid-row:1;align-self:center}
+  .pol .pillc{grid-column:2;grid-row:1;justify-self:end}
+  .pol .pf.d{grid-column:1/-1}
+  .pf > span{display:block}
+  .lnk{grid-template-columns:minmax(0,1fr) 40px}
+  .lnk .u{grid-column:1/2}
+  .lnk .icon-btn{grid-row:1;grid-column:2}
+  .foot{padding:10px 14px}
+  .need{max-width:100%;flex-basis:100%}
+  .foot .btn{flex:1}
+  .sum{grid-template-columns:minmax(0,1fr)} .sum dt{margin-top:4px}
+  .tl .st{font-size:11.5px}
+  .bar{left:10px;right:10px}
+}
+@media (prefers-reduced-motion: reduce){.reveal,.bar,.mcard{animation:none}}
+</style>
+</head>
+<body>
+<header class="mk-bar" id="mk"></header>
+<main class="mk-stage" id="stage">
+  <div class="device"><div class="app" id="app"></div></div>
+</main>
+
+<script>
+(function(){
+"use strict";
+var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function pad(n){return (n<10?"0":"")+n;}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d);}
+function nice(isoStr){if(!isoStr)return "";var p=isoStr.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});}
+function niceTime(t){if(!t)return "";var p=t.split(":");var h=+p[0];return ((h+11)%12+1)+":"+p[1]+" "+(h<12?"AM":"PM");}
+
+/* ---------------- sample data (clearly not real people or schools) ---------------- */
+var ME={n:"Staff member 1"};
+var PEOPLE=[{n:"Staff member 1",sup:"Supervisor 1",d:"Charter Operations"},{n:"Staff member 2",sup:"Supervisor 2",d:"School Performance"},{n:"Staff member 3",sup:"Supervisor 1",d:"Finance"},{n:"Staff member 4",sup:"Supervisor 2",d:"Compliance"}];
+var SCHOOLS=["Lakeshore Academy","Old Mission Academy","Pinecrest Academy","Riverbend Charter Academy","Summit Preparatory Academy","Three Rivers Academy"];
+var YEARS=["2026-2027","2025-2026","2024-2025"];
+var TIME_TYPES=["Vacation","Sick","Personal","Funeral Leave"];
+var FMLA_TYPES=["Continuous","Intermittent"];
+var CATEGORIES=["Academic","Compliance","Finance","Governance"];
+var VISIT_TYPES=["Board Meeting","Classroom Observation","Leadership Meeting","Other"];
+var CHR_CATEGORIES=["Board","Contract","Correspondence","Site Visit"];
+var POLICIES=["Property","General Liability","Automobile","Workers Compensation","School Leaders","Employee Dishonesty"];
+var QUESTIONS=[
+  ["psa","Does the certificate show the PSA as the insured?"],
+  ["cmuAdd","Does the certificate indicate CMU as an additional insured?","For General Liability, Automobile and School Leaders coverages"],
+  ["mins","Does the certificate indicate that the following minimums are being met?"],
+  ["holder","Does the certificate show CMU as the Certificate Holder?"],
+  ["copy","Does the Center have a copy of the latest Insurance Policies?"]
+];
+var FORMS={
+  "time-off":{t:"Time Off Request",k:"tor"},
+  "activity":{t:"School Activity Form",k:"act"},
+  "chronology":{t:"School Chronology Form",k:"chr"},
+  "insurance":{t:"Insurance Certificate Review",k:"ins"}
+};
+
+function fresh(){
+  return {
+    tor:{requester:ME.n,supervisor:"Supervisor 1",startDate:addDays(7),startTime:"08:00",endDate:addDays(7),endTime:"17:00",hours:"8",hoursAuto:true,type:"Vacation",fmla:false,fmlaType:"",relationship:"",comments:"",supComments:""},
+    act:{school:"",date:iso(new Date()),year:YEARS[0],pStatus:false,pVisit:false,cats:[],body:"",site:false,rep:ME.n,persons:"",vtype:"",vlen:"",travel:"",loc:"",comments:""},
+    chr:{school:"",date:iso(new Date()),year:YEARS[0],cat:"",body:"",links:[]},
+    ins:{school:"Lakeshore Academy",review:iso(new Date()),
+      pol:[{e:addDays(212),c:"Carrier A",a:"Agency A"},{e:addDays(212),c:"Carrier A",a:"Agency A"},{e:addDays(38),c:"Carrier B",a:"Agency A"},{e:addDays(-12),c:"Carrier C",a:"Agency B"},{e:"",c:"",a:""},{e:addDays(150),c:"Carrier A",a:"Agency A"}],
+      psa:true,cmuAdd:true,mins:false,holder:true,copy:false,multi:"",updated:false,due:"",concerns:""}
+  };
+}
+var S={form:"time-off",role:"requester",size:"desktop",fail:false,view:"form",done:null,modal:null,busy:null,err:null,good:null,open:null,justTgl:null,q:""};
+var D=fresh();
+
+/* ---------------- icons ---------------- */
+function ic(name,size){
+  var p={
+    lock:"<rect x='5' y='11' width='14' height='9' rx='2'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/>",
+    chev:"<path d='M6 9l6 6 6-6'/>",
+    search:"<circle cx='11' cy='11' r='6'/><path d='M20 20l-4-4'/>",
+    plus:"<path d='M12 5v14M5 12h14'/>",
+    trash:"<path d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/>",
+    expand:"<path d='M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5'/>",
+    info:"<circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.5'/>",
+    alert:"<path d='M12 3l10 18H2z'/><path d='M12 10v5M12 18v.5'/>",
+    check:"<path d='M5 12.5l4.5 4.5L19 7.5'/>",
+    link:"<path d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1'/><path d='M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/>",
+    leave:"<path d='M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9'/>",
+    user:"<circle cx='12' cy='8' r='4'/><path d='M4 20c1.5-4 14.500-4 16 0'/>"
+  }[name];
+  size=size||16;
+  return "<svg width='"+size+"' height='"+size+"' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"+p+"</svg>";
+}
+/* SMIL helper: with reduced motion the drawing is simply shown finished. */
+function an(s){return RM?"":s;}
+function drawn(len,dur,begin){return RM?"":" stroke-dasharray='"+len+"' stroke-dashoffset='"+len+"'><animate attributeName='stroke-dashoffset' from='"+len+"' to='0' dur='"+dur+"s' begin='"+(begin||0)+"s' fill='freeze'/";}
+
+/* ---------------- art (every animation is SMIL, as the app's Image controls need) ---------------- */
+function brandArt(){return "<svg width='30' height='30' viewBox='0 0 30 30' aria-hidden='true'><rect width='30' height='30' rx='8' fill='#fff' fill-opacity='.16'/><path d='M7 12.500l8-4 8 4-8 4z M10 14.500v4c1.500 1.600 8.500 1.600 10 0v-4 M23 12.500v5' fill='none' stroke='#fff' stroke-width='1.700' stroke-linecap='round' stroke-linejoin='round'/></svg>";}
+function heroArt(form){
+  var s="style='stroke:var(--primary)' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'";
+  var loop=function(len,dur,begin,total){return RM?"":" stroke-dasharray='"+len+"'><animate attributeName='stroke-dashoffset' values='"+len+";0;0;"+len+"' keyTimes='0;"+(dur/total).toFixed(2)+";0.9;1' dur='"+total+"s' begin='"+begin+"s' repeatCount='indefinite'/";};
+  var b="<svg width='34' height='34' viewBox='0 0 34 34' aria-hidden='true'>";
+  if(form==="time-off") return b+"<rect x='5' y='7' width='24' height='22' rx='4' "+s+"/><path d='M5 13h24M11 4v6M23 4v6' "+s+"/><path d='M11.500 21l4 4 7-8' style='stroke:var(--ok)' fill='none' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'"+loop(20,0.6,0.3,4)+"></path></svg>";
+  if(form==="activity") return b+"<rect x='7' y='6' width='20' height='24' rx='3' "+s+"/><path d='M13 4h8v4h-8z' "+s+"/><path d='M11.500 14h11' "+s+loop(11,0.4,0.2,4.500)+"></path><path d='M11.500 19h11' "+s+loop(11,0.4,0.6,4.500)+"></path><path d='M11.500 24h7' "+s+loop(7,0.4,1,4.500)+"></path></svg>";
+  if(form==="chronology"){
+    var dot=function(y,begin){return "<circle cx='10' cy='"+y+"' r='3' style='fill:var(--primary)'>"+an("<animate attributeName='r' values='3;4.600;3' dur='2.400s' begin='"+begin+"s' repeatCount='indefinite'/>")+"</circle>";};
+    return b+"<path d='M10 6v22' style='stroke:var(--accent-line)' stroke-width='2' stroke-linecap='round'/>"+dot(8,0)+dot(17,0.8)+dot(26,1.6)+"<path d='M17 8h11M17 17h8M17 26h10' "+s+"/></svg>";
+  }
+  return b+"<path d='M17 4l11 4v8c0 7-4.500 11.500-11 14-6.500-2.500-11-7-11-14V8z' "+s+"/><path d='M12 17l4 4 7-8' style='stroke:var(--ok)' fill='none' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'"+loop(18,0.6,0.3,4)+"></path></svg>";
+}
+function toggleArt(on,id){
+  var move=(S.justTgl===id&&!RM)?"<animate attributeName='cx' from='"+(on?13:31)+"' to='"+(on?31:13)+"' dur='0.18s' fill='freeze'/>":"";
+  return "<svg width='44' height='26' viewBox='0 0 44 26' aria-hidden='true'><rect x='1' y='1' width='42' height='24' rx='12' style='fill:"+(on?"var(--primary)":"var(--line)")+"'/><circle cx='"+(on?31:13)+"' cy='13' r='9' style='fill:var(--surface)'>"+move+"</circle>"+(on?"<path d='M27.500 13l2.400 2.400 4.600-5' fill='none' style='stroke:var(--primary)' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/>":"")+"</svg>";
+}
+function busyArt(b){
+  /* A form being filled in, line by line, then stamped; beside it the three save steps tick off in turn.
+     One loop is T seconds. Each step owns an equal slice of the first 2.4s. */
+  var T=2.8, F="font-family='Segoe UI,Open Sans,Arial,sans-serif'";
+  function k(t){return (t/T).toFixed(3);}
+  var lines=[83,94,105].map(function(y,j){
+    var st=0.1+j*0.45;
+    return "<path d='M56 "+y+"h36' fill='none' style='stroke:var(--line)' stroke-width='3' stroke-linecap='round'/>"
+      +"<path d='M56 "+y+"h36' fill='none' style='stroke:var(--primary)' stroke-width='3' stroke-linecap='round' stroke-dasharray='36' stroke-dashoffset='"+(RM?0:36)+"'>"
+      +an("<animate attributeName='stroke-dashoffset' values='36;36;0;0;36' keyTimes='0;"+k(st)+";"+k(st+0.4)+";0.93;1' dur='"+T+"s' repeatCount='indefinite'/>")+"</path>";
+  }).join("");
+  var seal=RM?"":"<g opacity='0'><animate attributeName='opacity' values='0;0;1;1;0' keyTimes='0;0.7;0.72;0.95;1' dur='"+T+"s' repeatCount='indefinite'/>"
+    +"<circle cx='98' cy='124' r='12' style='fill:var(--ok)'><animate attributeName='r' values='0;0;15;12;12' keyTimes='0;0.7;0.78;0.84;1' dur='"+T+"s' repeatCount='indefinite'/></circle>"
+    +"<path d='M92.500 124.500l4 4 7-8' fill='none' stroke='#fff' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/></g>";
+  var steps=b.steps.map(function(t,i){
+    var y=88+i*26, a=k(i*0.8), e=k((i+1)*0.8);
+    var win=i===0?"values='1;0' keyTimes='0;"+e+"'":"values='0;1;0' keyTimes='0;"+a+";"+e+"'";
+    return "<circle cx='152' cy='"+y+"' r='6' fill='none' style='stroke:var(--line)' stroke-width='2'/>"
+      /* this step is running: a dot that pulses */
+      +"<circle cx='152' cy='"+y+"' r='4' style='fill:var(--primary)' opacity='"+(RM&&i===0?1:0)+"'>"+an("<animate attributeName='opacity' calcMode='discrete' "+win+" dur='"+T+"s' repeatCount='indefinite'/><animate attributeName='r' values='3;5.500;3' dur='0.8s' repeatCount='indefinite'/>")+"</circle>"
+      /* this step is finished: a tick */
+      +"<g opacity='0'>"+an("<animate attributeName='opacity' calcMode='discrete' values='0;1' keyTimes='0;"+e+"' dur='"+T+"s' repeatCount='indefinite'/>")+"<circle cx='152' cy='"+y+"' r='7.500' style='fill:var(--ok)'/><path d='M"+(148.500)+" "+(y+0.5)+"l2.500 2.500 4.500-5' fill='none' stroke='#fff' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/></g>"
+      +"<text x='168' y='"+(y+4.5)+"' font-size='12.500' style='fill:var(--ink)' opacity='"+(RM||i===0?1:0.5)+"'>"+(i===0?"":an("<animate attributeName='opacity' calcMode='discrete' values='0.5;1' keyTimes='0;"+a+"' dur='"+T+"s' repeatCount='indefinite'/>"))+esc(t)+"</text>";
+  }).join("");
+  return "<svg viewBox='0 0 360 190' width='360' style='max-width:100%;height:auto' role='img' aria-label='"+esc(b.title)+"' "+F+">"
+  +"<rect x='6' y='6' width='348' height='178' rx='22' style='fill:var(--surface);stroke:var(--line)'/>"
+  +"<rect x='22' y='33' width='104' height='124' rx='20' style='fill:var(--primary-soft)'/>"
+  +"<g>"+an("<animateTransform attributeName='transform' type='translate' values='0 0;0 -3;0 0' dur='"+T+"s' repeatCount='indefinite'/>")
+  +"<rect x='48' y='57' width='52' height='70' rx='6' style='fill:var(--surface);stroke:var(--primary)' stroke-width='2'/>"
+  +"<path d='M56 70h18' fill='none' style='stroke:var(--accent)' stroke-width='4' stroke-linecap='round'/>"+lines+seal+"</g>"
+  +"<text x='144' y='58' font-size='16' font-weight='700' style='fill:var(--ink)'>"+esc(b.title)+"</text>"+steps+"</svg>";
+}
+function doneArt(kind){
+  var col=kind==="deny"?"var(--alert)":kind==="cancel"?"var(--muted)":"var(--ok)";
+  var soft=kind==="deny"?"var(--alert-soft)":kind==="cancel"?"var(--soft)":"var(--ok-soft)";
+  var mark=kind==="deny"||kind==="cancel"?"M36 36l24 24M60 36L36 60":"M33 49l10 10 20-22";
+  return "<svg width='96' height='96' viewBox='0 0 96 96' aria-hidden='true'><circle cx='48' cy='48' r='44' style='fill:"+soft+"'/>"
+  +"<circle cx='48' cy='48' r='34' fill='none' style='stroke:"+col+"' stroke-width='4'"+drawn(214,0.7,0)+"></circle>"
+  +"<path d='"+mark+"' fill='none' style='stroke:"+col+"' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'"+drawn(70,0.4,0.5)+"></path></svg>";
+}
+function chainArt(){
+  return "<svg width='56' height='40' viewBox='0 0 56 40' aria-hidden='true'><g fill='none' stroke-width='3' stroke-linecap='round'><rect x='6' y='12' width='24' height='16' rx='8' style='stroke:var(--accent-line)'>"+an("<animate attributeName='x' values='6;9;6' dur='2.600s' repeatCount='indefinite'/>")+"</rect><rect x='26' y='12' width='24' height='16' rx='8' style='stroke:var(--primary)'>"+an("<animate attributeName='x' values='26;23;26' dur='2.600s' repeatCount='indefinite'/>")+"</rect></g></svg>";
+}
+function stepDot(state){
+  if(state==="done") return "<svg width='28' height='28' viewBox='0 0 28 28' aria-hidden='true'><circle cx='14' cy='14' r='11' style='fill:var(--ok)'/><path d='M9 14.500l3.500 3.500 6.500-7' fill='none' stroke='#fff' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'"+drawn(16,0.35,0.15)+"></path></svg>";
+  if(state==="bad") return "<svg width='28' height='28' viewBox='0 0 28 28' aria-hidden='true'><circle cx='14' cy='14' r='11' style='fill:var(--alert)'/><path d='M10 10l8 8M18 10l-8 8' fill='none' stroke='#fff' stroke-width='2.200' stroke-linecap='round'/></svg>";
+  if(state==="now") return "<svg width='28' height='28' viewBox='0 0 28 28' aria-hidden='true'><circle cx='14' cy='14' r='6' fill='none' style='stroke:var(--ok)' stroke-width='2' opacity='.5'>"+an("<animate attributeName='r' values='6;13;6' dur='2s' repeatCount='indefinite'/><animate attributeName='opacity' values='.6;0;.6' dur='2s' repeatCount='indefinite'/>")+"</circle><circle cx='14' cy='14' r='9' style='fill:var(--surface);stroke:var(--ok)' stroke-width='3'/></svg>";
+  return "<svg width='28' height='28' viewBox='0 0 28 28' aria-hidden='true'><circle cx='14' cy='14' r='9' style='fill:var(--surface);stroke:var(--line)' stroke-width='2'/></svg>";
+}
+function timeline(status){
+  /* status: Draft | Under Review | Approved | Denied */
+  var last=status==="Denied"?"Denied":"Approved";
+  var steps=["Draft","Under Review",last];
+  var idx=status==="Draft"?0:status==="Under Review"?1:2;
+  return "<div class='tl' role='img' aria-label='Status: "+esc(status)+"'>"+steps.map(function(s,i){
+    var st=i<idx?"done":i===idx?(idx===2?(status==="Denied"?"bad":"done"):"now"):"todo";
+    return "<div class='st "+st+"'>"+stepDot(st)+"<span>"+s+"</span></div>";
+  }).join("")+"</div>";
+}
+
+/* ---------------- small builders ---------------- */
+function fld(label,control,o){
+  o=o||{};
+  return "<div class='fld"+(o.span?" span2":"")+"'>"+(o.raw?label:"<label"+(o.id?" for='"+o.id+"'":"")+">"+esc(label)+(o.req?" <span class='req' aria-hidden='true'>*</span>":"")+(o.opt?" <span class='opt'>optional</span>":"")+"</label>")+control+(o.hint?"<div class='hint'>"+o.hint+"</div>":"")+(o.msg?"<div class='msg'>"+ic("alert",13)+esc(o.msg)+"</div>":"")+"</div>";
+}
+function input(bind,type,o){
+  o=o||{};var id=bind.replace(".","-");var v=get(bind);
+  return "<input class='ctl' id='"+id+"' type='"+(type||"text")+"' data-bind='"+bind+"' value='"+esc(v)+"'"+(o.ph?" placeholder='"+esc(o.ph)+"'":"")+(o.step?" step='"+o.step+"'":"")+(o.min!=null?" min='"+o.min+"'":"")+(o.mode?" inputmode='"+o.mode+"'":"")+">";
+}
+function area(bind,ph){var id=bind.replace(".","-");return "<textarea class='ctl' id='"+id+"' data-bind='"+bind+"' placeholder='"+esc(ph||"")+"'>"+esc(get(bind))+"</textarea>";}
+function longText(label,bind,o){
+  o=o||{};var id=bind.replace(".","-");
+  var head="<div class='lblrow'><label class='lbl' for='"+id+"' style='font-size:12.500px;font-weight:600;color:var(--muted)'>"+esc(label)+(o.req?" <span class='req' aria-hidden='true'>*</span>":"")+(o.opt?" <span class='opt'>optional</span>":"")+"</label><button type='button' class='link' data-act='expand' data-bind='"+bind+"' data-label='"+esc(label)+"'>"+ic("expand",13)+"Expand</button></div>";
+  return fld(head,area(bind,o.ph),{span:true,raw:true,hint:o.hint});
+}
+function select(bind,options,ph){
+  var id=bind.replace(".","-");var v=get(bind);
+  return "<select class='ctl' id='"+id+"' data-bind='"+bind+"' data-render='1'><option value=''>"+esc(ph||"Choose")+"</option>"+options.map(function(o){return "<option"+(o===v?" selected":"")+">"+esc(o)+"</option>";}).join("")+"</select>";
+}
+function picker(bind,options,ph,searchPh){
+  var id=bind.replace(".","-");var v=get(bind);var open=S.open===bind;
+  var h="<div class='pick' data-pick='"+bind+"'><button type='button' class='ctl pick-btn' id='"+id+"' data-act='pick' data-bind='"+bind+"' aria-haspopup='listbox' aria-expanded='"+open+"'><span class='"+(v?"":"ph")+"'>"+esc(v||ph)+"</span>"+ic("chev",16)+"</button>";
+  if(open){
+    h+="<div class='pick-pop'><input class='ctl' id='pick-q' type='search' placeholder='"+esc(searchPh||"Type to search")+"' aria-label='Search' autocomplete='off'><ul role='listbox' id='pick-list'>"+pickItems(bind,options,"")+"</ul></div>";
+  }
+  return h+"</div>";
+}
+function pickItems(bind,options,q){
+  var v=get(bind);q=(q||"").toLowerCase();
+  var f=options.filter(function(o){var n=typeof o==="string"?o:o.n;return n.toLowerCase().indexOf(q)>=0;});
+  if(!f.length) return "<li style='cursor:default;color:var(--faint)'>No match</li>";
+  return f.map(function(o){var n=typeof o==="string"?o:o.n;var sub=typeof o==="string"?"":o.d;return "<li role='option' tabindex='0' data-act='pickset' data-bind='"+bind+"' data-val='"+esc(n)+"' class='"+(n===v?"on":"")+"'><span>"+esc(n)+"</span>"+(sub?"<small>"+esc(sub)+"</small>":"")+"</li>";}).join("");
+}
+function toggle(bind,label,sub){
+  var id=bind.replace(".","-");var on=!!get(bind);
+  return "<button type='button' class='tgl' id='"+id+"' role='switch' aria-checked='"+on+"' data-act='toggle' data-bind='"+bind+"'>"+toggleArt(on,bind)+"<span class='tx'><span>"+esc(label)+"</span>"+(sub?"<small>"+esc(sub)+"</small>":"")+"</span></button>";
+}
+function chipsOne(bind,options){var v=get(bind);return "<div class='chips' role='group'>"+options.map(function(o){return "<button type='button' class='chip' aria-pressed='"+(o===v)+"' data-act='one' data-bind='"+bind+"' data-val='"+esc(o)+"'>"+(o===v?ic("check",14):"")+esc(o)+"</button>";}).join("")+"</div>";}
+function chipsMany(bind,options){var v=get(bind);return "<div class='chips' role='group'>"+options.map(function(o){var on=v.indexOf(o)>=0;return "<button type='button' class='chip' aria-pressed='"+on+"' data-act='many' data-bind='"+bind+"' data-val='"+esc(o)+"'>"+(on?ic("check",14):"")+esc(o)+"</button>";}).join("")+"</div>";}
+function get(bind){var p=bind.split(".");var o=D[p[0]];for(var i=1;i<p.length;i++)o=o[p[i]];return o;}
+function set(bind,val){var p=bind.split(".");var o=D[p[0]];for(var i=1;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val;}
+
+/* ---------------- business rules shown in the mock-up ---------------- */
+function calcHours(t){
+  if(!t.startDate||!t.endDate||!t.startTime||!t.endTime) return "";
+  var a=new Date(t.startDate+"T"+t.startTime), b=new Date(t.endDate+"T"+t.endTime);
+  if(!(b>a)) return "";
+  if(t.startDate===t.endDate){var h=(b-a)/36e5; if(h>5)h-=1; return String(Math.min(8,Math.round(h*4)/4));}
+  var d=new Date(t.startDate+"T00:00"), e=new Date(t.endDate+"T00:00"), n=0;
+  while(d<=e){var w=d.getDay(); if(w!==0&&w!==6)n++; d.setDate(d.getDate()+1);}
+  return String(n*8);
+}
+function daysTo(isoStr){var p=isoStr.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);var t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5);}
+function expPill(e){
+  if(!e) return "<span class='pill'>No date yet</span>";
+  var n=daysTo(e);
+  if(n<0) return "<span class='pill alert'>Expired</span>";
+  if(n<=60) return "<span class='pill warn'>Expires in "+n+" days</span>";
+  return "<span class='pill ok'>Current</span>";
+}
+function validUrl(u){return /^https:\/\/[^\s.]+\.[^\s]+$/i.test(u||"");}
+function needs(){
+  var n=[];
+  if(S.form==="time-off"){
+    var t=D.tor;
+    if(S.role==="supervisor") return n;
+    if(!t.requester)n.push("Requester");
+    if(!t.supervisor)n.push("Supervisor");
+    if(!t.startDate||!t.startTime)n.push("Start");
+    if(!t.endDate||!t.endTime)n.push("End");
+    else if(t.startDate&&t.startTime&&!(new Date(t.endDate+"T"+t.endTime)>new Date(t.startDate+"T"+t.startTime)))n.push("End must be after the start");
+    if(!(parseFloat(t.hours)>0))n.push("Total hours above zero");
+    if(!t.type)n.push("Time type");
+    if(t.fmla&&!t.fmlaType)n.push("FMLA type");
+    if(t.type==="Funeral Leave"&&!t.relationship.trim())n.push("Relationship");
+  } else if(S.form==="activity"){
+    var a=D.act;
+    if(!a.school)n.push("School"); if(!a.date)n.push("Activity date"); if(!a.year)n.push("School year");
+    if(!a.pStatus&&!a.pVisit)n.push("At least one purpose");
+    if(a.pStatus){ if(!a.cats.length)n.push("Category"); if(!a.body.trim())n.push("Status body"); }
+    if(a.pVisit){ if(!a.rep)n.push("Center representative"); if(!a.persons.trim())n.push("Person(s) met"); if(!a.vtype)n.push("Visit type"); if(!(parseFloat(a.vlen)>0))n.push("Visit length"); if(a.travel===""||!(parseFloat(a.travel)>=0))n.push("Travel time"); if(!a.loc.trim())n.push("Meeting location"); }
+  } else if(S.form==="chronology"){
+    var c=D.chr;
+    if(!c.school)n.push("School"); if(!c.date)n.push("Activity date"); if(!c.year)n.push("School year"); if(!c.cat)n.push("Category"); if(!c.body.trim())n.push("Body");
+    if(c.links.some(function(l){return !validUrl(l.url);}))n.push("A web address for every link");
+  } else {
+    var s=D.ins;
+    if(!s.school)n.push("School"); if(!s.review)n.push("Review date");
+    var miss=s.pol.filter(function(p){return !p.e;}).length; if(miss)n.push(miss+" expiration date"+(miss>1?"s":""));
+    if(!s.multi)n.push("The multiple-locations answer");
+    if(s.updated&&!s.due)n.push("Insurance policy due date");
+  }
+  return n;
+}
+
+/* ---------------- forms ---------------- */
+function hero(title,sub,pill){return "<section class='card hero'><div class='tile'>"+heroArt(S.form)+"</div><div class='ht'><b>"+esc(title)+"</b><span>"+esc(sub)+"</span></div>"+pill+"</section>";}
+
+function formTimeOff(){
+  var t=D.tor;
+  if(S.role==="supervisor") return approverView();
+  var admin=S.role==="admin";
+  var who=admin
+    ? fld("Requester",picker("tor.requester",PEOPLE,"Choose a person","Search staff by name"),{id:"tor-requester",req:true,hint:"You are an administrator, so you can submit for someone else."})
+    : fld("Requester","<div class='ctl ro' id='tor-requester'>"+ic("lock",15)+"<span>"+esc(t.requester)+"</span></div>",{hint:"Only administrators can submit for someone else."});
+  var sup=fld("Supervisor","<div class='ctl ro'>"+ic("user",15)+"<span>"+esc(t.supervisor||"Not found")+"</span></div>",{hint:"Taken from the Staff Supervisors list for "+esc(t.requester||"the requester")+"."});
+  var sick=t.type==="Sick";
+  var h=hero("New time off request","Fill in the three sections, then submit.","<span class='pill'>Draft</span>");
+  h+="<section class='card'>"+timeline("Draft")+"</section>";
+  h+="<section class='card'><h3>Who</h3><div class='grid'>"+who+sup+"</div></section>";
+  h+="<section class='card'><h3>When</h3><div class='grid'>"
+    +fld("Start","<div class='pair'>"+input("tor.startDate","date")+input("tor.startTime","time",{step:900})+"</div>",{id:"tor-startDate",req:true})
+    +fld("End","<div class='pair'>"+input("tor.endDate","date")+input("tor.endTime","time",{step:900})+"</div>",{id:"tor-endDate",req:true})
+    +fld("Total hours",input("tor.hours","number",{step:0.25,min:0,mode:"decimal"}),{id:"tor-hours",req:true,hint:"<span id='hours-hint'>"+hoursHint()+"</span>"})
+    +"</div></section>";
+  h+="<section class='card'><h3>What</h3>"
+    +fld("Time type",chipsOne("tor.type",TIME_TYPES),{req:true})
+    +(sick?"<div class='note ok reveal'>"+ic("check",16)+"<span>Sick time is approved automatically. You and "+esc(t.supervisor)+" both get an email.</span></div>":"")
+    +(t.type==="Funeral Leave"?"<div class='reveal'>"+fld("Relationship",input("tor.relationship","text",{ph:"For example, grandparent"}),{id:"tor-relationship",req:true})+"</div>":"")
+    +toggle("tor.fmla","This is FMLA leave")
+    +(t.fmla?"<div class='reveal'>"+fld("FMLA type",chipsOne("tor.fmlaType",FMLA_TYPES),{req:true})+"</div>":"")
+    +longText("Employee comments","tor.comments",{opt:true,ph:"Anything your supervisor should know"})
+    +"</section>";
+  return h;
+}
+function hoursHint(){return D.tor.hoursAuto?"Worked out from your dates at 8 hours a day. Change it if that is wrong.":"You changed this. <button type='button' class='link' data-act='rehours'>Work it out again</button>";}
+function approverView(){
+  var h=hero("Time off request from Staff member 2","Waiting for your decision.","<span class='pill sky'>Under Review</span>");
+  h+="<section class='card'>"+timeline("Under Review")+"</section>";
+  h+="<section class='card'><h3>The request</h3><dl class='sum'>"
+    +"<dt>Requester</dt><dd>Staff member 2</dd><dt>Start</dt><dd>"+nice(addDays(10))+", 8:00 AM</dd><dt>End</dt><dd>"+nice(addDays(11))+", 5:00 PM</dd>"
+    +"<dt>Total hours</dt><dd>16</dd><dt>Time type</dt><dd>Vacation</dd><dt>FMLA</dt><dd>No</dd><dt>Employee comments</dt><dd style='font-weight:400'>Family visiting from out of state. Board packet review is covered by a colleague.</dd></dl></section>";
+  h+="<section class='card'><h3>Your decision</h3>"+longText("Supervisor comments","tor.supComments",{opt:true,ph:"Shown to the requester in the email they receive",hint:"A comment is needed to deny a request."})+"</section>";
+  return h;
+}
+function formActivity(){
+  var a=D.act;
+  var h=hero("New activity entry","Record a status update, a school-related visit, or both.","<span class='pill'>New</span>");
+  h+="<section class='card'><h3>School</h3><div class='grid'>"
+    +fld("School",picker("act.school",SCHOOLS,"Choose a school","Search schools"),{id:"act-school",req:true,span:true})
+    +fld("Activity date",input("act.date","date"),{id:"act-date",req:true})
+    +fld("School year",select("act.year",YEARS),{id:"act-year",req:true,hint:"Starts on the current school year."})
+    +"</div></section>";
+  h+="<section class='card'><h3>Why are you here? <small>Pick one or both</small></h3><div class='purposes'>"
+    +"<button type='button' class='purpose' aria-pressed='"+a.pStatus+"' data-act='toggle' data-bind='act.pStatus' id='act-pStatus'>"+toggleArt(a.pStatus,"act.pStatus")+"<span><b>Status Update</b><small>A note on the school's standing</small></span></button>"
+    +"<button type='button' class='purpose' aria-pressed='"+a.pVisit+"' data-act='toggle' data-bind='act.pVisit' id='act-pVisit'>"+toggleArt(a.pVisit,"act.pVisit")+"<span><b>School-Related Visit</b><small>A meeting or visit you attended</small></span></button>"
+    +"</div></section>";
+  if(a.pStatus){
+    var comp=a.cats.indexOf("Compliance")>=0||a.cats.indexOf("Governance")>=0;
+    h+="<section class='card "+(S.justTgl==="act.pStatus"?"reveal":"")+"'><h3>Status Update</h3>"
+      +fld("Category",chipsMany("act.cats",CATEGORIES),{req:true,hint:"Choose every category that applies."})
+      +(comp?"<div class='note sky reveal'>"+ic("info",16)+"<span>A copy of this update also goes to the compliance and governance mailbox.</span></div>":"")
+      +longText("Body","act.body",{req:true,ph:"What changed, and what happens next"})
+      +"</section>";
+  }
+  if(a.pVisit){
+    h+="<section class='card "+(S.justTgl==="act.pVisit"?"reveal":"")+"'><h3>School-Related Visit</h3>"
+      +toggle("act.site","Site visit","Turn on only if the visit took place on-site at the school facilities")
+      +"<div class='grid'>"
+      +fld("Center representative",picker("act.rep",PEOPLE,"Choose a person","Search staff by name"),{id:"act-rep",req:true,hint:"Starts as you. Change it if you are entering for someone else."})
+      +fld("<div class='lblrow'><label class='lbl' for='act-vtype' style='font-size:12.500px;font-weight:600;color:var(--muted)'>Visit type <span class='req' aria-hidden='true'>*</span></label><button type='button' class='link' data-act='defs'>"+ic("info",13)+"Definitions</button></div>",select("act.vtype",VISIT_TYPES),{raw:true})
+      +fld("Person(s) met",input("act.persons","text",{ph:"Names and roles"}),{id:"act-persons",req:true,span:true})
+      +fld("Visit length (hours)",input("act.vlen","number",{step:0.25,min:0,mode:"decimal"}),{id:"act-vlen",req:true,hint:"Time spent at the visit only. Leave out travel."})
+      +fld("Travel time (hours)",input("act.travel","number",{step:0.25,min:0,mode:"decimal"}),{id:"act-travel",req:true,hint:"Total travel, to and from. Leave out the visit itself."})
+      +fld("Meeting location",input("act.loc","text",{ph:"Where you met"}),{id:"act-loc",req:true,span:true})
+      +"</div>"
+      +longText("Purpose / additional comments","act.comments",{opt:true})
+      +"</section>";
+  }
+  return h;
+}
+function formChronology(){
+  var c=D.chr;
+  var h=hero("New chronology entry","One dated note on a school, with any supporting links.","<span class='pill'>New</span>");
+  h+="<section class='card'><h3>Entry</h3><div class='grid'>"
+    +fld("School",picker("chr.school",SCHOOLS,"Choose a school","Search schools"),{id:"chr-school",req:true,span:true})
+    +fld("Activity date",input("chr.date","date"),{id:"chr-date",req:true})
+    +fld("School year",select("chr.year",YEARS),{id:"chr-year",req:true})
+    +fld("Category",chipsOne("chr.cat",CHR_CATEGORIES),{req:true,span:true})
+    +"</div>"+longText("Body","chr.body",{req:true,ph:"What happened"})+"</section>";
+  h+="<section class='card'><h3>Links <small>optional</small></h3>";
+  if(!c.links.length){
+    h+="<div class='empty'>"+chainArt()+"<span>No links yet. Add one to point at a document or page.</span></div>";
+  } else {
+    h+=c.links.map(function(l,i){
+      var bad=l.url&&!validUrl(l.url);
+      return "<div class='lnk'>"+"<input class='ctl' aria-label='Link label "+(i+1)+"' placeholder='Label, for example Board minutes' data-bind='chr.links."+i+".label' value='"+esc(l.label)+"'>"
+        +"<div class='fld u'><input class='ctl' type='url' aria-label='Web address "+(i+1)+"' placeholder='https://' data-bind='chr.links."+i+".url' data-linkidx='"+i+"' value='"+esc(l.url)+"'><div class='msg' id='lmsg-"+i+"'"+(bad?"":" hidden")+">"+ic("alert",13)+"Enter a full web address that starts with https://</div></div>"
+        +"<button type='button' class='icon-btn' data-act='dellink' data-i='"+i+"' aria-label='Remove link "+(i+1)+"'>"+ic("trash",16)+"</button></div>";
+    }).join("");
+  }
+  h+="<div><button type='button' class='btn outline sm' data-act='addlink' id='chr-addlink'>"+ic("plus",14)+"Add a link</button></div></section>";
+  return h;
+}
+function formInsurance(){
+  var s=D.ins;
+  var h=hero("Insurance certificate review",s.school?"Reviewing "+s.school+".":"Choose a school to begin.","<span class='pill pri'>Reviewed by the signed-in user</span>");
+  h+="<section class='card'><h3>Review</h3><div class='grid'>"
+    +fld("School",picker("ins.school",SCHOOLS,"Choose a school","Search schools"),{id:"ins-school",req:true})
+    +fld("Review date",input("ins.review","date"),{id:"ins-review",req:true})
+    +"</div></section>";
+  h+="<section class='card'><h3>Policies <small>Six coverages, one row each</small></h3><div class='pol head'><span>Coverage</span><span>Expiration date <span class='req' aria-hidden='true'>*</span></span><span>Carrier</span><span>Agent</span><span>Status</span></div>";
+  h+=POLICIES.map(function(p,i){
+    return "<div class='pol'><span class='nm'>"+p+"</span>"
+      +"<label class='pf d'><span>Expiration date <span class='req' aria-hidden='true'>*</span></span><input class='ctl' type='date' aria-label='"+p+" expiration date' data-bind='ins.pol."+i+".e' data-pol='"+i+"' value='"+esc(s.pol[i].e)+"'></label>"
+      +"<label class='pf'><span>Carrier</span><input class='ctl' aria-label='"+p+" carrier' placeholder='Carrier' data-bind='ins.pol."+i+".c' value='"+esc(s.pol[i].c)+"'></label>"
+      +"<label class='pf'><span>Agent</span><input class='ctl' aria-label='"+p+" agent' placeholder='Agent' data-bind='ins.pol."+i+".a' value='"+esc(s.pol[i].a)+"'></label>"
+      +"<span class='pillc' id='pp-"+i+"'>"+expPill(s.pol[i].e)+"</span></div>";
+  }).join("")+"</section>";
+  h+="<section class='card'><h3>The certificate</h3>"
+    +QUESTIONS.map(function(q){return toggle("ins."+q[0],q[1],q[2]);}).join("")
+    +fld("If the PSA has more than one location, are all locations listed on the certificate?",chipsOne("ins.multi",["Yes","No","Not Applicable"]),{req:true})
+    +"</section>";
+  h+="<section class='card'><h3>Follow-up</h3>"+toggle("ins.updated","Updated insurance policies are required")
+    +(s.updated?"<div class='reveal grid'>"+fld("Insurance policy due date",input("ins.due","date"),{id:"ins-due",req:true})+"</div>":"")
+    +longText("Questions or concerns that should be reviewed","ins.concerns",{opt:true})+"</section>";
+  return h;
+}
+
+/* ---------------- shell ---------------- */
+function topbar(){return "<div class='top'>"+brandArt()+"<div class='tt'><b>Center for Charter Schools</b><span>"+FORMS[S.form].t+"</span></div><span class='ver'>Mock-up</span><svg width='32' height='32' viewBox='0 0 32 32' role='img' aria-label='Signed-in user'><circle cx='16' cy='16' r='15.500' fill='#fff' fill-opacity='.18' stroke='#fff' stroke-opacity='.35'/><circle cx='16' cy='13' r='4.200' fill='none' stroke='#fff' stroke-width='1.700'/><path d='M8.500 24c1.300-5 13.700-5 15 0' fill='none' stroke='#fff' stroke-width='1.700' stroke-linecap='round'/></svg></div>";}
+function footer(){
+  if(S.form==="time-off"&&S.role==="supervisor"){
+    return "<div class='foot'><div class='need'>"+ic("info",15)+"<span>The requester is emailed as soon as you decide.</span></div><button type='button' class='btn deny' data-act='deny'>Deny</button><button type='button' class='btn primary' data-act='approve'>Approve</button></div>";
+  }
+  var extra=S.form==="activity"?"<button type='button' class='btn outline' data-act='savenew' data-save='1'>Save &amp; New</button>":"";
+  var label=S.form==="time-off"?"Submit":"Save";
+  return "<div class='foot'><div class='need' id='need'></div><button type='button' class='btn outline' data-act='cancel'>Cancel</button>"+extra+"<button type='button' class='btn primary' data-act='save' data-save='1'>"+label+"</button></div>";
+}
+function refreshNeed(){
+  var el=document.getElementById("need"); if(!el) return;
+  var n=needs();
+  el.className="need"+(n.length?"":" ready");
+  el.innerHTML=n.length?ic("info",15)+"<span><b>Still needed:</b> "+esc(n.join(", "))+"</span>":ic("check",15)+"<span>Everything needed is filled in.</span>";
+  var btns=document.querySelectorAll("#app [data-save]");
+  for(var i=0;i<btns.length;i++){btns[i].disabled=!!n.length;btns[i].title=n.length?"Still needed: "+n.join(", "):"";}
+  var sb=document.querySelector("#app [data-act='save']");
+  if(sb&&S.form==="time-off") sb.textContent=D.tor.type==="Sick"?"Submit (approved automatically)":"Submit";
+}
+function doneView(){
+  var d=S.done;
+  var h="<div class='col'><section class='card is-done'>"+doneArt(d.kind)+"<h2>"+esc(d.title)+"</h2><p>"+esc(d.text)+"</p>";
+  if(d.status) h+="<div style='width:100%;max-width:520px;padding-top:6px'>"+timeline(d.status)+"</div>";
+  h+="<div class='row' style='justify-content:center;padding-top:6px'>"+(d.again?"<button type='button' class='btn primary' data-act='again'>"+esc(d.again)+"</button>":"")+(d.again?"":"<button type='button' class='btn outline' data-act='again'>Back to the form</button>")+"</div></section></div>";
+  return h;
+}
+function overlays(){
+  var h="";
+  if(S.good) h+="<div class='bar good' role='status'>"+ic("check",18)+"<span>"+esc(S.good)+"</span><button type='button' class='btn outline sm' data-act='closegood'>Dismiss</button></div>";
+  if(S.err) h+="<div class='bar err' role='alert'>"+ic("alert",18)+"<span>"+esc(S.err)+"</span><button type='button' class='btn outline sm' data-act='retry'>Try again</button><button type='button' class='btn outline sm' data-act='closeerr'>Dismiss</button></div>";
+  if(S.modal) h+="<div class='ovl'>"+modalHTML()+"</div>";
+  if(S.busy) h+="<div class='ovl busy' role='status' aria-live='polite'>"+busyArt(S.busy)+"</div>";
+  return h;
+}
+function modalHTML(){
+  var m=S.modal;
+  if(m.kind==="cancel") return "<div class='mcard' role='dialog' aria-modal='true' aria-labelledby='mt'><div class='mhead'><div class='tile'>"+ic("leave",22)+"</div><div class='mt'><b id='mt'>Leave without saving?</b><span>What you typed on this form will be lost.</span></div></div><div class='mfoot'><button type='button' class='btn outline' data-act='closemodal' id='m-first'>Keep editing</button><button type='button' class='btn primary' data-act='leave'>Leave</button></div></div>";
+  if(m.kind==="deny"){
+    var ok=D.tor.supComments.trim().length>0;
+    return "<div class='mcard' role='dialog' aria-modal='true' aria-labelledby='mt'><div class='mhead'><div class='tile alert'>"+ic("alert",22)+"</div><div class='mt'><b id='mt'>Deny this request?</b><span>Staff member 2, 16 hours of Vacation</span></div><span class='pill sky'>Under Review</span></div>"
+      +fld("Reason shown to the requester","<textarea class='ctl' id='m-first' data-bind='tor.supComments' data-modal='deny' placeholder='Why the request is denied'>"+esc(D.tor.supComments)+"</textarea>",{id:"m-first",req:true})
+      +"<div class='mfoot'><button type='button' class='btn outline' data-act='closemodal'>Cancel</button><button type='button' class='btn deny' data-act='denygo' id='deny-go'"+(ok?"":" disabled title='Add a reason first'")+">Deny request</button></div></div>";
+  }
+  if(m.kind==="expand") return "<div class='mcard wide' role='dialog' aria-modal='true' aria-labelledby='mt'><div class='mhead'><div class='tile'>"+ic("expand",22)+"</div><div class='mt'><b id='mt'>"+esc(m.label)+"</b><span>More room to write. Nothing is saved until you save the form.</span></div></div><textarea class='ctl' id='m-first' style='min-height:300px' data-bind='"+m.bind+"'>"+esc(get(m.bind))+"</textarea><div class='mfoot'><button type='button' class='btn primary' data-act='closemodal'>Done</button></div></div>";
+  if(m.kind==="defs") return "<div class='mcard' role='dialog' aria-modal='true' aria-labelledby='mt'><div class='mhead'><div class='tile'>"+ic("info",22)+"</div><div class='mt'><b id='mt'>Visit type definitions</b><span>In the app this opens the Center's definitions page.</span></div></div><p style='margin:0;color:var(--muted)'>The link on today's form goes nowhere. The real address is needed from the Center.</p><div class='mfoot'><button type='button' class='btn primary' data-act='closemodal' id='m-first'>Close</button></div></div>";
+  return "";
+}
+function formHTML(){return S.form==="time-off"?formTimeOff():S.form==="activity"?formActivity():S.form==="chronology"?formChronology():formInsurance();}
+
+function render(focusId){
+  var app=document.getElementById("app");
+  var body=document.getElementById("body");
+  var top=body?body.scrollTop:0;
+  var act=focusId||(document.activeElement&&document.activeElement.id);
+  app.innerHTML=topbar()+"<div class='app-body' id='body'>"+(S.view==="done"?doneView():"<div class='col'>"+formHTML()+"</div>")+"</div>"+(S.view==="form"?footer():"")+overlays();
+  document.getElementById("body").scrollTop=top;
+  refreshNeed();
+  if(S.open){var q=document.getElementById("pick-q"); if(q) q.focus();}
+  else if(S.modal){var f=document.getElementById("m-first"); if(f) f.focus();}
+  else if(act){var el=document.getElementById(act); if(el&&el.focus) el.focus({preventScroll:true});}
+  S.justTgl=null;
+}
+
+/* ---------------- mock-up controls and notes ---------------- */
+function seg(group,items,current){return "<div class='seg' role='group'>"+items.map(function(it){return "<button type='button' data-mk='"+group+"' data-val='"+it[0]+"' aria-pressed='"+(it[0]===current)+"'>"+it[1]+"</button>";}).join("")+"</div>";}
+function renderMk(){
+  var dark=isDark();
+  var h="<div class='mk-id'><b>Forms mock-up</b><span>Not the live app. Sample data, no real names. Nothing is saved.</span></div>";
+  h+="<div class='mk-group'><span>Form</span>"+seg("form",[["time-off","Time Off"],["activity","School Activity"],["chronology","Chronology"],["insurance","Insurance"]],S.form)+"</div>";
+  if(S.form==="time-off") h+="<div class='mk-group'><span>View as</span>"+seg("role",[["requester","Requester"],["supervisor","Supervisor"],["admin","Admin"]],S.role)+"</div>";
+  h+="<div class='mk-group'><span>Screen</span>"+seg("size",[["desktop","Desktop"],["phone","Phone"]],S.size)+"</div>";
+  h+="<div class='mk-group'><span>Theme</span>"+seg("theme",[["light","Light"],["dark","Dark"]],dark?"dark":"light")+"</div>";
+  h+="<div class='mk-group'><span>Next save</span>"+seg("fail",[["ok","Succeeds"],["fail","Fails"]],S.fail?"fail":"ok")+"</div>";
+  document.getElementById("mk").innerHTML=h;
+  document.getElementById("stage").className="mk-stage"+(S.size==="phone"?" phone":"");
+}
+function isDark(){var t=document.documentElement.getAttribute("data-theme"); if(t) return t==="dark"; return !!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);}
+
+/* ---------------- actions ---------------- */
+function busyThen(busy,after){
+  S.busy=busy; S.err=null; S.good=null; render();
+  setTimeout(function(){S.busy=null; after();}, RM?600:2600);
+}
+var lastSave=null;
+function save(kind){
+  if(needs().length) return;
+  lastSave=kind;
+  var f=S.form, title=f==="time-off"?"Submitting your request":"Saving your entry";
+  busyThen({title:title,steps:["Checking the connection","Saving to SharePoint","Confirming it was saved"]},function(){
+    if(S.fail){S.err="SharePoint did not confirm the save. Nothing on this form has been lost. Try again in a moment."; render(); return;}
+    if(kind==="savenew"){
+      var keep={school:D.act.school,date:D.act.date,year:D.act.year}; D.act=fresh().act; D.act.school=keep.school; D.act.date=keep.date; D.act.year=keep.year;
+      S.good="Saved. The school, date and school year are kept for your next entry."; render(); document.getElementById("body").scrollTop=0; return;
+    }
+    if(f==="time-off"){
+      var sick=D.tor.type==="Sick";
+      S.done={kind:"ok",title:sick?"Request approved":"Request submitted",text:sick?"Sick time is approved automatically. You and "+D.tor.supervisor+" have been emailed.":D.tor.supervisor+" has been emailed and will approve or deny it. You will get an email either way.",status:sick?"Approved":"Under Review",again:"New request"};
+    } else if(f==="activity") S.done={kind:"ok",title:"Entry saved",text:"Your activity entry for "+D.act.school+" is saved and the notification has gone out.",again:"New entry"};
+    else if(f==="chronology") S.done={kind:"ok",title:"Entry saved",text:"Your chronology entry for "+D.chr.school+" is saved.",again:"New entry"};
+    else S.done={kind:"ok",title:"Review saved",text:"The insurance review for "+D.ins.school+" is saved.",again:"New review"};
+    S.view="done"; render();
+  });
+}
+function decide(kind){
+  busyThen({title:kind==="approve"?"Approving the request":"Denying the request",steps:["Checking for changes","Saving your decision","Emailing the requester"]},function(){
+    if(S.fail){S.err="SharePoint did not confirm your decision. Nothing has changed. Try again in a moment."; lastSave=kind; render(); return;}
+    S.done=kind==="approve"?{kind:"ok",title:"Request approved",text:"The requester has been emailed.",status:"Approved"}:{kind:"deny",title:"Request denied",text:"The requester has been emailed your reason.",status:"Denied"};
+    S.view="done"; render();
+  });
+}
+function resetForm(){var k=FORMS[S.form].k; D[k]=fresh()[k]; S.view="form"; S.done=null; S.err=null; S.good=null; S.modal=null; S.open=null;}
+
+document.addEventListener("click",function(e){
+  var mk=e.target.closest("[data-mk]");
+  if(mk){
+    var g=mk.getAttribute("data-mk"), v=mk.getAttribute("data-val");
+    if(g==="form"){S.form=v; S.view="form"; S.done=null; S.err=null; S.good=null; S.modal=null; S.open=null; try{history.replaceState(null,"","#"+v);}catch(x){}}
+    else if(g==="role"){S.role=v; S.view="form"; S.done=null; S.err=null; S.modal=null; if(v!=="admin"){D.tor.requester=ME.n; D.tor.supervisor="Supervisor 1";}}
+    else if(g==="size") S.size=v;
+    else if(g==="theme") document.documentElement.setAttribute("data-theme",v);
+    else if(g==="fail") S.fail=v==="fail";
+    renderMk(); render(); if(g==='form'||g==='role'){document.getElementById('body').scrollTop=0;} return;
+  }
+  var el=e.target.closest("[data-act]");
+  if(!el){ if(S.open&&!e.target.closest(".pick")){S.open=null; render();} return; }
+  var act=el.getAttribute("data-act"), bind=el.getAttribute("data-bind"), val=el.getAttribute("data-val");
+  if(act==="pick"){S.open=S.open===bind?null:bind; render(el.id); return;}
+  if(S.open&&act!=="pickset"){S.open=null;}
+  switch(act){
+    case "pickset":
+      set(bind,val); S.open=null;
+      if(bind==="tor.requester"){var p=PEOPLE.filter(function(x){return x.n===val;})[0]; D.tor.supervisor=p?p.sup:"";}
+      render(bind.replace(".","-")); break;
+    case "toggle": set(bind,!get(bind)); S.justTgl=bind; if(bind==="ins.updated"&&!get(bind))D.ins.due=""; if(bind==="tor.fmla"&&!get(bind))D.tor.fmlaType=""; render(el.id); break;
+    case "one": set(bind,get(bind)===val?"":val); if(bind==="tor.type"&&D.tor.type!=="Funeral Leave")D.tor.relationship=""; render(); break;
+    case "many": var arr=get(bind), i=arr.indexOf(val); if(i>=0)arr.splice(i,1); else arr.push(val); render(); break;
+    case "expand": S.modal={kind:"expand",bind:bind,label:el.getAttribute("data-label")}; render(); break;
+    case "defs": S.modal={kind:"defs"}; render(); break;
+    case "closemodal": S.modal=null; render(); break;
+    case "cancel": S.modal={kind:"cancel"}; render(); break;
+    case "leave": resetForm(); S.done={kind:"cancel",title:"Nothing was saved",text:"You left the form before saving. No record was created or changed."}; S.view="done"; render(); break;
+    case "again": resetForm(); render(); document.getElementById("body").scrollTop=0; break;
+    case "save": save("save"); break;
+    case "savenew": save("savenew"); break;
+    case "retry": S.err=null; if(lastSave==="approve"||lastSave==="deny")decide(lastSave); else save(lastSave||"save"); break;
+    case "closeerr": S.err=null; render(); break;
+    case "closegood": S.good=null; render(); break;
+    case "approve": lastSave="approve"; decide("approve"); break;
+    case "deny": S.modal={kind:"deny"}; render(); break;
+    case "denygo": if(D.tor.supComments.trim()){S.modal=null; lastSave="deny"; decide("deny");} break;
+    case "addlink": D.chr.links.push({label:"",url:""}); render(); var ins=document.querySelectorAll("#app .lnk input"); if(ins.length)ins[ins.length-2].focus(); break;
+    case "dellink": D.chr.links.splice(+el.getAttribute("data-i"),1); render("chr-addlink"); break;
+    case "rehours": D.tor.hoursAuto=true; D.tor.hours=calcHours(D.tor)||D.tor.hours; render("tor-hours"); break;
+  }
+});
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.id==="pick-q"){var b=S.open; var opts=b==="tor.requester"||b==="act.rep"?PEOPLE:SCHOOLS; document.getElementById("pick-list").innerHTML=pickItems(b,opts,t.value); return;}
+  var bind=t.getAttribute&&t.getAttribute("data-bind"); if(!bind) return;
+  set(bind,t.value);
+  if(bind==="tor.hours") {D.tor.hoursAuto=false; var hh=document.getElementById("hours-hint"); if(hh)hh.innerHTML=hoursHint();}
+  if(/^tor\.(start|end)(Date|Time)$/.test(bind)&&D.tor.hoursAuto){var h=calcHours(D.tor); if(h){D.tor.hours=h; var hi=document.getElementById("tor-hours"); if(hi)hi.value=h;}}
+  if(t.hasAttribute("data-pol")){document.getElementById("pp-"+t.getAttribute("data-pol")).innerHTML=expPill(t.value);}
+  if(t.hasAttribute("data-linkidx")){var m=document.getElementById("lmsg-"+t.getAttribute("data-linkidx")); if(m)m.hidden=!t.value||validUrl(t.value);}
+  if(t.getAttribute("data-modal")==="deny"){var g=document.getElementById("deny-go"); if(g){g.disabled=!t.value.trim(); g.title=g.disabled?"Add a reason first":"";}}
+  if(t.hasAttribute("data-render")){render(t.id); return;}
+  refreshNeed();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){ if(S.open){var b=S.open; S.open=null; render(b.replace(".","-"));} else if(S.modal){S.modal=null; render();} }
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("li[data-act='pickset']")){e.preventDefault(); e.target.click();}
+});
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1); if(FORMS[h]&&h!==S.form){S.form=h; S.view="form"; S.done=null; renderMk(); render();}});
+
+var h0=location.hash.slice(1); if(FORMS[h0]) S.form=h0;
+renderMk(); render();
+})();
+</script>
+</body>
+</html>
