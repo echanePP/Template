@@ -1,0 +1,109 @@
+CENTER FOR CHARTER SCHOOLS - INFOPATH FORM MODERNIZATION
+OPEN QUESTIONS FOR EACH APP AND FLOW
+1 Dec 2026
+
+72 open questions: 51 for the client, 15 that need a look at the site or environment, 6 that are our own decision.
+
+Who answers:
+(C) = the client
+(S) = a look at the site or environment
+(Y) = our own decision
+
+
+ALL APPS
+1. (S) Is there a test or production environment and site, or only Center Dev?
+2. (S) How many items does each list hold, and which columns are indexed?
+3. (S) Who has what permission on each list?
+4. (S) Does a Power BI report or anything else read these lists, and which columns?
+5. (C) What is the deadline, and who tests each app?
+6. (C) For the six forms moving to the default SharePoint form: does any of them need a flow?
+
+
+TIME OFF APP
+1. (C) Default supervisor: the Staff Supervisors list first, or the Microsoft 365 manager first?
+2. (C) What is the Temp column on the Staff Supervisors list for?
+3. (C) Can a submitted request be reopened or edited, and by whom?
+4. (C) Can a requester withdraw a request?
+5. (C) May a supervisor approve their own request? What happens when a person is their own supervisor?
+6. (C) Who may add and remove administrators: administrators in the app, or only the list owner in SharePoint?
+7. (S) Can the app's users write to the Admins list, or is it read-only for them?
+8. (C) "Default dates and times" and "calendar navigation" in their request: what is wrong today, and what should happen?
+9. (C) What is the rule for total hours (8 a day, weekends, part days)?
+10. (C) FMLA fields: what is wrong today? Are the FMLA type choices right?
+11. (C) May anyone with the link open any request, or only the requester, the supervisor and administrators?
+12. (S) Columns the app never writes (Non-requestor, Staff Type, isReported, Edit Request, Supervisor Override): does anything use them?
+
+
+TIME OFF FLOW
+1. (S) Flow mode: is the current value Dev or Prod?
+2. (C) Denied email: who receives it, and what should it say?
+3. (C) The example messages they mentioned: can they send the document?
+4. (C) Sick email: it goes to both people but greets only the supervisor. Is that wanted?
+5. (C) Should the approved and denied emails include the dates and time type?
+6. (C) Who should be told when the flow fails?
+7. (S) Which account sends the emails, and who owns the flow's connections?
+8. (C) Emails show Eastern time. Is that right for everyone?
+9. (Y) Remove the "UAT - " prefix from real emails before Prod?
+10. (Y) Delete the four retired flows?
+
+
+SCHOOL ACTIVITY APP
+1. (C) Save & New: is it wanted, and what should it keep?
+2. (C) Body: required or optional?
+3. (C) Visit Type definitions: what is the page address?
+4. (S) Category as multi-select: do any views or reports depend on a single value? What happens to existing entries?
+5. (S) Status Title: does any view or report still show it?
+6. (C) Renaming "Academy Log": the form title only, or the list, the app name and the links too?
+7. (C) When a purpose is unticked, should what was typed in its section be cleared?
+8. (C) Are the 255-character limits on the single-line fields enough?
+9. (C) Which row counts as the current school year for the default?
+10. (C) Will they add an Activity ID column to the Chronology list, so one form can serve both later?
+
+
+SCHOOL ACTIVITY FLOW
+1. (C) Which email is the "combined email"?
+2. (C) When should an email go out: every save, creation only, or edits too? One per entry or one per purpose?
+3. (C) Are the two recipient lists right, and who keeps them up to date? They are typed into the flow.
+4. (C) With several categories: does the compliance and governance copy go out when any one of them is Compliance or Governance?
+5. (C) Which report needs Status Category, Status Body and Persons Met, and who owns it?
+6. (C) Should line breaks in Body be kept in the email?
+7. (S) Flow mode: what is the current value?
+8. (C) Who should be told when the flow fails?
+
+
+SCHOOL CHRONOLOGY APP
+1. (C) Custom app or default SharePoint form? They have not decided.
+2. (C) Do they want a label on each link?
+3. (Y) If yes, where is the label stored? Links holds addresses separated by ";" today.
+4. (C) Body: required? It is marked required but not checked.
+5. (C) Are the Category choices right?
+6. (S) May column formatting be added to the list so links are clickable in the view?
+
+
+SCHOOL CHRONOLOGY FLOW
+1. (C) Is this notification still wanted?
+2. (C) Recipients come from the School Activity setting. Should Chronology have its own?
+3. (S) Flow mode: is it still Dev, and has it ever sent real emails?
+4. (C) Email on every save, or on creation only?
+5. (Y) Fix the failure when an entry has no links now, or with the rebuild?
+
+
+INSURANCE CERTIFICATE REVIEW APP (no flow)
+1. (C) They reported it complete on 20 November. Is there written acceptance?
+2. (C) The save that looked successful but created no record: when, and can they repeat it?
+3. (C) Reviewed By always shows the list's default name. Should it be the signed-in person?
+4. (C) Which fields are required? None are today.
+5. (S) The general Expiration Date column is never written. Does anything use it?
+6. (C) Comments are rich text in the list and plain text in the app. Which is wanted?
+7. (C) Does this form need a notification? No flow exists.
+8. (Y) Rebuild in the new design, or leave it as accepted?
+
+
+BD MINUTES REVIEW APP (test flow only)
+1. (C) They asked for the default SharePoint form. Will they compare it with the simpler app first?
+2. (C) What made the current app too complicated?
+3. (C) What are the real checklist items and their guidance text?
+4. (C) Should each save still write one audit row per checklist item?
+5. (C) What are the closed-session reasons?
+6. (S) Does the published version show the seven formula errors?
+7. (Y) Turn off the "BD Minutes Test" flow? Is any real flow needed?
