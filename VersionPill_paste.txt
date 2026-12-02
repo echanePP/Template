@@ -1,0 +1,18 @@
+- imgVersion_fm:
+    Control: Image@2.2.3
+    Properties:
+      AccessibleLabel: ="Version " & _AppVersion
+      AlignInContainer: =AlignInContainer.Center
+      FillPortions: =0
+      Height: =22
+      Image: |-
+        =// The version pill: "v" and _AppVersion (App.Formulas) on a soft pill, with a sheen that rolls across it.
+        // It is drawn at the image's own width, and the words are centred, so the space on both sides is the same.
+        // READS: _AppVersion, gblHex. READ BY: nothing else.
+        With({W: Self.Width}, "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & W & " 22' font-family='Segoe UI,Arial,sans-serif'>" & "<defs><clipPath id='vp'><rect x='0.5' y='0.5' width='" & W - 1 & "' height='21' rx='10.5'/></clipPath></defs><rect x='0.5' y='0.5' width='" & W - 1 & "' height='21' rx='10.5' fill='" & gblHex.PrimarySoft & "' stroke='" & gblHex.AccentLine & "'/><g clip-path='url(#vp)'><rect y='0' width='14' height='22' fill='" & gblHex.White & "' opacity='0.75' transform='skewX(-20)' x='-30'><animate attributeName='x' values='-30;" & W + 30 & ";" & W + 30 & "' keyTimes='0;0.3;1' dur='4.5s' repeatCount='indefinite'/></rect></g><text x='" & W / 2 & "' y='15.3' font-size='11.5' font-weight='600' text-anchor='middle' fill='" & gblHex.Primary & "'>" & Substitute(Substitute(Substitute("v" & _AppVersion, "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</text>" & "</svg>"))
+      LayoutMinHeight: =22
+      LayoutMinWidth: =40
+      Tooltip: ="Version " & _AppVersion
+      Width: |-
+        =// The pill is as wide as its words (6.6 a letter) plus 11 on each side.
+        RoundUp(Len("v" & _AppVersion) * 6.6, 0) + 22
