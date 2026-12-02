@@ -1,0 +1,377 @@
+REDIRECT FORM APPS - PASTE-IN TEXT FOR THE THREE REMAINING FORMS
+School Activity Log, School Chronology Log, BD Minutes Submission
+2 Dec 2026
+
+These are the same 13 changes that were made in the Academy Insurance form (PART 1 of RedirectForms_PasteIn.txt).
+They are written out here once for each form, so that nothing has to be carried over from another part.
+
+HOW TO USE
+- Open the list, then Integrate > Power Apps > Customize forms.
+- Each block is one property: select the control in the tree view, pick the property, replace everything that is there with the block.
+- Keep to the order of the steps. Red errors are shown while the steps are half done; they are gone after step 14.
+- The app address (_appURL) and the title (_appTitle) are not touched.
+- When all the steps are done: File > Save, then Publish to SharePoint.
+
+==============================================================================
+FORM: School Activity Log
+==============================================================================
+Where: Lists > School Activity Log > Integrate > Power Apps > Customize forms
+To be sure the right form is open: App > Formulas starts with  _appTitle = "School Activity Log";  and the address in _appURL has  /a/e509af7d  in it.
+
+----- STEP 1.  App > Formulas: ADD these lines at the end (nothing is deleted yet) -----
+// The version of this redirect form, so that the build in use can be told in Studio. READ BY: nothing.
+_formVersion = "2.0.0";
+// After this many seconds the panel is closed by itself. READ BY: SharePointIntegration.OnNew, OnEdit, OnView.
+_closeSeconds = 15;
+
+----- STEP 2.  SharePointIntegration > OnNew -----
+// A NEW entry was asked for from the list.
+// What was asked for is recorded first. The Open App button can only ever repeat what is recorded here.
+// SharePointIntegration.Selected is not read anywhere in this form: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: Message, LaunchApp, WaitTimer.
+Set(gblAsked, "new");
+Set(gblItemId, 0);
+// The count after which the panel is closed by itself is started (WaitTimer brings it down once a second).
+Set(gblLeft, _closeSeconds);
+// The main app is opened in a new tab. Where this is stopped by a pop-up blocker, the same is done by the Open App button.
+Launch(_appURL)
+
+----- STEP 3.  SharePointIntegration > OnEdit -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: Message, LaunchApp, WaitTimer.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (WaitTimer brings it down once a second).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, Launch(_appURL, {i: gblItemId}))
+
+----- STEP 4.  SharePointIntegration > OnView (the same text as OnEdit) -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: Message, LaunchApp, WaitTimer.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (WaitTimer brings it down once a second).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, Launch(_appURL, {i: gblItemId}))
+
+----- STEP 5.  SharePointIntegration > OnCancel -----
+// The panel was closed by the user. What was recorded is dropped, so that nothing is carried into the next opening.
+// AFFECTS: gblAsked, gblItemId, gblLeft.
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0)
+
+----- STEP 6.  WaitTimer > Duration -----
+1000
+
+----- STEP 7.  WaitTimer > Repeat -----
+true
+
+----- STEP 8.  WaitTimer > OnTimerEnd -----
+// A one-second tick; the timer repeats for as long as the form is loaded.
+// While a count is running it is brought down by one. At zero what was recorded is dropped and the panel is closed.
+// The count is started by SharePointIntegration.OnNew, OnEdit and OnView. Nothing is done here while it is zero.
+// AFFECTS: gblLeft, gblAsked, gblItemId. READ BY: Message, LaunchApp.
+If(gblLeft > 0,
+    Set(gblLeft, gblLeft - 1);
+    If(gblLeft = 0,
+        Set(gblAsked, "");
+        Set(gblItemId, 0);
+        RequestHide()
+    )
+)
+
+----- STEP 9.  WaitTimer > OnSelect -----
+false
+
+----- STEP 10.  MessageContainer > Height -----
+320
+
+----- STEP 11.  Message > Text -----
+// What was asked for, in words. It is read from the same record that the Open App button uses, so the two cannot disagree.
+// READS: gblAsked, gblItemId (set by SharePointIntegration.OnNew, OnEdit, OnView), gblLeft (WaitTimer), _appTitle.
+_appTitle & Char(10) & Char(10) &
+If(
+    gblAsked = "new", "A new form is opening in a new tab.",
+    gblAsked = "open" && gblItemId > 0, "Entry " & gblItemId & " is opening in a new tab.",
+    gblAsked = "open", "SharePoint did not say which entry this is. Close this panel, then open the entry again.",
+    "Close this panel, then open the entry again."
+) &
+If(LaunchApp.Visible, Char(10) & Char(10) & "Nothing opened? Press Open App.", "") &
+If(gblLeft > 0, Char(10) & Char(10) & "This panel closes in " & gblLeft & " seconds.", "")
+
+----- STEP 12.  LaunchApp > Visible -----
+// Shown from the first moment, whenever there is a recorded request that can be carried out.
+gblAsked = "new" || (gblAsked = "open" && gblItemId > 0)
+
+----- STEP 13.  LaunchApp > OnSelect -----
+// The request that was recorded when the form opened is carried out. A press on a button is not stopped by a pop-up blocker.
+// SharePointIntegration.Selected is not read. Afterwards what was recorded is dropped and the panel is closed.
+// AFFECTS: gblLeft, gblAsked, gblItemId.
+If(
+    gblAsked = "new", Launch(_appURL),
+    gblAsked = "open" && gblItemId > 0, Launch(_appURL, {i: gblItemId})
+);
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0);
+RequestHide()
+
+----- STEP 14.  App > Formulas: DELETE these two lines (nothing reads them any more) -----
+_wait = 5000;
+_itemId = Coalesce(SharePointIntegration.Selected.ID, SharePointIntegration.SelectedListItemID);
+
+----- STEP 15.  Check, save, publish -----
+No red error is left in the app checker. File > Save, then Publish to SharePoint.
+
+==============================================================================
+FORM: School Chronology Log
+==============================================================================
+Where: Lists > School Chronology Log > Integrate > Power Apps > Customize forms
+To be sure the right form is open: App > Formulas starts with  _appTitle = "Chronology Log";  and the address in _appURL has  /a/634be362  in it.
+
+----- STEP 1.  App > Formulas: ADD these lines at the end (nothing is deleted yet) -----
+// The version of this redirect form, so that the build in use can be told in Studio. READ BY: nothing.
+_formVersion = "2.0.0";
+// After this many seconds the panel is closed by itself. READ BY: SharePointIntegration.OnNew, OnEdit, OnView.
+_closeSeconds = 15;
+
+----- STEP 2.  SharePointIntegration > OnNew -----
+// A NEW entry was asked for from the list.
+// What was asked for is recorded first. The Open App button can only ever repeat what is recorded here.
+// SharePointIntegration.Selected is not read anywhere in this form: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: Message, LaunchApp, WaitTimer.
+Set(gblAsked, "new");
+Set(gblItemId, 0);
+// The count after which the panel is closed by itself is started (WaitTimer brings it down once a second).
+Set(gblLeft, _closeSeconds);
+// The main app is opened in a new tab. Where this is stopped by a pop-up blocker, the same is done by the Open App button.
+Launch(_appURL)
+
+----- STEP 3.  SharePointIntegration > OnEdit -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: Message, LaunchApp, WaitTimer.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (WaitTimer brings it down once a second).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, Launch(_appURL, {i: gblItemId}))
+
+----- STEP 4.  SharePointIntegration > OnView (the same text as OnEdit) -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: Message, LaunchApp, WaitTimer.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (WaitTimer brings it down once a second).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, Launch(_appURL, {i: gblItemId}))
+
+----- STEP 5.  SharePointIntegration > OnCancel -----
+// The panel was closed by the user. What was recorded is dropped, so that nothing is carried into the next opening.
+// AFFECTS: gblAsked, gblItemId, gblLeft.
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0)
+
+----- STEP 6.  WaitTimer > Duration -----
+1000
+
+----- STEP 7.  WaitTimer > Repeat -----
+true
+
+----- STEP 8.  WaitTimer > OnTimerEnd -----
+// A one-second tick; the timer repeats for as long as the form is loaded.
+// While a count is running it is brought down by one. At zero what was recorded is dropped and the panel is closed.
+// The count is started by SharePointIntegration.OnNew, OnEdit and OnView. Nothing is done here while it is zero.
+// AFFECTS: gblLeft, gblAsked, gblItemId. READ BY: Message, LaunchApp.
+If(gblLeft > 0,
+    Set(gblLeft, gblLeft - 1);
+    If(gblLeft = 0,
+        Set(gblAsked, "");
+        Set(gblItemId, 0);
+        RequestHide()
+    )
+)
+
+----- STEP 9.  WaitTimer > OnSelect -----
+false
+
+----- STEP 10.  MessageContainer > Height -----
+320
+
+----- STEP 11.  Message > Text -----
+// What was asked for, in words. It is read from the same record that the Open App button uses, so the two cannot disagree.
+// READS: gblAsked, gblItemId (set by SharePointIntegration.OnNew, OnEdit, OnView), gblLeft (WaitTimer), _appTitle.
+_appTitle & Char(10) & Char(10) &
+If(
+    gblAsked = "new", "A new form is opening in a new tab.",
+    gblAsked = "open" && gblItemId > 0, "Entry " & gblItemId & " is opening in a new tab.",
+    gblAsked = "open", "SharePoint did not say which entry this is. Close this panel, then open the entry again.",
+    "Close this panel, then open the entry again."
+) &
+If(LaunchApp.Visible, Char(10) & Char(10) & "Nothing opened? Press Open App.", "") &
+If(gblLeft > 0, Char(10) & Char(10) & "This panel closes in " & gblLeft & " seconds.", "")
+
+----- STEP 12.  LaunchApp > Visible -----
+// Shown from the first moment, whenever there is a recorded request that can be carried out.
+gblAsked = "new" || (gblAsked = "open" && gblItemId > 0)
+
+----- STEP 13.  LaunchApp > OnSelect -----
+// The request that was recorded when the form opened is carried out. A press on a button is not stopped by a pop-up blocker.
+// SharePointIntegration.Selected is not read. Afterwards what was recorded is dropped and the panel is closed.
+// AFFECTS: gblLeft, gblAsked, gblItemId.
+If(
+    gblAsked = "new", Launch(_appURL),
+    gblAsked = "open" && gblItemId > 0, Launch(_appURL, {i: gblItemId})
+);
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0);
+RequestHide()
+
+----- STEP 14.  App > Formulas: DELETE these two lines (nothing reads them any more) -----
+_wait = 5000;
+_itemId = Coalesce(SharePointIntegration.Selected.ID, SharePointIntegration.SelectedListItemID);
+
+----- STEP 15.  Check, save, publish -----
+No red error is left in the app checker. File > Save, then Publish to SharePoint.
+
+==============================================================================
+FORM: BD Minutes Submission
+==============================================================================
+Where: Lists > BD Minutes Submission > Integrate > Power Apps > Customize forms
+To be sure the right form is open: App > Formulas starts with  _appTitle = "BD Minutes Review";  and the address in _appURL has  /a/5d966cb0  in it.
+
+----- STEP 1.  App > Formulas: ADD these lines at the end (nothing is deleted yet) -----
+// The version of this redirect form, so that the build in use can be told in Studio. READ BY: nothing.
+_formVersion = "2.0.0";
+// After this many seconds the panel is closed by itself. READ BY: SharePointIntegration.OnNew, OnEdit, OnView.
+_closeSeconds = 15;
+
+----- STEP 2.  SharePointIntegration > OnNew -----
+// A NEW entry was asked for from the list.
+// What was asked for is recorded first. The Open App button can only ever repeat what is recorded here.
+// SharePointIntegration.Selected is not read anywhere in this form: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: Message, LaunchApp, WaitTimer.
+Set(gblAsked, "new");
+Set(gblItemId, 0);
+// The count after which the panel is closed by itself is started (WaitTimer brings it down once a second).
+Set(gblLeft, _closeSeconds);
+// The main app is opened in a new tab. Where this is stopped by a pop-up blocker, the same is done by the Open App button.
+Launch(_appURL)
+
+----- STEP 3.  SharePointIntegration > OnEdit -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: Message, LaunchApp, WaitTimer.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (WaitTimer brings it down once a second).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, Launch(_appURL, {i: gblItemId}))
+
+----- STEP 4.  SharePointIntegration > OnView (the same text as OnEdit) -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: Message, LaunchApp, WaitTimer.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (WaitTimer brings it down once a second).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, Launch(_appURL, {i: gblItemId}))
+
+----- STEP 5.  SharePointIntegration > OnCancel -----
+// The panel was closed by the user. What was recorded is dropped, so that nothing is carried into the next opening.
+// AFFECTS: gblAsked, gblItemId, gblLeft.
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0)
+
+----- STEP 6.  WaitTimer > Duration -----
+1000
+
+----- STEP 7.  WaitTimer > Repeat -----
+true
+
+----- STEP 8.  WaitTimer > OnTimerEnd -----
+// A one-second tick; the timer repeats for as long as the form is loaded.
+// While a count is running it is brought down by one. At zero what was recorded is dropped and the panel is closed.
+// The count is started by SharePointIntegration.OnNew, OnEdit and OnView. Nothing is done here while it is zero.
+// AFFECTS: gblLeft, gblAsked, gblItemId. READ BY: Message, LaunchApp.
+If(gblLeft > 0,
+    Set(gblLeft, gblLeft - 1);
+    If(gblLeft = 0,
+        Set(gblAsked, "");
+        Set(gblItemId, 0);
+        RequestHide()
+    )
+)
+
+----- STEP 9.  WaitTimer > OnSelect -----
+false
+
+----- STEP 10.  MessageContainer > Height -----
+320
+
+----- STEP 11.  Message > Text -----
+// What was asked for, in words. It is read from the same record that the Open App button uses, so the two cannot disagree.
+// READS: gblAsked, gblItemId (set by SharePointIntegration.OnNew, OnEdit, OnView), gblLeft (WaitTimer), _appTitle.
+_appTitle & Char(10) & Char(10) &
+If(
+    gblAsked = "new", "A new form is opening in a new tab.",
+    gblAsked = "open" && gblItemId > 0, "Entry " & gblItemId & " is opening in a new tab.",
+    gblAsked = "open", "SharePoint did not say which entry this is. Close this panel, then open the entry again.",
+    "Close this panel, then open the entry again."
+) &
+If(LaunchApp.Visible, Char(10) & Char(10) & "Nothing opened? Press Open App.", "") &
+If(gblLeft > 0, Char(10) & Char(10) & "This panel closes in " & gblLeft & " seconds.", "")
+
+----- STEP 12.  LaunchApp > Visible -----
+// Shown from the first moment, whenever there is a recorded request that can be carried out.
+gblAsked = "new" || (gblAsked = "open" && gblItemId > 0)
+
+----- STEP 13.  LaunchApp > OnSelect -----
+// The request that was recorded when the form opened is carried out. A press on a button is not stopped by a pop-up blocker.
+// SharePointIntegration.Selected is not read. Afterwards what was recorded is dropped and the panel is closed.
+// AFFECTS: gblLeft, gblAsked, gblItemId.
+If(
+    gblAsked = "new", Launch(_appURL),
+    gblAsked = "open" && gblItemId > 0, Launch(_appURL, {i: gblItemId})
+);
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0);
+RequestHide()
+
+----- STEP 14.  App > Formulas: DELETE these two lines (nothing reads them any more) -----
+_wait = 5000;
+_itemId = Coalesce(SharePointIntegration.Selected.ID, SharePointIntegration.SelectedListItemID);
+
+----- STEP 15.  Check, save, publish -----
+No red error is left in the app checker. File > Save, then Publish to SharePoint.
+NOTE: _appURL opens the existing BD Minutes Review app (/a/5d966cb0). If BD Minutes Review 2.1.0 is saved as a NEW app, put the new app's address in _appURL.
+
+==============================================================================
+TEST (each form, after publishing)
+==============================================================================
+1. Refresh the list. Press New: the panel says "A new form is opening in a new tab", the Open App button is there, and a new blank form opens.
+2. Open an existing entry: the panel says "Entry N is opening in a new tab" with that entry's number, and that entry opens.
+3. Back on the list, without refreshing: press New again. A blank form opens, not the entry from step 2.
+4. Leave a panel alone: it closes by itself after 15 seconds.
+5. With pop-ups blocked for the site: nothing opens by itself; Open App opens the right thing and closes the panel.
