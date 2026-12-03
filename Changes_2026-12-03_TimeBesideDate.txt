@@ -1,0 +1,88 @@
+TIME OFF REQUEST - THE THREE TIME BOXES BESIDE THE DATE
+3 Dec 2026. This follows Part B of Changes_2026-12-03.txt: it starts from the app as it is after those steps.
+
+What changes: hour, minute and AM/PM move from under the date to beside it, on the same line.
+To make room, Start and End each take a line of their own (a cell up to 480 wide), and Total hours follows on the next line.
+Before, Start and End sat side by side, 351 wide each, and four controls do not fit in 351.
+On a phone the three boxes still go under the date: the screen is too narrow for four controls on one line.
+
+No control is added, moved or deleted. Thirteen properties change. Each block is one property.
+
+----- STEP 1.  App > Formulas: ADD these lines -----
+// Whether the three time boxes have room beside the date: the card must be at least 420 wide inside (date 150, a gap, and three boxes of 81 or more).
+// On a phone it is false, and the three boxes go on their own line under the date.
+// READ BY: conStartCell_fm, conStartP_fm, conStartT_fm, conEndCell_fm, conEndP_fm, conEndT_fm.
+timeBeside = cardW - 40 >= 420;
+
+==============================================================================
+START
+==============================================================================
+----- STEP 2.  conStartCell_fm > LayoutDirection (it was: LayoutDirection.Vertical) -----
+LayoutDirection.Horizontal
+
+----- STEP 3.  conStartCell_fm > LayoutWrap (it was: false). In the properties pane this is the Wrap switch -----
+true
+
+----- STEP 4.  conStartCell_fm > Width (it was: fieldW) -----
+// The label, the date and the three time boxes are in this cell. Where the time boxes go beside the date, the cell is up to 480 wide,
+// so Start and End each take a line of their own. On a phone it is the field width, as before.
+// READS: timeBeside, fieldW (App.Formulas).
+If(timeBeside, Min(Parent.Width, 480), fieldW)
+
+----- STEP 5.  conStartCell_fm > Height (it was: 28 + ctlH + 6 + ctlH) -----
+// measured: the lower edge of the row of time boxes, which is the last thing in the cell.
+// It is one line of controls when the boxes are beside the date and two when they are under it, so no height is typed in.
+// READ BY: conWhenF_fm (its height is measured from the cells).
+conStartT_fm.Y + conStartT_fm.Height
+
+----- STEP 6.  conStartP_fm > Width (it was: Parent.Width). This is the row that holds the date box -----
+// 150 for the date when the time boxes are beside it; the whole line on a phone.
+If(timeBeside, 150, Parent.Width)
+
+----- STEP 7.  conStartT_fm > Width (it was: Parent.Width). This is the row that holds the three time boxes -----
+// Beside the date: what is left of the line after the date (150) and the gap (6), with 2 kept spare so the line never wraps.
+// On a phone: the whole line, so it goes under the date.
+If(timeBeside, RoundDown(Parent.Width - 150 - 6, 0) - 2, Parent.Width)
+
+==============================================================================
+END
+==============================================================================
+----- STEP 8.  conEndCell_fm > LayoutDirection (it was: LayoutDirection.Vertical) -----
+LayoutDirection.Horizontal
+
+----- STEP 9.  conEndCell_fm > LayoutWrap (it was: false). In the properties pane this is the Wrap switch -----
+true
+
+----- STEP 10.  conEndCell_fm > Width (it was: fieldW) -----
+// The label, the date and the three time boxes are in this cell. Where the time boxes go beside the date, the cell is up to 480 wide,
+// so Start and End each take a line of their own. On a phone it is the field width, as before.
+// READS: timeBeside, fieldW (App.Formulas).
+If(timeBeside, Min(Parent.Width, 480), fieldW)
+
+----- STEP 11.  conEndCell_fm > Height (it was: 28 + ctlH + 6 + ctlH) -----
+// measured: the lower edge of the row of time boxes, which is the last thing in the cell.
+// It is one line of controls when the boxes are beside the date and two when they are under it, so no height is typed in.
+// READ BY: conWhenF_fm (its height is measured from the cells).
+conEndT_fm.Y + conEndT_fm.Height
+
+----- STEP 12.  conEndP_fm > Width (it was: Parent.Width). This is the row that holds the date box -----
+// 150 for the date when the time boxes are beside it; the whole line on a phone.
+If(timeBeside, 150, Parent.Width)
+
+----- STEP 13.  conEndT_fm > Width (it was: Parent.Width). This is the row that holds the three time boxes -----
+// Beside the date: what is left of the line after the date (150) and the gap (6), with 2 kept spare so the line never wraps.
+// On a phone: the whole line, so it goes under the date.
+If(timeBeside, RoundDown(Parent.Width - 150 - 6, 0) - 2, Parent.Width)
+
+==============================================================================
+CHECK
+==============================================================================
+txtStartL_fm > Width and txtEndL_fm > Width are already Parent.Width. That keeps each label on its own line above the controls; leave them as they are.
+
+==============================================================================
+TEST
+==============================================================================
+1. At a normal window width: Start is one line - the date, then hour, minute, AM/PM beside it. End is the same on the next line. Total hours is under them.
+2. Narrow the window to phone width: the three boxes drop under the date, and nothing is cut.
+3. Widen it again: they go back beside the date.
+4. Tests 1 to 6 of Changes_2026-12-03.txt still pass: what is chosen and what is saved did not change.
