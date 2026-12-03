@@ -1,0 +1,24 @@
+SCHOOL INSURANCE CERTIFICATE REVIEW - THE SIX MINIMUMS AS ANIMATED TILES (type C)
+3 Dec 2026
+
+What changes: the six text lines in the grey box are replaced by one animated image. The box is 102 high at full width (it was 152).
+One control is pasted, one property is changed, six controls are deleted. Nothing else in the app changes.
+
+----- STEP 1.  Paste the image -----
+Open Insurance_Paste_MinimumsTiles.txt, select all of it, copy. In the tree view, right-click conMins_fm > Paste (Paste code).
+An image named imgMins_fm appears in conMins_fm, under txtMin6_fm.
+
+----- STEP 2.  conMins_fm > Height (it was: 6 * 22 + 20) -----
+// measured: the image of the six minimums, and the box's padding of 10 above and below it. No height is typed in.
+// READ BY: conCer_fm (the card measures the box).
+20 + imgMins_fm.Height
+
+----- STEP 3.  Delete the six text lines -----
+In the tree view, delete txtMin1_fm, txtMin2_fm, txtMin3_fm, txtMin4_fm, txtMin5_fm and txtMin6_fm.
+The bullets fix sent before (Insurance_MinimumsBullets_Fix.txt) is not needed: those six lines are gone.
+
+----- CHECK -----
+1. Full width: six white tiles, three across in two rows, each with a gold bar, the name, and the amount under it. The bars grow in; a light band crosses every six seconds.
+2. Narrow the window: two across in three rows. Phone width: six single lines.
+3. The card closes up under the box: no gap is left where the old lines were.
+4. No red error is left. Save and publish.

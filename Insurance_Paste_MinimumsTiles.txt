@@ -1,0 +1,43 @@
+- imgMins_fm:
+    Control: Image@2.2.3
+    Properties:
+      AccessibleLabel: |-
+        ="The minimums: Real and Personal Property, proof of coverage. General Liability $1m/$2m. Automobile $1m. Workers' Compensation, proof of coverage. School Leaders Liability $1m/$3m. Employee Dishonesty (Crime) $500k."
+      AlignInContainer: =AlignInContainer.Start
+      FillPortions: =0
+      Height: |-
+        =// measured by the same rule as the drawing: three tiles across on a wide card (two rows of 38), two across (three rows), with 6 between rows; six lines of 22 on a phone.
+        With({W: Max(200, RoundDown(Self.Width, 0))}, With({n: If(W >= 560, 3, W >= 400, 2, 1)}, If(n = 1, 6 * 22, RoundUp(6 / n, 0) * 38 + (RoundUp(6 / n, 0) - 1) * 6)))
+      Image: |-
+        =// THE SIX MINIMUMS, type C (tiles): a white tile for each, with a coloured bar, the name, and the amount under it. Three across on a wide card, two on a narrower one.
+        // On a phone each becomes one line (name, then amount). The bar of each tile grows in, one after another; a light band crosses the tiles every six seconds.
+        // It is drawn at the image's own width (Self.Width), and its Height uses the same column rule.
+        // READS: gblHex. READ BY: nothing else.
+        With({W: Max(200, RoundDown(Self.Width, 0))}, With({n: If(W >= 560, 3, W >= 400, 2, 1)}, With({H: If(n = 1, 6 * 22, RoundUp(6 / n, 0) * 38 + (RoundUp(6 / n, 0) - 1) * 6), cw: (W - (n - 1) * 6) / n},
+            "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & W & " " & H & "' font-family='Segoe UI,Arial,sans-serif'>" & 
+            Concat(Table({i: 0, v: "Proof of", a: "Real and Personal", b: "Property", t: "Real and Personal Property", p: "Proof of coverage"},
+                  {i: 1, v: "$1m/$2m", a: "General", b: "Liability", t: "General Liability", p: "$1m/$2m"},
+                  {i: 2, v: "$1m", a: "Automobile", b: "", t: "Automobile", p: "$1m"},
+                  {i: 3, v: "Proof of", a: "Workers'", b: "Compensation", t: "Workers' Compensation", p: "Proof of coverage"},
+                  {i: 4, v: "$1m/$3m", a: "School Leaders", b: "Liability", t: "School Leaders Liability", p: "$1m/$3m"},
+                  {i: 5, v: "$500k", a: "Employee", b: "Dishonesty (Crime)", t: "Employee Dishonesty (Crime)", p: "$500k"}) As m,
+                If(n = 1,
+                    With({y: m.i * 22},
+                        "<rect x='0' y='" & (y + 5) & "' width='3' height='0' rx='1.500' fill='" & gblHex.Accent & "'><animate attributeName='height' values='0;12' dur='0.300s' begin='" & Text(m.i * 0.070, "0.000") & "s' fill='freeze'/></rect>" &
+                        "<text x='10' y='" & (y + 15) & "' font-size='12' fill='" & gblHex.Ink & "'>" & EncodeHTML(m.t) & "</text>" &
+                        "<text x='" & W & "' y='" & (y + 15) & "' font-size='12' font-weight='700' text-anchor='end' fill='" & gblHex.Primary & "'>" & EncodeHTML(If(W < 300 && m.v = "Proof of", "Proof", m.p)) & "</text>"),
+                    With({x: Mod(m.i, n) * (cw + 6), y: RoundDown(m.i / n, 0) * 44},
+                        "<g opacity='0'>" & "<animate attributeName='opacity' values='0;1' dur='0.350s' begin='" & Text(m.i * 0.070, "0.000") & "s' fill='freeze'/>" &
+                        "<rect x='" & Text(x + 0.5, "0.0") & "' y='" & Text(y + 0.5, "0.0") & "' width='" & Text(cw - 1, "0.0") & "' height='37' rx='8' fill='" & gblHex.White & "' stroke='" & gblHex.Line & "'/>" &
+                        "<rect x='" & Text(x + 7, "0.0") & "' y='" & (y + 19) & "' width='3' height='0' rx='1.500' fill='" & gblHex.Accent & "'>" &
+                        "<animate attributeName='height' values='0;24' dur='0.400s' begin='" & Text(0.200 + m.i * 0.070, "0.000") & "s' fill='freeze'/>" &
+                        "<animate attributeName='y' values='" & (y + 19) & ";" & (y + 7) & "' dur='0.400s' begin='" & Text(0.200 + m.i * 0.070, "0.000") & "s' fill='freeze'/></rect>" &
+                        "<text x='" & Text(x + 17, "0.0") & "' y='" & (y + 15) & "' font-size='10.500' fill='" & gblHex.Muted & "'>" & EncodeHTML(m.t) & "</text>" &
+                        "<text x='" & Text(x + 17, "0.0") & "' y='" & (y + 30) & "' font-size='12.500' font-weight='700' fill='" & gblHex.Primary & "'>" & EncodeHTML(m.p) & "</text></g>"))) &
+            If(n = 1, "", "<rect x='-60' y='0' width='46' height='" & H & "' fill='" & gblHex.White & "' opacity='0.450' transform='skewX(-18)'><animate attributeName='x' values='-60;" & (W + 40) & ";" & (W + 40) & "' keyTimes='0;0.250;1' dur='6s' repeatCount='indefinite'/></rect>") & "</svg>"))))
+      ImagePosition: =ImagePosition.Fit
+      LayoutMinHeight: =16
+      LayoutMinWidth: =16
+      Width: |-
+        =// The box's width without its padding of 14 on each side.
+        Parent.Width - 28
