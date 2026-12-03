@@ -1,0 +1,867 @@
+- conAdmBody_fm:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      FillPortions: =0
+      Height: |-
+        =// measured: every part that is showing, with 12 between each: the chips, the action strip, the add row, the message line, the Deactivated section and the Close row.
+        galAdm_fm.Height + If(conAdmAct_fm.Visible, 12 + conAdmAct_fm.Height, 0) + 12 + ctlH + If(conAdmMsg_fm.Visible, 12 + 40, 0) + If(conAdmOff_fm.Visible, 12 + conAdmOff_fm.Height, 0) + 12 + ctlH
+      LayoutDirection: =LayoutDirection.Vertical
+      LayoutGap: =12
+      LayoutMinHeight: =16
+      LayoutMinWidth: =16
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Width: =Parent.Width - 44
+    Children:
+      - galAdm_fm:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AlignInContainer: =AlignInContainer.SetByContainer
+            FillPortions: =0
+            Height: |-
+              =// measured: the rows the chips need (two across, or one), 48 for each; four rows at most, and the rest is scrolled.
+              Max(1, Min(4, RoundUp(CountRows(Filter(colAdmins, Active = true)) / If(Self.Width >= 440, 2, 1), 0))) * 48
+            Items: |-
+              =// The administrators that were loaded by btnAdmin_fm. SharePoint is not called here.
+              Sort(Filter(colAdmins, Active = true), Admin.DisplayName, SortOrder.Ascending)
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            TemplatePadding: =0
+            TemplateSize: =48
+            Width: =Parent.Width
+            WrapCount: |-
+              =// Two chips across when the list is wide enough, one on a phone. The same rule is used by Height.
+              If(Self.Width >= 440, 2, 1)
+          Children:
+            - conAdmChip_fm:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: |-
+                    =// The selected chip has a brand-coloured edge.
+                    If(ThisItem.ID = locAdmSel, gblTheme.Primary, gblTheme.AccentLine)
+                  BorderThickness: |-
+                    =// The selected chip has a heavier edge.
+                    If(ThisItem.ID = locAdmSel, 2, 1)
+                  DropShadow: =DropShadow.None
+                  Fill: |-
+                    =// My own chip is green; the selected chip is white; the others take the soft brand colour.
+                    If(Lower(ThisItem.Admin.Email) = gblUser.Mail, gblTheme.OkSoft, ThisItem.ID = locAdmSel, gblTheme.White, gblTheme.PrimarySoft)
+                  FillPortions: =0
+                  Height: =42
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =0
+                  PaddingLeft: =4
+                  PaddingRight: =6
+                  PaddingTop: =0
+                  RadiusBottomLeft: =21
+                  RadiusBottomRight: =21
+                  RadiusTopLeft: =21
+                  RadiusTopRight: =21
+                  Width: |-
+                    =// 8 less than the cell: the space between two chips, and room for the list's scroll bar.
+                    Parent.TemplateWidth - 8
+                  X: =0
+                  Y: =0
+                Children:
+                  - imgAdmIni_fm:
+                      Control: Image@2.2.3
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Height: =32
+                        Image: |-
+                          =// The initials of the person in a ring: the first letter of the first and of the last word of the name.
+                          // READS: gblHex. READ BY: nothing else.
+                          With({nm: Trim(ThisItem.Admin.DisplayName)},
+                              "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15.500' fill='" & gblHex.White & "' stroke='" & gblHex.AccentLine & "'/>" &
+                              "<text x='16' y='20.500' font-family='Segoe UI,Arial,sans-serif' font-size='12' font-weight='700' text-anchor='middle' fill='" & gblHex.Primary & "'>" &
+                              EncodeHTML(Upper(Left(nm, 1) & If(" " in nm, Left(Last(Split(nm, " ")).Value, 1), ""))) & "</text></svg>"))
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Width: =32
+                  - conAdmNm_fm:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        FillPortions: =1
+                        Height: =34
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =0
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =40
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Width: =100
+                      Children:
+                        - txtAdmNm_fm:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Start
+                              AutoHeight: =false
+                              FillPortions: =0
+                              FontColor: =gblTheme.Ink
+                              Height: =18
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =13
+                              Text: |-
+                                =// The person's name; "(you)" is added on my own chip.
+                                ThisItem.Admin.DisplayName & If(Lower(ThisItem.Admin.Email) = gblUser.Mail, " (you)", "")
+                              Tooltip: =ThisItem.Admin.DisplayName
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Semibold
+                              Width: =Parent.Width
+                              Wrap: =false
+                        - txtAdmEm_fm:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Start
+                              AutoHeight: =false
+                              FillPortions: =0
+                              FontColor: =gblTheme.Muted
+                              Height: =16
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =10.5
+                              Text: =ThisItem.Admin.Email
+                              Tooltip: =ThisItem.Admin.Email
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Regular
+                              Width: =Parent.Width
+                              Wrap: =false
+                  - btnAdmMore_fm:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Actions for " & ThisItem.Admin.DisplayName
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: =ButtonAppearance.Transparent
+                        BasePaletteColor: =gblTheme.Primary
+                        BorderThickness: =0
+                        Color: =gblTheme.Muted
+                        FillPortions: =0
+                        FontWeight: =""
+                        Height: =28
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =// The chip is selected, or let go when it is selected already, and the two actions are shown in the strip under the chips. A question that was open in the strip is closed.
+                          // AFFECTS: locAdmSel, locAdmConf. READ BY: conAdmAct_fm, conAdmChip_fm, conAdmOffChip_fm.
+                          Set(locAdmSel, If(locAdmSel = ThisItem.ID, 0, ThisItem.ID));
+                          Set(locAdmConf, false)
+                        Text: ="..."
+                        Tooltip: ="Deactivate or delete " & ThisItem.Admin.DisplayName
+                        Visible: |-
+                          =// No actions on my own chip: a person cannot deactivate or delete themselves.
+                          !(Lower(ThisItem.Admin.Email) = gblUser.Mail)
+                        Width: =28
+      - conAdmAct_fm:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =If(locAdmConf, gblTheme.Alert, gblTheme.AccentLine)
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: |-
+              =// Red tint while the delete question is open.
+              If(locAdmConf, gblTheme.AlertSoft, gblTheme.White)
+            FillPortions: =0
+            Height: |-
+              =// measured: padding 10 + 10 and the words (44); on a phone the buttons (36) go under the words with 8 between.
+              If(Parent.Width < 420, 20 + 44 + 8 + 36, 20 + 44)
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: |-
+              =// The words beside the buttons; under each other on a phone.
+              If(Parent.Width < 420, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+            LayoutGap: =8
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingBottom: =10
+            PaddingLeft: =12
+            PaddingRight: =12
+            PaddingTop: =10
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Visible: |-
+              =// Shown while a chip is selected and its person is still on the list. READS: locAdmSel (set by btnAdmMore_fm and btnAdmOffMore_fm).
+              locAdmSel > 0 && !IsBlank(LookUp(colAdmins, ID = locAdmSel).ID)
+            Width: =Parent.Width
+          Children:
+            - txtAdmAct_fm:
+                Control: Text@0.0.51
+                Properties:
+                  Align: ='TextCanvas.Align'.Start
+                  AutoHeight: =false
+                  FillPortions: =0
+                  FontColor: |-
+                    =// Red words for the question before a delete.
+                    If(locAdmConf, gblTheme.Alert, gblTheme.Ink)
+                  Height: =44
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =13
+                  Text: |-
+                    =// What the strip says: the two actions for the selected person, or the question before a delete. READS: locAdmSel, locAdmConf, colAdmins.
+                    With({r: LookUp(colAdmins, ID = locAdmSel)},
+                        If(locAdmConf, "Delete " & r.Admin.DisplayName & " from the Admins list? The row is deleted from the list itself, for every app that uses it. This cannot be undone.",
+                           r.Active, r.Admin.DisplayName & ": Deactivate switches this person off. Delete removes them from the list.",
+                           r.Admin.DisplayName & " is deactivated. Delete removes them from the list."))
+                  VerticalAlign: =VerticalAlign.Middle
+                  Weight: ='TextCanvas.Weight'.Regular
+                  Width: |-
+                    =// Beside the buttons on a wide pop-up; the whole line on a phone. 2 is kept spare so the row never wraps.
+                    If(Parent.Width < 420, Parent.Width - 24, RoundDown(Parent.Width - 24 - 8 - 200, 0) - 2)
+                  Wrap: =true
+            - conAdmActB_fm:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =36
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  LayoutJustifyContent: =LayoutJustifyContent.End
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =200
+                Children:
+                  - btnAdmDeact_fm:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: =ButtonAppearance.Transparent
+                        BasePaletteColor: =gblTheme.Primary
+                        BorderColor: =gblTheme.AccentLine
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =1
+                        Color: =gblTheme.PrimaryInk
+                        FillPortions: =0
+                        FontWeight: =""
+                        Height: =36
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =// =====================================================================================
+                          // btnAdmDeact_fm.OnSelect - the selected person is deactivated.
+                          // Active = No and TimeOffRequest = No are set on their row. The row stays on the Admins list.
+                          // The row is kept in locAdmLast, so that it can be put back by btnAdmUndo_fm.
+                          // GUARD: it cannot be run twice by a second tap (locAdmBusy). A person cannot deactivate themselves, and one administrator must remain.
+                          // ERRORS: IfError is placed around the Patch itself, so a failure is caught where it happens.
+                          // AFFECTS: the Admins list (one row), locAdmMsg, locAdmLast, locAdmSel, then colAdmins and gblIsAdmin (btnAdmin_fm).
+                          // =====================================================================================
+                          If(!locAdmBusy,
+                          Set(locAdmBusy, true);
+                          Set(locAdmErr, "");
+                          Set(locAdmRec, LookUp(colAdmins, ID = locAdmSel));
+                          If(IsBlank(locAdmRec.ID), Set(locAdmErr, "No one is selected."));
+                          If(IsBlank(locAdmErr) && Lower(locAdmRec.Admin.Email) = gblUser.Mail, Set(locAdmErr, "You cannot deactivate yourself."));
+                          If(IsBlank(locAdmErr) && CountRows(Filter(colAdmins, Active = true)) <= 1, Set(locAdmErr, "At least one administrator must remain."));
+                          If(IsBlank(locAdmErr), Set(locAdmSaved, IfError(Patch('Time Off Request Admin List', LookUp('Time Off Request Admin List', ID = locAdmSel), {Active: false, TimeOffRequest: false}), Set(locAdmErr, FirstError.Message); Blank())));
+                          Set(locAdmMsg, If(IsBlank(locAdmErr), locAdmRec.Admin.DisplayName & " was deactivated.", "Not deactivated. " & locAdmErr));
+                          If(IsBlank(locAdmErr), Set(locAdmLast, locAdmRec); Set(locAdmSel, 0));
+                          Select(btnAdmin_fm);
+                          Set(locAdmBusy, false)
+                          )
+                        Text: ="Deactivate"
+                        Visible: |-
+                          =// Offered for an active administrator, and not while the delete question is open.
+                          !locAdmConf && LookUp(colAdmins, ID = locAdmSel).Active
+                        Width: =100
+                  - btnAdmDel_fm:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: =ButtonAppearance.Transparent
+                        BasePaletteColor: =gblTheme.Primary
+                        BorderColor: =gblTheme.Alert
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =1
+                        Color: =gblTheme.Alert
+                        FillPortions: =0
+                        FontWeight: =""
+                        Height: =36
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =// The question before a delete is opened in the strip. Nothing is deleted here. AFFECTS: locAdmConf.
+                          Set(locAdmConf, true)
+                        Text: ="Delete"
+                        Visible: =!locAdmConf
+                        Width: =80
+                  - btnAdmDelNo_fm:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: =ButtonAppearance.Transparent
+                        BasePaletteColor: =gblTheme.Primary
+                        BorderColor: =gblTheme.AccentLine
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =1
+                        Color: =gblTheme.PrimaryInk
+                        FillPortions: =0
+                        FontWeight: =""
+                        Height: =36
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =// The delete question is closed; nothing was deleted. AFFECTS: locAdmConf.
+                          Set(locAdmConf, false)
+                        Text: ="Cancel"
+                        Visible: =locAdmConf
+                        Width: =90
+                  - btnAdmDelYes_fm:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Center
+                        BasePaletteColor: =gblTheme.Alert
+                        BorderThickness: =0
+                        Color: =gblTheme.OnPrimary
+                        FillPortions: =0
+                        FontWeight: =""
+                        Height: =36
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =// =====================================================================================
+                          // btnAdmDelYes_fm.OnSelect - the selected person's row is deleted from the Admins list. It is run only from the red question in the strip.
+                          // The row is deleted for every app that uses the list. It cannot be undone.
+                          // GUARD: it cannot be run twice by a second tap (locAdmBusy). A person cannot delete themselves, and one administrator must remain.
+                          // ERRORS: IfError is placed around the Remove itself, so a failure is caught where it happens.
+                          // AFFECTS: the Admins list (one row deleted), locAdmMsg, locAdmLast, locAdmSel, locAdmConf, then colAdmins and gblIsAdmin (btnAdmin_fm).
+                          // =====================================================================================
+                          If(!locAdmBusy,
+                          Set(locAdmBusy, true);
+                          Set(locAdmErr, "");
+                          Set(locAdmRec, LookUp(colAdmins, ID = locAdmSel));
+                          If(IsBlank(locAdmRec.ID), Set(locAdmErr, "No one is selected."));
+                          If(IsBlank(locAdmErr) && Lower(locAdmRec.Admin.Email) = gblUser.Mail, Set(locAdmErr, "You cannot delete yourself."));
+                          If(IsBlank(locAdmErr) && locAdmRec.Active && CountRows(Filter(colAdmins, Active = true)) <= 1, Set(locAdmErr, "At least one administrator must remain."));
+                          If(IsBlank(locAdmErr), IfError(Remove('Time Off Request Admin List', LookUp('Time Off Request Admin List', ID = locAdmSel)), Set(locAdmErr, FirstError.Message)));
+                          Set(locAdmMsg, If(IsBlank(locAdmErr), locAdmRec.Admin.DisplayName & " was deleted from the Admins list.", "Not deleted. " & locAdmErr));
+                          Set(locAdmLast, Blank());
+                          Set(locAdmConf, false);
+                          If(IsBlank(locAdmErr), Set(locAdmSel, 0));
+                          Select(btnAdmin_fm);
+                          Set(locAdmBusy, false)
+                          )
+                        Text: ="Delete"
+                        Visible: =locAdmConf
+                        Width: =90
+      - conAdmAdd_fm:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            AlignInContainer: =AlignInContainer.SetByContainer
+            DropShadow: =DropShadow.None
+            FillPortions: =0
+            Height: =ctlH
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - cmbAdmAdd_fm:
+                Control: ModernCombobox@1.1.2
+                Properties:
+                  Appearance: =Appearance.FilledLighter
+                  BasePaletteColor: =gblTheme.Primary
+                  BorderColor: =gblTheme.Line
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  DefaultSelectedItems: =_NoPeople
+                  DelayOutput: =true
+                  Fill: =gblTheme.White
+                  FillPortions: =1
+                  Height: =ctlH
+                  InputTextPlaceholder: |-
+                    ="Add a person: search by name"
+                  ItemDisplayText: =ThisItem.DisplayName & "  ·  " & ThisItem.Mail
+                  Items: |-
+                    =// PEOPLE SEARCH. Nothing is asked of Microsoft 365 until two letters have been typed.
+                    // An empty list is shown instead of an error when a search fails.
+                    // READ BY: this picker's OnChange.
+                    If(Len(Trim(Self.SearchText)) < 2, _NoPeople,
+                       IfError(ForAll(Office365Users.SearchUserV2({searchTerm: Trim(Self.SearchText), top: 15, isSearchTermRequired: true}).value As u,
+                           {DisplayName: u.DisplayName, Mail: Lower(Coalesce(u.Mail, u.UserPrincipalName)), UserPrincipalName: Lower(u.UserPrincipalName),
+                            Department: Coalesce(u.Department, ""), JobTitle: Coalesce(u.JobTitle, "")}), _NoPeople))
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =120
+                  SelectMultiple: =false
+                  Width: =240
+            - btnAdmAdd_fm:
+                Control: ModernButton@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  BasePaletteColor: =gblTheme.Primary
+                  BorderColor: =gblTheme.Primary
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =0
+                  Color: =gblTheme.OnPrimary
+                  FontWeight: =""
+                  Height: =ctlH
+                  Layout: =ButtonLayout.TextOnly
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: |-
+                    =// =====================================================================================
+                    // btnAdmAdd_fm.OnSelect - the picked person is made a Time Off administrator.
+                    // A person with no row is given one (Active = Yes, TimeOffRequest = Yes). A person with a row is given TimeOffRequest = Yes.
+                    // A person whose row is switched off (deactivated) is switched on again: Active = Yes and TimeOffRequest = Yes.
+                    // GUARD: the same person cannot be added twice by a second tap (locAdmBusy).
+                    // ERRORS: IfError is placed around each call itself, so a failure is caught where it happens.
+                    // AFFECTS: the Admins list (one row), locAdmMsg, then colAdmins and gblIsAdmin (btnAdmin_fm).
+                    // =====================================================================================
+                    If(!locAdmBusy,
+                    Set(locAdmBusy, true);
+                    Set(locAdmErr, "");
+                    If(IsBlank(cmbAdmAdd_fm.Selected.Mail), Set(locAdmErr, "Search for a person and pick them first."));
+                    If(IsBlank(locAdmErr), Set(locAdmRow, IfError(LookUp('Time Off Request Admin List', Admin.Email = cmbAdmAdd_fm.Selected.Mail), Set(locAdmErr, FirstError.Message); Blank())));
+                    If(IsBlank(locAdmErr), Set(locAdmSaved, IfError(If(IsBlank(locAdmRow.ID),
+                                Patch('Time Off Request Admin List', Defaults('Time Off Request Admin List'), {Title: cmbAdmAdd_fm.Selected.DisplayName, Admin: {Claims: "i:0#.f|membership|" & cmbAdmAdd_fm.Selected.UserPrincipalName, DisplayName: cmbAdmAdd_fm.Selected.DisplayName, Email: cmbAdmAdd_fm.Selected.Mail, Department: cmbAdmAdd_fm.Selected.Department, JobTitle: cmbAdmAdd_fm.Selected.JobTitle, Picture: ""}, Active: true, TimeOffRequest: true}),
+                                Patch('Time Off Request Admin List', locAdmRow, {Active: true, TimeOffRequest: true})), Set(locAdmErr, FirstError.Message); Blank())));
+                    If(IsBlank(locAdmErr) && IsBlankOrError(locAdmSaved.ID), Set(locAdmErr, "SharePoint did not confirm the change."));
+                    Set(locAdmMsg, If(IsBlank(locAdmErr), cmbAdmAdd_fm.Selected.DisplayName & " is now an administrator.", "Not added. " & locAdmErr));
+                    If(IsBlank(locAdmErr), Reset(cmbAdmAdd_fm); Set(locAdmLast, Blank()));
+                    Select(btnAdmin_fm);
+                    Set(locAdmBusy, false)
+                    )
+                  Text: ="Add"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =80
+      - conAdmMsg_fm:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            FillPortions: =0
+            Height: =40
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Visible: =!IsBlank(locAdmMsg)
+            Width: =Parent.Width
+          Children:
+            - txtAdmMsg_fm:
+                Control: Text@0.0.51
+                Properties:
+                  Align: ='TextCanvas.Align'.Start
+                  AlignInContainer: =AlignInContainer.Center
+                  AutoHeight: =false
+                  FillPortions: =1
+                  FontColor: =gblTheme.Sky
+                  Height: =40
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =80
+                  Size: =13
+                  Text: =locAdmMsg
+                  VerticalAlign: =VerticalAlign.Middle
+                  Weight: ='TextCanvas.Weight'.Regular
+                  Width: =100
+                  Wrap: =true
+            - btnAdmUndo_fm:
+                Control: ModernButton@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AlignInContainer: =AlignInContainer.Center
+                  Appearance: =ButtonAppearance.Transparent
+                  BasePaletteColor: =gblTheme.Primary
+                  BorderColor: =gblTheme.AccentLine
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  Color: =gblTheme.PrimaryInk
+                  FillPortions: =0
+                  FontWeight: =""
+                  Height: =36
+                  Layout: =ButtonLayout.TextOnly
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: |-
+                    =// =====================================================================================
+                    // btnAdmUndo_fm.OnSelect - the person who was deactivated last is made an administrator again.
+                    // Active = Yes and TimeOffRequest = Yes are set back on their row.
+                    // GUARD: it cannot be run twice by a second tap (locAdmBusy).
+                    // ERRORS: IfError is placed around the Patch itself.
+                    // AFFECTS: the Admins list (one row), locAdmMsg, locAdmLast, then colAdmins and gblIsAdmin (btnAdmin_fm).
+                    // =====================================================================================
+                    If(!locAdmBusy && !IsBlank(locAdmLast.ID),
+                    Set(locAdmBusy, true);
+                    Set(locAdmErr, "");
+                    Set(locAdmSaved, IfError(Patch('Time Off Request Admin List', LookUp('Time Off Request Admin List', ID = locAdmLast.ID), {Active: true, TimeOffRequest: true}), Set(locAdmErr, FirstError.Message); Blank()));
+                    Set(locAdmMsg, If(IsBlank(locAdmErr), locAdmLast.Admin.DisplayName & " is an administrator again.", "Not put back. " & locAdmErr));
+                    If(IsBlank(locAdmErr), Set(locAdmLast, Blank()));
+                    Select(btnAdmin_fm);
+                    Set(locAdmBusy, false)
+                    )
+                  Text: ="Undo"
+                  Visible: |-
+                    =// Shown after a person has been deactivated, until it is used, another change is made, or the pop-up is opened again. READS: locAdmLast.
+                    !IsBlank(locAdmLast.ID)
+                  Width: =70
+      - conAdmOff_fm:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =gblTheme.Line
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =gblTheme.Paper
+            FillPortions: =0
+            Height: |-
+              =// measured: the bar (36), the list as far as it is rolled open, 8 under it while any of it shows, and the edge (2).
+              2 + 36 + If(galAdmOff_fm.Visible, galAdmOff_fm.Height + If(galAdmOff_fm.Height > 0, 8, 0), 0)
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingBottom: =1
+            PaddingLeft: =12
+            PaddingRight: =12
+            PaddingTop: =1
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Visible: |-
+              =// Shown only when someone is deactivated.
+              CountRows(Filter(colAdmins, Active = false)) > 0
+            Width: =Parent.Width
+          Children:
+            - conAdmOffH_fm:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =36
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =6
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =Parent.Width - 24
+                Children:
+                  - imgAdmArrow_fm:
+                      Control: Image@2.2.3
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Height: =14
+                        Image: |-
+                          =// The arrow of the Deactivated section: it points right when the section is shut and turns down as it rolls open.
+                          // READS: locAdmOffOpen, locAdmRoll, tmrAdmRoll_fm, gblHex.
+                          With({k: With({p: If(locAdmRoll, Min(1, tmrAdmRoll_fm.Value / 360), 1)}, With({e: 1 - (1 - p) * (1 - p)}, If(locAdmOffOpen, e, 1 - e)))},
+                              "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='" & gblHex.Muted & "' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'>" &
+                              "<path d='M5 3l4 4-4 4' transform='rotate(" & Text(Round(k * 90, 0)) & " 7 7)'/></svg>"))
+                        LayoutMinHeight: =14
+                        LayoutMinWidth: =14
+                        Width: =14
+                  - btnAdmOffT_fm:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        Align: =Align.Start
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: =ButtonAppearance.Transparent
+                        BasePaletteColor: =gblTheme.Primary
+                        BorderThickness: =0
+                        Color: =gblTheme.Muted
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Semibold
+                        Height: =36
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =// The Deactivated section is rolled open or shut. The timer is set back to its start and run once; the section's height follows it.
+                          // AFFECTS: locAdmOffOpen, locAdmRoll, tmrAdmRoll_fm. READ BY: galAdmOff_fm, imgAdmArrow_fm, conAdmOff_fm.
+                          Set(locAdmOffOpen, !locAdmOffOpen);
+                          Reset(tmrAdmRoll_fm);
+                          Set(locAdmRoll, true)
+                        Text: |-
+                          =// The section's name, how many people are in it, and what a press does.
+                          "Deactivated (" & CountRows(Filter(colAdmins, Active = false)) & ")  -  " & If(locAdmOffOpen, "Hide", "Show")
+                        Width: =100
+            - galAdmOff_fm:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  FillPortions: =0
+                  Height: |-
+                    =// How far open the Deactivated section is, from 0 to 1. While the timer runs it follows the timer and slows down at the end; when it is still, the section is fully open or fully shut.
+                    // Its full height is 48 for each person, three at most (the rest is scrolled).
+                    RoundDown(Min(3, CountRows(Filter(colAdmins, Active = false))) * 48 * With({p: If(locAdmRoll, Min(1, tmrAdmRoll_fm.Value / 360), 1)}, With({e: 1 - (1 - p) * (1 - p)}, If(locAdmOffOpen, e, 1 - e))), 0)
+                  Items: |-
+                    =// The people who are switched off on the Admins list (Active = No), as loaded by btnAdmin_fm. SharePoint is not called here.
+                    Sort(Filter(colAdmins, Active = false), Admin.DisplayName, SortOrder.Ascending)
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =16
+                  TemplatePadding: =0
+                  TemplateSize: =48
+                  Visible: |-
+                    =// Taken away when it is fully shut, so that nothing in it can be reached.
+                    locAdmOffOpen || locAdmRoll
+                  Width: =Parent.Width - 24
+                Children:
+                  - conAdmOffChip_fm:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =If(ThisItem.ID = locAdmSel, gblTheme.Primary, gblTheme.Line)
+                        BorderStyle: =BorderStyle.Dashed
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =gblTheme.White
+                        FillPortions: =0
+                        Height: =42
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =0
+                        PaddingLeft: =4
+                        PaddingRight: =6
+                        PaddingTop: =0
+                        RadiusBottomLeft: =21
+                        RadiusBottomRight: =21
+                        RadiusTopLeft: =21
+                        RadiusTopRight: =21
+                        Width: =Parent.TemplateWidth - 16
+                        X: =0
+                        Y: =0
+                      Children:
+                        - imgAdmOffIni_fm:
+                            Control: Image@2.2.3
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
+                              Height: =32
+                              Image: |-
+                                =// The initials of the person in a ring: the first letter of the first and of the last word of the name.
+                                // READS: gblHex. READ BY: nothing else.
+                                With({nm: Trim(ThisItem.Admin.DisplayName)},
+                                    "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15.500' fill='" & gblHex.Soft & "' stroke='" & gblHex.Line & "'/>" &
+                                    "<text x='16' y='20.500' font-family='Segoe UI,Arial,sans-serif' font-size='12' font-weight='700' text-anchor='middle' fill='" & gblHex.Muted & "'>" &
+                                    EncodeHTML(Upper(Left(nm, 1) & If(" " in nm, Left(Last(Split(nm, " ")).Value, 1), ""))) & "</text></svg>"))
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =32
+                        - conAdmOffNm_fm:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
+                              FillPortions: =1
+                              Height: =34
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =0
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =40
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =100
+                            Children:
+                              - txtAdmOffNm_fm:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Start
+                                    AutoHeight: =false
+                                    FillPortions: =0
+                                    FontColor: =gblTheme.Muted
+                                    Height: =18
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =13
+                                    Text: |-
+                                      =// The person's name; "(you)" is added on my own chip.
+                                      ThisItem.Admin.DisplayName & If(Lower(ThisItem.Admin.Email) = gblUser.Mail, " (you)", "")
+                                    Tooltip: =ThisItem.Admin.DisplayName
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtAdmOffEm_fm:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Start
+                                    AutoHeight: =false
+                                    FillPortions: =0
+                                    FontColor: =gblTheme.Muted
+                                    Height: =16
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =10.5
+                                    Text: =ThisItem.Admin.Email
+                                    Tooltip: =ThisItem.Admin.Email
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Weight: ='TextCanvas.Weight'.Regular
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                        - btnAdmRe_fm:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              Align: =Align.Center
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =ButtonAppearance.Transparent
+                              BasePaletteColor: =gblTheme.Primary
+                              BorderColor: =gblTheme.AccentLine
+                              BorderStyle: =BorderStyle.Solid
+                              BorderThickness: =1
+                              Color: =gblTheme.PrimaryInk
+                              FillPortions: =0
+                              FontWeight: =""
+                              Height: =28
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =// =====================================================================================
+                                // btnAdmRe_fm.OnSelect - this deactivated person is made an administrator again.
+                                // Active = Yes and TimeOffRequest = Yes are set on their row.
+                                // GUARD: it cannot be run twice by a second tap (locAdmBusy).
+                                // ERRORS: IfError is placed around the Patch itself.
+                                // AFFECTS: the Admins list (one row), locAdmMsg, locAdmLast, locAdmSel, then colAdmins and gblIsAdmin (btnAdmin_fm).
+                                // =====================================================================================
+                                If(!locAdmBusy,
+                                Set(locAdmBusy, true);
+                                Set(locAdmErr, "");
+                                Set(locAdmSaved, IfError(Patch('Time Off Request Admin List', LookUp('Time Off Request Admin List', ID = ThisItem.ID), {Active: true, TimeOffRequest: true}), Set(locAdmErr, FirstError.Message); Blank()));
+                                Set(locAdmMsg, If(IsBlank(locAdmErr), ThisItem.Admin.DisplayName & " is an administrator again.", "Not reactivated. " & locAdmErr));
+                                Set(locAdmLast, Blank());
+                                Set(locAdmSel, 0);
+                                Select(btnAdmin_fm);
+                                Set(locAdmBusy, false)
+                                )
+                              Text: ="Reactivate"
+                              Tooltip: ="Make " & ThisItem.Admin.DisplayName & " an administrator again"
+                              Width: =96
+                        - btnAdmOffMore_fm:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Actions for " & ThisItem.Admin.DisplayName
+                              Align: =Align.Center
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =ButtonAppearance.Transparent
+                              BasePaletteColor: =gblTheme.Primary
+                              BorderThickness: =0
+                              Color: =gblTheme.Muted
+                              FillPortions: =0
+                              FontWeight: =""
+                              Height: =28
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =// The chip is selected, or let go when it is selected already, and the two actions are shown in the strip under the chips. A question that was open in the strip is closed.
+                                // AFFECTS: locAdmSel, locAdmConf. READ BY: conAdmAct_fm, conAdmChip_fm, conAdmOffChip_fm.
+                                Set(locAdmSel, If(locAdmSel = ThisItem.ID, 0, ThisItem.ID));
+                                Set(locAdmConf, false)
+                              Text: ="..."
+                              Tooltip: ="Delete " & ThisItem.Admin.DisplayName
+                              Width: =28
+      - tmrAdmRoll_fm:
+          Control: Timer@2.1.0
+          Properties:
+            AutoPause: =false
+            AutoStart: =false
+            Duration: =360
+            Height: =30
+            OnTimerEnd: |-
+              =// The roll is over: the section is fully open or fully shut. AFFECTS: locAdmRoll.
+              Set(locAdmRoll, false)
+            Repeat: =false
+            Start: |-
+              =// Run once each time the Deactivated bar is pressed. READS: locAdmRoll (set by btnAdmOffT_fm).
+              locAdmRoll
+            Visible: =false
+            Width: =80
+      - conDlgBAdm_fm:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            AlignInContainer: =AlignInContainer.SetByContainer
+            DropShadow: =DropShadow.None
+            FillPortions: =0
+            Height: =ctlH
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =10
+            LayoutJustifyContent: =LayoutJustifyContent.End
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - btnDlgKeepAdm_fm:
+                Control: ModernButton@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  BasePaletteColor: =gblTheme.Primary
+                  BorderColor: =gblTheme.Primary
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =0
+                  Color: =gblTheme.OnPrimary
+                  FontWeight: =""
+                  Height: =ctlH
+                  Layout: =ButtonLayout.TextOnly
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: |-
+                    =// The Admins dialog is closed. AFFECTS: gblDlg.
+                    Set(gblDlg, "")
+                  Text: ="Close"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =100

@@ -1,0 +1,86 @@
+TIME OFF REQUEST - THE ADMINISTRATORS POP-UP: CHIPS, DEACTIVATE, DELETE
+3 Dec 2026 (with the wider pop-up of request 65)
+
+This replaces the steps and the two paste files sent earlier for the chips (TimeOff_AdminChips_Steps.txt and its two paste files). Do not use those.
+It works whether or not those earlier steps were done.
+
+WHAT IT DOES
+- Each administrator is a chip: initials, name, email in small type. My own chip is green and has no actions.
+- "..." on a chip selects it; a strip under the chips offers Deactivate and Delete.
+- Deactivate: Active = No and TimeOffRequest = No on the row; the row stays. A line says who was deactivated, with Undo.
+- Delete: the strip turns red and asks first. On Delete the row is deleted from the Admins list. No undo.
+- Deactivated section: a bar that rolls open and shut. Each person in it has Reactivate (both columns back to Yes) and "..." for Delete.
+- Add: a person who is deactivated is switched on again by Add as well.
+
+BEFORE YOU START: administrators need Delete permission on the Time Off Request Admin List, or Delete will say "Not deleted" with SharePoint's reason.
+
+Nine steps. Keep to the order. Red errors are shown between steps 4 and 6; they are gone after step 6.
+
+----- STEP 1.  App > OnStart: one line -----
+FIND:
+Set(locAdmBusy, false)
+REPLACE WITH:
+Set(locAdmBusy, false);
+// The administrators pop-up: the chip that is selected (0 = none), whether the delete question is open, and whether the Deactivated section is open or rolling.
+// READ BY: conAdmAct_fm, conAdmChip_fm, galAdmOff_fm, tmrAdmRoll_fm.
+Set(locAdmSel, 0);
+Set(locAdmConf, false);
+Set(locAdmOffOpen, false);
+Set(locAdmRoll, false)
+
+----- STEP 2.  btnAdmin_fm > OnSelect: one line (this is the hidden button that loads the administrators) -----
+FIND:
+    ClearCollect(colAdmins, Filter('Time Off Request Admin List', TimeOffRequest = true)),
+REPLACE WITH:
+    // The administrators (TimeOffRequest = Yes) and the people who are switched off (Active = No), so that the Deactivated section can be shown.
+    ClearCollect(colAdmins, Filter('Time Off Request Admin List', TimeOffRequest = true || Active = false)),
+
+----- STEP 3.  btnAdmins_fm > OnSelect: one line (the button that opens the pop-up) -----
+FIND:
+Set(locAdmMsg, ""); Reset(cmbAdmAdd_fm); Set(gblDlg, "admins")
+REPLACE WITH:
+Set(locAdmMsg, ""); Set(locAdmSel, 0); Set(locAdmConf, false); Set(locAdmLast, Blank()); Set(locAdmOffOpen, false); Set(locAdmRoll, false); Reset(cmbAdmAdd_fm); Set(gblDlg, "admins")
+
+----- STEP 4.  Delete four things from conDlgCAdm_fm -----
+In the tree view, inside conDlgAdm_fm > conDlgCAdm_fm, delete: galAdm_fm, conAdmAdd_fm, txtAdmMsg_fm, conDlgBAdm_fm.
+Keep txtDlgTAdm_fm (the title) and txtDlgMAdm_fm (the line under it).
+
+----- STEP 5.  Paste the new body -----
+Open TimeOff_Paste_AdminsBody.txt, select all, copy. In the tree view, right-click conDlgCAdm_fm > Paste (Paste code).
+conAdmBody_fm appears under txtDlgMAdm_fm. It holds 36 controls: the chips, the action strip, the add row, the message line with Undo, the Deactivated section, a hidden timer, and Close.
+
+----- STEP 6.  conDlgCAdm_fm > Height -----
+// measured: padding 20 + 22, the title (28), the line under it, and the body, with 12 between each. Nothing is auto-height.
+20 + 22 + 28 + 12 + txtDlgMAdm_fm.Height + 12 + conAdmBody_fm.Height
+
+----- STEP 7.  conDlgCAdm_fm > Width (it was 540; only the number changes) -----
+// 720 wide at most, so that long names and emails have room in the chips; never wider than the screen less 16 on each side. In whole pixels.
+// READ BY: everything inside the pop-up measures itself from this width.
+RoundDown(Min(720, Parent.Width - 32), 0)
+
+----- STEP 8.  txtDlgTAdm_fm > Text -----
+// The title, with how many administrators there are. READS: colAdmins (loaded by btnAdmin_fm).
+"Time Off administrators (" & CountRows(Filter(colAdmins, Active = true)) & ")"
+
+----- STEP 9.  txtDlgMAdm_fm > Text -----
+"They can submit a request for someone else and change its supervisor."
+
+CHECK: no red error is left. Searching the app for conAdmRow_fm, btnAdmRm_fm and btnAdmX_fm finds nothing. Save and publish.
+
+TEST (use a test person, not a real administrator, for 3 to 7)
+1. Open Administrators: the pop-up is 720 wide on a normal window; the title has the count; each person is a chip; my own chip is green with no "...".
+2. Add a test person: a chip appears, the count goes up, the line says they are now an administrator.
+3. "..." on that chip: it gets a dark edge and the strip shows their name, Deactivate and Delete. "..." again lets go.
+4. Deactivate: the chip goes; the line says "was deactivated" with Undo; the Deactivated bar appears. In the list the row has Active = No and TimeOffRequest = No.
+5. Undo: the chip is back; both columns are Yes.
+6. Deactivate again, press the Deactivated bar: it rolls open, the arrow turns, the person is there with Reactivate. Press the bar again: it rolls shut.
+7. In the open section press "..." then Delete: the strip turns red and asks. Cancel: nothing happens. Delete again, then Delete: the line says "was deleted from the Admins list" and the row is gone from the list.
+8. Add a person who is deactivated: they come back as an administrator.
+9. Phone width: one chip across; in the strip the buttons go under the words.
+10. Close and open the pop-up: nothing is selected, the section is shut, the line is empty.
+
+KNOWN LIMITS
+- The Deactivated section lists every row of the Admins list with Active = No, whichever app switched it off: the list has no column that says who did.
+- The roll follows a timer, so it moves in a few steps and not as smoothly as in the mock-up.
+- A name longer than about 35 letters, or an email longer than about 44, is cut at the end of its line; the whole text is in its tooltip.
+- The chips are all the same width (two across); the "..." and the arrow of the bar are plain characters and a small drawing.
