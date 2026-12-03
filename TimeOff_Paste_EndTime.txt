@@ -1,0 +1,106 @@
+- conEndT_fm:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      AlignInContainer: =AlignInContainer.SetByContainer
+      DropShadow: =DropShadow.None
+      FillPortions: =0
+      Height: =ctlH
+      LayoutDirection: =LayoutDirection.Horizontal
+      LayoutGap: =8
+      LayoutMinHeight: =16
+      LayoutMinWidth: =16
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Width: =Parent.Width
+    Children:
+      - cmbEndH_fm:
+          Control: ModernCombobox@1.1.2
+          Properties:
+            AccessibleLabel: ="End hour"
+            Appearance: =Appearance.FilledLighter
+            BasePaletteColor: =gblTheme.Primary
+            BorderColor: =gblTheme.Line
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            DefaultSelectedItems: |-
+              =// The hour of the end time worked out by btnLoad_fm (locEndMin: minutes after midnight), on the 12-hour clock: hour 0 and hour 12 are both shown as 12.
+              // Nothing is chosen while locEndMin is still blank (before the app has started).
+              // READ BY: btnSave_fm, txtNeedWhen_fm, txtHrsSug_fm.
+              Filter(_Hours, !IsBlank(locEndMin) && Value = If(Mod(RoundDown(locEndMin / 60, 0), 12) = 0, 12, Mod(RoundDown(locEndMin / 60, 0), 12)))
+            DisplayMode: |-
+              =// Made read-only once the request has been submitted. READS: canEdit (App.Formulas).
+              If(canEdit, DisplayMode.Edit, DisplayMode.View)
+            Fill: =gblTheme.White
+            FillPortions: =0
+            Height: =ctlH
+            InputTextPlaceholder: ="Hour"
+            IsSearchable: =false
+            ItemDisplayText: =ThisItem.Label
+            Items: =_Hours
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            SelectMultiple: =false
+            Width: |-
+              =// A third of the row in whole pixels, with the two gaps of 8 taken off and 1 kept spare, so the three never wrap.
+              RoundDown((Parent.Width - 16) / 3, 0) - 1
+      - cmbEndM_fm:
+          Control: ModernCombobox@1.1.2
+          Properties:
+            AccessibleLabel: ="End minute"
+            Appearance: =Appearance.FilledLighter
+            BasePaletteColor: =gblTheme.Primary
+            BorderColor: =gblTheme.Line
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            DefaultSelectedItems: |-
+              =// The minutes of the end time worked out by btnLoad_fm (locEndMin). A saved time that is not on a quarter hour is left empty, as it was by the old list.
+              // READ BY: btnSave_fm, txtNeedWhen_fm, txtHrsSug_fm.
+              Filter(_Minutes, !IsBlank(locEndMin) && Value = Mod(locEndMin, 60))
+            DisplayMode: |-
+              =// Made read-only once the request has been submitted. READS: canEdit (App.Formulas).
+              If(canEdit, DisplayMode.Edit, DisplayMode.View)
+            Fill: =gblTheme.White
+            FillPortions: =0
+            Height: =ctlH
+            InputTextPlaceholder: ="Min"
+            IsSearchable: =false
+            ItemDisplayText: =ThisItem.Label
+            Items: =_Minutes
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            SelectMultiple: =false
+            Width: |-
+              =// A third of the row in whole pixels, with the two gaps of 8 taken off and 1 kept spare, so the three never wrap.
+              RoundDown((Parent.Width - 16) / 3, 0) - 1
+      - cmbEndA_fm:
+          Control: ModernCombobox@1.1.2
+          Properties:
+            AccessibleLabel: ="End AM or PM"
+            Appearance: =Appearance.FilledLighter
+            BasePaletteColor: =gblTheme.Primary
+            BorderColor: =gblTheme.Line
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            DefaultSelectedItems: |-
+              =// AM before noon, PM from noon on (locEndMin is minutes after midnight; noon is 720).
+              // READ BY: btnSave_fm, txtNeedWhen_fm, txtHrsSug_fm.
+              Filter(_AmPm, !IsBlank(locEndMin) && Value = If(locEndMin >= 720, "PM", "AM"))
+            DisplayMode: |-
+              =// Made read-only once the request has been submitted. READS: canEdit (App.Formulas).
+              If(canEdit, DisplayMode.Edit, DisplayMode.View)
+            Fill: =gblTheme.White
+            FillPortions: =0
+            Height: =ctlH
+            InputTextPlaceholder: ="AM/PM"
+            IsSearchable: =false
+            ItemDisplayText: =ThisItem.Value
+            Items: =_AmPm
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            SelectMultiple: =false
+            Width: |-
+              =// A third of the row in whole pixels, with the two gaps of 8 taken off and 1 kept spare, so the three never wrap.
+              RoundDown((Parent.Width - 16) / 3, 0) - 1

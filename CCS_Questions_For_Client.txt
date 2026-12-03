@@ -1,0 +1,30 @@
+CENTER FOR CHARTER SCHOOLS - FORM MODERNIZATION
+QUESTIONS FOR THE CENTER
+3 Dec 2026
+
+12 questions in 6 areas. The code in brackets is the question's number in our list.
+
+
+ALL APPS
+1. For the forms that will use the default SharePoint form: does any of them need an email notification? [ALL-6]
+
+TIME OFF REQUEST - THE FORM
+2. What is the Temp column on the Staff Supervisors list used for? [TOA-2]
+3. After a request is submitted, should the requester be able to change it or reopen it? [TOA-3]
+4. Are the FMLA type choices in the list the right ones? [TOA-10]
+5. Who may open a request from its link: anyone at the Center, or only the requester, the supervisor and administrators? [TOA-11]
+
+TIME OFF REQUEST - THE EMAILS
+6. Is Eastern time right for everyone who gets these emails? [TOF-8]
+7. At go-live, which list and which flow are used: yours in Production, or the ones in the solution? [NEW-2]
+
+SCHOOL ACTIVITY - THE FORM
+8. What is the address of the page with the Visit Type definitions? [SAA-3]
+9. Will you add an Activity ID column to the Chronology list, so that one form can serve both School Activity and Chronology later? [SAA-10]
+
+SCHOOL ACTIVITY - THE EMAILS
+10. Should an email go out only when an entry is created, or after every change? One email for an entry, or one for each purpose? [SAF-2]
+11. With several categories on one entry: does the compliance and governance copy go out when any one of them is Compliance or Governance? [SAF-4]
+
+SCHOOL INSURANCE CERTIFICATE REVIEW
+12. Which fields must be filled in before a review can be saved? [INS-4]

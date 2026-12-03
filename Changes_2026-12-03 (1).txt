@@ -1,0 +1,121 @@
+CHANGES OF 3 DEC 2026 - PASTE-IN TEXT
+Part A: BD Minutes Review 2.1.0 - the blank check in the progress bar (1 change)
+Part B: Time Off Request 2.2.0 - hour, minute and AM/PM boxes in place of the one list of times (11 steps)
+
+Each block is one property: select the control in the tree view, pick the property, then change what the block says.
+"FIND" and "REPLACE WITH" blocks change one place inside a formula and leave the rest of it as it is.
+
+==============================================================================
+PART A - BD MINUTES REVIEW: imgProg_fm > Image
+==============================================================================
+What the trace showed: 28 errors, all the same one: "Invalid operation: division by zero" in imgProg_fm.Image,
+in the first 17 thousandths of a second, before App.OnStart had run. At that moment locTotal is still blank.
+The formula tested "locTotal = 0". A blank is not equal to 0, so the test was passed over and the division was made.
+
+----- FIND (it is there once) -----
+If(locTotal = 0, 0, locTicked / locTotal)
+
+----- REPLACE WITH -----
+If(IsBlank(locTotal) || locTotal = 0, 0, locTicked / locTotal)
+
+Nothing else in the formula changes. To check: open Monitor, run the app again; no "division by zero" line is left.
+
+==============================================================================
+PART B - TIME OFF REQUEST: three boxes for each time
+==============================================================================
+What changes: the one list of 96 times beside each date is replaced by three boxes under the date:
+hour (1 to 12), minute (00, 15, 30, 45) and AM/PM. What is saved does not change.
+The three boxes sit on their own line under the date: beside it there is not room for them (the field is 351 wide at most, 240 on a phone).
+Keep to the order of the steps. Red errors are shown while the steps are half done; they are gone after step 10.
+
+----- STEP 1.  App > Formulas: change the version -----
+FIND:          _AppVersion = "2.2.0"
+REPLACE WITH:  _AppVersion = "2.3.0"
+
+----- STEP 2.  App > Formulas: ADD these lines (anywhere between two formulas; nothing is deleted yet) -----
+// The hours, the minutes and the two halves of the day that are offered by the time boxes.
+// Label is what is shown; Value is what is counted with.
+// READ BY: cmbStartH_fm, cmbStartM_fm, cmbStartA_fm, cmbEndH_fm, cmbEndM_fm, cmbEndA_fm.
+_Hours = ForAll(Sequence(12) As s, {Value: s.Value, Label: Text(s.Value)});
+_Minutes = Table({Value: 0, Label: "00"}, {Value: 15, Label: "15"}, {Value: 30, Label: "30"}, {Value: 45, Label: "45"});
+_AmPm = ["AM", "PM"];
+
+----- STEP 3.  Paste the start time row -----
+Open TimeOff_Paste_StartTime.txt, select all of it, copy. In the tree view, right-click conStartCell_fm > Paste (Paste code).
+A row named conStartT_fm appears as the last thing in conStartCell_fm, under conStartP_fm. It holds cmbStartH_fm, cmbStartM_fm and cmbStartA_fm.
+
+----- STEP 4.  Paste the end time row -----
+The same with TimeOff_Paste_EndTime.txt, pasted on conEndCell_fm. It brings conEndT_fm with cmbEndH_fm, cmbEndM_fm and cmbEndA_fm.
+
+----- STEP 5.  conStartCell_fm > Height (it was: 28 + ctlH) -----
+// measured: the label (22), the date, and the row of three time boxes, with 6 between each. The two rows are each ctlH high.
+// READ BY: conWhenF_fm (its height is measured from the cells).
+28 + ctlH + 6 + ctlH
+
+----- STEP 6.  conEndCell_fm > Height (it was: 28 + ctlH) -----
+// measured: the label (22), the date, and the row of three time boxes, with 6 between each. The two rows are each ctlH high.
+// READ BY: conWhenF_fm (its height is measured from the cells).
+28 + ctlH + 6 + ctlH
+
+----- STEP 7.  txtNeedWhen_fm > Text (replace everything) -----
+// What is still needed by the When section, as one line. READ BY: imgRail_fm, txtFoot_fm, btnSubmit_fm.
+// m1 and m2 are the chosen start and end times as minutes after midnight (8:30 AM = 510). Each is blank until its hour, minute and AM/PM are all chosen.
+// 12 AM is hour 0 and 12 PM is hour 12, so the hour is taken Mod 12 and 720 is added for PM.
+// READS: dteStart_fm, cmbStartH_fm, cmbStartM_fm, cmbStartA_fm, dteEnd_fm, cmbEndH_fm, cmbEndM_fm, cmbEndA_fm, inpHours_fm.
+With({m1: If(IsBlank(cmbStartH_fm.Selected.Value) || IsBlank(cmbStartM_fm.Selected.Value) || IsBlank(cmbStartA_fm.Selected.Value), Blank(), Mod(cmbStartH_fm.Selected.Value, 12) * 60 + cmbStartM_fm.Selected.Value + If(cmbStartA_fm.Selected.Value = "PM", 720, 0)),
+      m2: If(IsBlank(cmbEndH_fm.Selected.Value) || IsBlank(cmbEndM_fm.Selected.Value) || IsBlank(cmbEndA_fm.Selected.Value), Blank(), Mod(cmbEndH_fm.Selected.Value, 12) * 60 + cmbEndM_fm.Selected.Value + If(cmbEndA_fm.Selected.Value = "PM", 720, 0))},
+If(IsBlank(dteStart_fm.SelectedDate) || IsBlank(m1), "Still needed: Start",
+   IsBlank(dteEnd_fm.SelectedDate) || IsBlank(m2), "Still needed: End",
+   DateAdd(dteEnd_fm.SelectedDate, m2, TimeUnit.Minutes) <= DateAdd(dteStart_fm.SelectedDate, m1, TimeUnit.Minutes), "The end must be after the start",
+   !IsMatch(Trim(inpHours_fm.Text), "\d+(\.\d+)?") || Value(Trim(inpHours_fm.Text)) <= 0, "Still needed: Total hours above zero",
+   ""))
+
+----- STEP 8.  txtHrsSug_fm > Text: one line -----
+FIND:
+With({d1: dteStart_fm.SelectedDate, d2: dteEnd_fm.SelectedDate, m1: cmbStartT_fm.Selected.Minutes, m2: cmbEndT_fm.Selected.Minutes},
+REPLACE WITH:
+// m1 and m2: the chosen start and end times as minutes after midnight (blank until hour, minute and AM/PM are all chosen).
+With({d1: dteStart_fm.SelectedDate, d2: dteEnd_fm.SelectedDate,
+      m1: If(IsBlank(cmbStartH_fm.Selected.Value) || IsBlank(cmbStartM_fm.Selected.Value) || IsBlank(cmbStartA_fm.Selected.Value), Blank(), Mod(cmbStartH_fm.Selected.Value, 12) * 60 + cmbStartM_fm.Selected.Value + If(cmbStartA_fm.Selected.Value = "PM", 720, 0)),
+      m2: If(IsBlank(cmbEndH_fm.Selected.Value) || IsBlank(cmbEndM_fm.Selected.Value) || IsBlank(cmbEndA_fm.Selected.Value), Blank(), Mod(cmbEndH_fm.Selected.Value, 12) * 60 + cmbEndM_fm.Selected.Value + If(cmbEndA_fm.Selected.Value = "PM", 720, 0))},
+
+----- STEP 9.  btnSave_fm > OnSelect: four lines, under "---- 1. The form is read once" -----
+FIND:
+Set(locStart, If(IsBlank(dteStart_fm.SelectedDate) || IsBlank(cmbStartT_fm.Selected.Minutes), Blank(),
+    DateAdd(dteStart_fm.SelectedDate, cmbStartT_fm.Selected.Minutes, TimeUnit.Minutes)));
+Set(locEnd, If(IsBlank(dteEnd_fm.SelectedDate) || IsBlank(cmbEndT_fm.Selected.Minutes), Blank(),
+    DateAdd(dteEnd_fm.SelectedDate, cmbEndT_fm.Selected.Minutes, TimeUnit.Minutes)));
+REPLACE WITH:
+// The chosen time is taken from the three boxes as minutes after midnight (m); it is blank until hour, minute and AM/PM are all chosen.
+Set(locStart, With({m: If(IsBlank(cmbStartH_fm.Selected.Value) || IsBlank(cmbStartM_fm.Selected.Value) || IsBlank(cmbStartA_fm.Selected.Value), Blank(), Mod(cmbStartH_fm.Selected.Value, 12) * 60 + cmbStartM_fm.Selected.Value + If(cmbStartA_fm.Selected.Value = "PM", 720, 0))},
+    If(IsBlank(dteStart_fm.SelectedDate) || IsBlank(m), Blank(), DateAdd(dteStart_fm.SelectedDate, m, TimeUnit.Minutes))));
+Set(locEnd, With({m: If(IsBlank(cmbEndH_fm.Selected.Value) || IsBlank(cmbEndM_fm.Selected.Value) || IsBlank(cmbEndA_fm.Selected.Value), Blank(), Mod(cmbEndH_fm.Selected.Value, 12) * 60 + cmbEndM_fm.Selected.Value + If(cmbEndA_fm.Selected.Value = "PM", 720, 0))},
+    If(IsBlank(dteEnd_fm.SelectedDate) || IsBlank(m), Blank(), DateAdd(dteEnd_fm.SelectedDate, m, TimeUnit.Minutes))));
+
+----- STEP 10.  btnLoad_fm > OnSelect: one line -----
+FIND:
+Reset(dteStart_fm); Reset(dteEnd_fm); Reset(cmbStartT_fm); Reset(cmbEndT_fm); Reset(inpHours_fm);
+REPLACE WITH:
+Reset(dteStart_fm); Reset(dteEnd_fm);
+    Reset(cmbStartH_fm); Reset(cmbStartM_fm); Reset(cmbStartA_fm); Reset(cmbEndH_fm); Reset(cmbEndM_fm); Reset(cmbEndA_fm);
+    Reset(inpHours_fm);
+
+----- STEP 11.  Take out the old pickers -----
+a. In the tree view, delete cmbStartT_fm (in conStartP_fm) and cmbEndT_fm (in conEndP_fm). The date box then takes the whole line.
+b. App > Formulas: delete these lines (nothing reads them any more):
+// Every quarter hour of the day, for the two time pickers.
+// READ BY: cmbStartT_fm, cmbEndT_fm.
+_Times = ForAll(Sequence(96, 0, 1) As s, {Minutes: s.Value * 15, Value: Text(Time(RoundDown(s.Value / 4, 0), Mod(s.Value, 4) * 15, 0), "h:mm AM/PM")});
+
+c. Search the app for cmbStartT_fm, cmbEndT_fm and _Times: nothing should be found. No red error should be left. Save and publish.
+
+==============================================================================
+TEST (Time Off)
+==============================================================================
+1. New request: Start shows 8, 00, AM; End shows 5, 00, PM. Suggested hours and the footer behave as before.
+2. Clear the minute box of Start: the footer says "Still needed: Start" and Submit is greyed.
+3. Start 12:00 PM and End 12:00 AM on the same day: "The end must be after the start" (12 AM is midnight at the start of the day).
+4. Start 9:15 AM, End 11:45 AM, same day: suggested hours 2.5.
+5. Submit, then look at the list item: Start Time and End Time are the times that were chosen.
+6. Open that request again: the six boxes show the saved times and are read-only.
+7. Narrow the window to phone width: the three boxes stay on one line under the date; nothing is cut.
