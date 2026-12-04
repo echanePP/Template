@@ -1,0 +1,721 @@
+REDIRECT FORMS, DESIGN B - STEPS FOR ALL SIX LISTS
+4 Dec 2026. Form version 3.0.0. Goes with RedirectForm_B_Paste_Screen.txt (the same paste file is used for every list).
+
+There is one full section for each list, so nothing has to be carried over from another section:
+  1. Time Off Request           (existing form)
+  2. Academy Insurance          (existing form)
+  3. BD Minutes Submission      (existing form)
+  4. School Visit Log           (new form)
+  5. School Status Update Log   (new form)
+  6. School Chronology Log      (existing form; now opens the unified app)
+
+HOW IT WORKS (the same as today's forms, with a new look)
+- What was asked for is recorded when SharePoint opens the form: a new entry, or the ID of the row.
+- The main app is opened in a new tab. Open App does the same again; a press on a button is not stopped by a pop-up blocker.
+- After five seconds a reminder about a stopped new tab is shown. After 15 seconds the panel is closed by itself.
+- For the three School Activity lists the link also carries the purpose (p=visit, p=status or p=chrono).
+- Nothing is saved by the form. Save on the SharePoint panel does nothing.
+
+WHAT IS IN THE PASTE FILE
+conRoot_rf > imgTop_rf (top bar), conStrip_rf (gold strip), conBody_rf > imgCard_rf (the card), conFootLine_rf,
+conFoot_rf > imgFootHint_rf, btnClose_rf, btnOpen_rf, and tmrTick_rf (the one-second timer, hidden).
+The texts are drawn inside the three pictures, so no label control is used. The two buttons are classic buttons,
+the kind your forms already have, so the paste does not depend on modern controls being turned on.
+
+PROPERTIES NOT SEEN ON THAT KIND OF CONTROL IN A FILE SAVED BY YOUR STUDIO
+- Timer: Repeat
+(Repeat on a timer was pasted before, in the Time Off admins pop-up, without an error.)
+
+SIZE
+The drawing is laid out for a form about 444 wide, which is what your existing forms are (444 x 790).
+For the two new forms: Settings > Display, and set the same size if it is different.
+
+==============================================================================
+FORM 1 OF 6: Time Off Request
+==============================================================================
+An EXISTING redirect form.
+Where: Lists > Time Off Request > Integrate > Power Apps > Customize forms.
+Main app: Time Off Request.
+Before step 1: copy the address that is between the quotes on your _appURL line (App > Formulas) to Notepad. It is put back in step 2.
+
+----- STEP 1.  Empty the screen -----
+In the tree view, under the screen, delete: MessageContainer (with Message and LaunchApp inside it) and WaitTimer.
+Nothing but the screen itself is left. Red errors are shown from here until step 8; that is expected.
+
+----- STEP 2.  App > Formulas: replace EVERYTHING that is there with this block -----
+Then put the address between the quotes on the _appURL line.
+// ---- THIS FORM (the only lines that differ from list to list) ----
+// The name of the main app, shown in the top bar. READ BY: imgTop_rf.
+_appTitle = "Time Off Request";
+// The address of the main app. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, btnOpen_rf.
+_appURL = "PUT THE ADDRESS HERE";
+// The purpose that is turned on in the main app when it is opened from this list: "visit", "status" or "chrono".
+// It is "" for an app that has no purposes, and then nothing extra is put on the link. READ BY: the same four.
+_purpose = "";
+// The same purpose in words, for the card ("" when there is none). READ BY: rfLine1, rfLine2.
+_purposeName = "";
+// This form's icon: the inside of a 32 by 32 drawing. READ BY: imgTop_rf, imgCard_rf.
+_iconPath = "<rect x='5' y='7' width='22' height='20' rx='4'/><path d='M5 13h22M11 4v6M21 4v6'/><path d='m12 20 3 3 5-6'/>";
+
+// ---- THE SAME IN EVERY REDIRECT FORM ----
+// The version of this redirect form, so that the build in use can be told in Studio. READ BY: nothing.
+_formVersion = "3.0.0";
+// After this many seconds the panel is closed by itself. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, imgCard_rf, rfLate.
+_closeSeconds = 15;
+// What was asked for, worked out in one place from what was recorded by SharePointIntegration.OnNew, OnEdit and OnView.
+// READ BY: rfOk, rfPill, rfLine1, rfLine2.
+rfIsNew = gblAsked = "new";
+rfIsOpen = gblAsked = "open" && Coalesce(gblItemId, 0) > 0;
+// True while there is a recorded request that can be carried out. READ BY: rfTitle, rfLine2, rfLate, btnOpen_rf, imgFootHint_rf.
+rfOk = rfIsNew || rfIsOpen;
+// The words on the pill in the top bar. READ BY: imgTop_rf.
+rfPill = If(rfIsNew, "New entry", rfIsOpen, "Entry " & gblItemId, "No entry");
+// The heading and the two lines of the card. READ BY: imgCard_rf.
+rfTitle = If(rfOk, "Opening the app", "Not opened");
+rfLine1 = If(
+    rfIsNew, "A new form is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    rfIsOpen, "Entry " & gblItemId & " is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    gblAsked = "open", "SharePoint did not say which entry this is.",
+    "Nothing is waiting to be opened."
+);
+rfLine2 = If(
+    rfIsNew && !IsBlank(_purposeName), "with " & _purposeName & " already turned on.",
+    rfIsOpen && !IsBlank(_purposeName), "with every part of the entry.",
+    !rfOk, "Close this panel, then open the entry again.",
+    ""
+);
+// True once five seconds have passed with the panel still open: the reminder about a stopped new tab is shown from then on. READ BY: imgCard_rf.
+rfLate = rfOk && Coalesce(gblLeft, 0) > 0 && gblLeft <= _closeSeconds - 5;
+
+----- STEP 3.  SharePointIntegration > OnNew -----
+// A NEW entry was asked for from the list.
+// What was asked for is recorded first. The Open App button can only ever repeat what is recorded here.
+// SharePointIntegration.Selected is not read anywhere in this form: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "new");
+Set(gblItemId, 0);
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened in a new tab; the purpose of this list is passed on when the form has one.
+// Where this is stopped by a pop-up blocker, the same is done by the Open App button.
+If(IsBlank(_purpose), Launch(_appURL), Launch(_appURL, {p: _purpose}))
+
+----- STEP 4.  SharePointIntegration > OnEdit -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 5.  SharePointIntegration > OnView (the same text as OnEdit) -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 6.  SharePointIntegration > OnSave -----
+// Nothing is saved by this form: every entry is saved by the main app. Save on the SharePoint panel is left without effect.
+false
+
+----- STEP 7.  SharePointIntegration > OnCancel -----
+// The panel was closed by the user. What was recorded is dropped, so that nothing is carried into the next opening.
+// AFFECTS: gblAsked, gblItemId, gblLeft.
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0)
+
+----- STEP 8.  Paste the screen -----
+Open RedirectForm_B_Paste_Screen.txt, select all, copy.
+In the tree view, right-click the screen > Paste code.
+One container, conRoot_rf, is added, with everything inside it.
+
+----- STEP 9.  Check, save, publish -----
+No red error is left in the app checker.
+Preview is of no use here (nothing is asked for until SharePoint opens the form). File > Save, then Publish to SharePoint.
+Then on the list: New (the app opens), and open a row (the app opens on that entry).
+
+==============================================================================
+FORM 2 OF 6: Academy Insurance
+==============================================================================
+An EXISTING redirect form.
+Where: Lists > Academy Insurance > Integrate > Power Apps > Customize forms.
+Main app: Insurance Certificate Review.
+Before step 1: copy the address that is between the quotes on your _appURL line (App > Formulas) to Notepad. It is put back in step 2.
+
+----- STEP 1.  Empty the screen -----
+In the tree view, under the screen, delete: MessageContainer (with Message and LaunchApp inside it) and WaitTimer.
+Nothing but the screen itself is left. Red errors are shown from here until step 8; that is expected.
+
+----- STEP 2.  App > Formulas: replace EVERYTHING that is there with this block -----
+Then put the address between the quotes on the _appURL line.
+// ---- THIS FORM (the only lines that differ from list to list) ----
+// The name of the main app, shown in the top bar. READ BY: imgTop_rf.
+_appTitle = "Insurance Certificate Review";
+// The address of the main app. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, btnOpen_rf.
+_appURL = "PUT THE ADDRESS HERE";
+// The purpose that is turned on in the main app when it is opened from this list: "visit", "status" or "chrono".
+// It is "" for an app that has no purposes, and then nothing extra is put on the link. READ BY: the same four.
+_purpose = "";
+// The same purpose in words, for the card ("" when there is none). READ BY: rfLine1, rfLine2.
+_purposeName = "";
+// This form's icon: the inside of a 32 by 32 drawing. READ BY: imgTop_rf, imgCard_rf.
+_iconPath = "<path d='M16 4 6 8v7c0 6.5 4.2 11 10 13 5.8-2 10-6.5 10-13V8z'/><path d='m11.5 16 3.2 3.2L21 13'/>";
+
+// ---- THE SAME IN EVERY REDIRECT FORM ----
+// The version of this redirect form, so that the build in use can be told in Studio. READ BY: nothing.
+_formVersion = "3.0.0";
+// After this many seconds the panel is closed by itself. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, imgCard_rf, rfLate.
+_closeSeconds = 15;
+// What was asked for, worked out in one place from what was recorded by SharePointIntegration.OnNew, OnEdit and OnView.
+// READ BY: rfOk, rfPill, rfLine1, rfLine2.
+rfIsNew = gblAsked = "new";
+rfIsOpen = gblAsked = "open" && Coalesce(gblItemId, 0) > 0;
+// True while there is a recorded request that can be carried out. READ BY: rfTitle, rfLine2, rfLate, btnOpen_rf, imgFootHint_rf.
+rfOk = rfIsNew || rfIsOpen;
+// The words on the pill in the top bar. READ BY: imgTop_rf.
+rfPill = If(rfIsNew, "New entry", rfIsOpen, "Entry " & gblItemId, "No entry");
+// The heading and the two lines of the card. READ BY: imgCard_rf.
+rfTitle = If(rfOk, "Opening the app", "Not opened");
+rfLine1 = If(
+    rfIsNew, "A new form is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    rfIsOpen, "Entry " & gblItemId & " is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    gblAsked = "open", "SharePoint did not say which entry this is.",
+    "Nothing is waiting to be opened."
+);
+rfLine2 = If(
+    rfIsNew && !IsBlank(_purposeName), "with " & _purposeName & " already turned on.",
+    rfIsOpen && !IsBlank(_purposeName), "with every part of the entry.",
+    !rfOk, "Close this panel, then open the entry again.",
+    ""
+);
+// True once five seconds have passed with the panel still open: the reminder about a stopped new tab is shown from then on. READ BY: imgCard_rf.
+rfLate = rfOk && Coalesce(gblLeft, 0) > 0 && gblLeft <= _closeSeconds - 5;
+
+----- STEP 3.  SharePointIntegration > OnNew -----
+// A NEW entry was asked for from the list.
+// What was asked for is recorded first. The Open App button can only ever repeat what is recorded here.
+// SharePointIntegration.Selected is not read anywhere in this form: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "new");
+Set(gblItemId, 0);
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened in a new tab; the purpose of this list is passed on when the form has one.
+// Where this is stopped by a pop-up blocker, the same is done by the Open App button.
+If(IsBlank(_purpose), Launch(_appURL), Launch(_appURL, {p: _purpose}))
+
+----- STEP 4.  SharePointIntegration > OnEdit -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 5.  SharePointIntegration > OnView (the same text as OnEdit) -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 6.  SharePointIntegration > OnSave -----
+// Nothing is saved by this form: every entry is saved by the main app. Save on the SharePoint panel is left without effect.
+false
+
+----- STEP 7.  SharePointIntegration > OnCancel -----
+// The panel was closed by the user. What was recorded is dropped, so that nothing is carried into the next opening.
+// AFFECTS: gblAsked, gblItemId, gblLeft.
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0)
+
+----- STEP 8.  Paste the screen -----
+Open RedirectForm_B_Paste_Screen.txt, select all, copy.
+In the tree view, right-click the screen > Paste code.
+One container, conRoot_rf, is added, with everything inside it.
+
+----- STEP 9.  Check, save, publish -----
+No red error is left in the app checker.
+Preview is of no use here (nothing is asked for until SharePoint opens the form). File > Save, then Publish to SharePoint.
+Then on the list: New (the app opens), and open a row (the app opens on that entry).
+
+==============================================================================
+FORM 3 OF 6: BD Minutes Submission
+==============================================================================
+An EXISTING redirect form.
+Where: Lists > BD Minutes Submission > Integrate > Power Apps > Customize forms.
+Main app: BD Minutes Review.
+Before step 1: copy the address that is between the quotes on your _appURL line (App > Formulas) to Notepad. It is put back in step 2.
+
+----- STEP 1.  Empty the screen -----
+In the tree view, under the screen, delete: MessageContainer (with Message and LaunchApp inside it) and WaitTimer.
+Nothing but the screen itself is left. Red errors are shown from here until step 8; that is expected.
+
+----- STEP 2.  App > Formulas: replace EVERYTHING that is there with this block -----
+Then put the address between the quotes on the _appURL line.
+// ---- THIS FORM (the only lines that differ from list to list) ----
+// The name of the main app, shown in the top bar. READ BY: imgTop_rf.
+_appTitle = "BD Minutes Review";
+// The address of the main app. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, btnOpen_rf.
+_appURL = "PUT THE ADDRESS HERE";
+// The purpose that is turned on in the main app when it is opened from this list: "visit", "status" or "chrono".
+// It is "" for an app that has no purposes, and then nothing extra is put on the link. READ BY: the same four.
+_purpose = "";
+// The same purpose in words, for the card ("" when there is none). READ BY: rfLine1, rfLine2.
+_purposeName = "";
+// This form's icon: the inside of a 32 by 32 drawing. READ BY: imgTop_rf, imgCard_rf.
+_iconPath = "<path d='M9 4h10l5 5v19H9z'/><path d='M19 4v5h5'/><path d='m12.5 19 3 3 5-6'/>";
+
+// ---- THE SAME IN EVERY REDIRECT FORM ----
+// The version of this redirect form, so that the build in use can be told in Studio. READ BY: nothing.
+_formVersion = "3.0.0";
+// After this many seconds the panel is closed by itself. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, imgCard_rf, rfLate.
+_closeSeconds = 15;
+// What was asked for, worked out in one place from what was recorded by SharePointIntegration.OnNew, OnEdit and OnView.
+// READ BY: rfOk, rfPill, rfLine1, rfLine2.
+rfIsNew = gblAsked = "new";
+rfIsOpen = gblAsked = "open" && Coalesce(gblItemId, 0) > 0;
+// True while there is a recorded request that can be carried out. READ BY: rfTitle, rfLine2, rfLate, btnOpen_rf, imgFootHint_rf.
+rfOk = rfIsNew || rfIsOpen;
+// The words on the pill in the top bar. READ BY: imgTop_rf.
+rfPill = If(rfIsNew, "New entry", rfIsOpen, "Entry " & gblItemId, "No entry");
+// The heading and the two lines of the card. READ BY: imgCard_rf.
+rfTitle = If(rfOk, "Opening the app", "Not opened");
+rfLine1 = If(
+    rfIsNew, "A new form is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    rfIsOpen, "Entry " & gblItemId & " is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    gblAsked = "open", "SharePoint did not say which entry this is.",
+    "Nothing is waiting to be opened."
+);
+rfLine2 = If(
+    rfIsNew && !IsBlank(_purposeName), "with " & _purposeName & " already turned on.",
+    rfIsOpen && !IsBlank(_purposeName), "with every part of the entry.",
+    !rfOk, "Close this panel, then open the entry again.",
+    ""
+);
+// True once five seconds have passed with the panel still open: the reminder about a stopped new tab is shown from then on. READ BY: imgCard_rf.
+rfLate = rfOk && Coalesce(gblLeft, 0) > 0 && gblLeft <= _closeSeconds - 5;
+
+----- STEP 3.  SharePointIntegration > OnNew -----
+// A NEW entry was asked for from the list.
+// What was asked for is recorded first. The Open App button can only ever repeat what is recorded here.
+// SharePointIntegration.Selected is not read anywhere in this form: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "new");
+Set(gblItemId, 0);
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened in a new tab; the purpose of this list is passed on when the form has one.
+// Where this is stopped by a pop-up blocker, the same is done by the Open App button.
+If(IsBlank(_purpose), Launch(_appURL), Launch(_appURL, {p: _purpose}))
+
+----- STEP 4.  SharePointIntegration > OnEdit -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 5.  SharePointIntegration > OnView (the same text as OnEdit) -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 6.  SharePointIntegration > OnSave -----
+// Nothing is saved by this form: every entry is saved by the main app. Save on the SharePoint panel is left without effect.
+false
+
+----- STEP 7.  SharePointIntegration > OnCancel -----
+// The panel was closed by the user. What was recorded is dropped, so that nothing is carried into the next opening.
+// AFFECTS: gblAsked, gblItemId, gblLeft.
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0)
+
+----- STEP 8.  Paste the screen -----
+Open RedirectForm_B_Paste_Screen.txt, select all, copy.
+In the tree view, right-click the screen > Paste code.
+One container, conRoot_rf, is added, with everything inside it.
+
+----- STEP 9.  Check, save, publish -----
+No red error is left in the app checker.
+Preview is of no use here (nothing is asked for until SharePoint opens the form). File > Save, then Publish to SharePoint.
+Then on the list: New (the app opens), and open a row (the app opens on that entry).
+
+==============================================================================
+FORM 4 OF 6: School Visit Log
+==============================================================================
+A NEW form (the list has no custom form yet).
+Where: Lists > School Visit Log > Integrate > Power Apps > Customize forms.
+Main app: School Activity Form. Purpose passed on: School-Related Visit (p=visit).
+Address needed in step 2: the address of the unified app (School Activity Form 3.1.0): its Web link, from the app's Details page.
+
+----- STEP 1.  Empty the screen -----
+In the tree view, under the screen, delete: SharePointForm1 (the form that Studio made by itself).
+Nothing but the screen itself is left. Red errors are shown from here until step 8; that is expected.
+
+----- STEP 2.  App > Formulas: replace EVERYTHING that is there with this block -----
+Then put the address between the quotes on the _appURL line.
+// ---- THIS FORM (the only lines that differ from list to list) ----
+// The name of the main app, shown in the top bar. READ BY: imgTop_rf.
+_appTitle = "School Activity Form";
+// The address of the main app. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, btnOpen_rf.
+_appURL = "PUT THE ADDRESS HERE";
+// The purpose that is turned on in the main app when it is opened from this list: "visit", "status" or "chrono".
+// It is "" for an app that has no purposes, and then nothing extra is put on the link. READ BY: the same four.
+_purpose = "visit";
+// The same purpose in words, for the card ("" when there is none). READ BY: rfLine1, rfLine2.
+_purposeName = "School-Related Visit";
+// This form's icon: the inside of a 32 by 32 drawing. READ BY: imgTop_rf, imgCard_rf.
+_iconPath = "<path d='M5 27V13l11-7 11 7v14M12 27v-8h8v8M5 27h22'/><circle cx='16' cy='13.5' r='1.8'/>";
+
+// ---- THE SAME IN EVERY REDIRECT FORM ----
+// The version of this redirect form, so that the build in use can be told in Studio. READ BY: nothing.
+_formVersion = "3.0.0";
+// After this many seconds the panel is closed by itself. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, imgCard_rf, rfLate.
+_closeSeconds = 15;
+// What was asked for, worked out in one place from what was recorded by SharePointIntegration.OnNew, OnEdit and OnView.
+// READ BY: rfOk, rfPill, rfLine1, rfLine2.
+rfIsNew = gblAsked = "new";
+rfIsOpen = gblAsked = "open" && Coalesce(gblItemId, 0) > 0;
+// True while there is a recorded request that can be carried out. READ BY: rfTitle, rfLine2, rfLate, btnOpen_rf, imgFootHint_rf.
+rfOk = rfIsNew || rfIsOpen;
+// The words on the pill in the top bar. READ BY: imgTop_rf.
+rfPill = If(rfIsNew, "New entry", rfIsOpen, "Entry " & gblItemId, "No entry");
+// The heading and the two lines of the card. READ BY: imgCard_rf.
+rfTitle = If(rfOk, "Opening the app", "Not opened");
+rfLine1 = If(
+    rfIsNew, "A new form is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    rfIsOpen, "Entry " & gblItemId & " is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    gblAsked = "open", "SharePoint did not say which entry this is.",
+    "Nothing is waiting to be opened."
+);
+rfLine2 = If(
+    rfIsNew && !IsBlank(_purposeName), "with " & _purposeName & " already turned on.",
+    rfIsOpen && !IsBlank(_purposeName), "with every part of the entry.",
+    !rfOk, "Close this panel, then open the entry again.",
+    ""
+);
+// True once five seconds have passed with the panel still open: the reminder about a stopped new tab is shown from then on. READ BY: imgCard_rf.
+rfLate = rfOk && Coalesce(gblLeft, 0) > 0 && gblLeft <= _closeSeconds - 5;
+
+----- STEP 3.  SharePointIntegration > OnNew -----
+// A NEW entry was asked for from the list.
+// What was asked for is recorded first. The Open App button can only ever repeat what is recorded here.
+// SharePointIntegration.Selected is not read anywhere in this form: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "new");
+Set(gblItemId, 0);
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened in a new tab; the purpose of this list is passed on when the form has one.
+// Where this is stopped by a pop-up blocker, the same is done by the Open App button.
+If(IsBlank(_purpose), Launch(_appURL), Launch(_appURL, {p: _purpose}))
+
+----- STEP 4.  SharePointIntegration > OnEdit -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 5.  SharePointIntegration > OnView (the same text as OnEdit) -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 6.  SharePointIntegration > OnSave -----
+// Nothing is saved by this form: every entry is saved by the main app. Save on the SharePoint panel is left without effect.
+false
+
+----- STEP 7.  SharePointIntegration > OnCancel -----
+// The panel was closed by the user. What was recorded is dropped, so that nothing is carried into the next opening.
+// AFFECTS: gblAsked, gblItemId, gblLeft.
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0)
+
+----- STEP 8.  Paste the screen -----
+Open RedirectForm_B_Paste_Screen.txt, select all, copy.
+In the tree view, right-click the screen > Paste code.
+One container, conRoot_rf, is added, with everything inside it.
+
+----- STEP 9.  Check, save, publish -----
+No red error is left in the app checker.
+Preview is of no use here (nothing is asked for until SharePoint opens the form). File > Save, then Publish to SharePoint.
+Then on the list: New (the app opens, with School-Related Visit turned on), and open a row (the app opens on that entry).
+
+==============================================================================
+FORM 5 OF 6: School Status Update Log
+==============================================================================
+A NEW form (the list has no custom form yet).
+Where: Lists > School Status Update Log > Integrate > Power Apps > Customize forms.
+Main app: School Activity Form. Purpose passed on: Status Update (p=status).
+Address needed in step 2: the address of the unified app (School Activity Form 3.1.0): its Web link, from the app's Details page.
+
+----- STEP 1.  Empty the screen -----
+In the tree view, under the screen, delete: SharePointForm1 (the form that Studio made by itself).
+Nothing but the screen itself is left. Red errors are shown from here until step 8; that is expected.
+
+----- STEP 2.  App > Formulas: replace EVERYTHING that is there with this block -----
+Then put the address between the quotes on the _appURL line.
+// ---- THIS FORM (the only lines that differ from list to list) ----
+// The name of the main app, shown in the top bar. READ BY: imgTop_rf.
+_appTitle = "School Activity Form";
+// The address of the main app. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, btnOpen_rf.
+_appURL = "PUT THE ADDRESS HERE";
+// The purpose that is turned on in the main app when it is opened from this list: "visit", "status" or "chrono".
+// It is "" for an app that has no purposes, and then nothing extra is put on the link. READ BY: the same four.
+_purpose = "status";
+// The same purpose in words, for the card ("" when there is none). READ BY: rfLine1, rfLine2.
+_purposeName = "Status Update";
+// This form's icon: the inside of a 32 by 32 drawing. READ BY: imgTop_rf, imgCard_rf.
+_iconPath = "<path d='M5 27V13l11-7 11 7v14M12 27v-8h8v8M5 27h22'/><circle cx='16' cy='13.5' r='1.8'/>";
+
+// ---- THE SAME IN EVERY REDIRECT FORM ----
+// The version of this redirect form, so that the build in use can be told in Studio. READ BY: nothing.
+_formVersion = "3.0.0";
+// After this many seconds the panel is closed by itself. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, imgCard_rf, rfLate.
+_closeSeconds = 15;
+// What was asked for, worked out in one place from what was recorded by SharePointIntegration.OnNew, OnEdit and OnView.
+// READ BY: rfOk, rfPill, rfLine1, rfLine2.
+rfIsNew = gblAsked = "new";
+rfIsOpen = gblAsked = "open" && Coalesce(gblItemId, 0) > 0;
+// True while there is a recorded request that can be carried out. READ BY: rfTitle, rfLine2, rfLate, btnOpen_rf, imgFootHint_rf.
+rfOk = rfIsNew || rfIsOpen;
+// The words on the pill in the top bar. READ BY: imgTop_rf.
+rfPill = If(rfIsNew, "New entry", rfIsOpen, "Entry " & gblItemId, "No entry");
+// The heading and the two lines of the card. READ BY: imgCard_rf.
+rfTitle = If(rfOk, "Opening the app", "Not opened");
+rfLine1 = If(
+    rfIsNew, "A new form is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    rfIsOpen, "Entry " & gblItemId & " is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    gblAsked = "open", "SharePoint did not say which entry this is.",
+    "Nothing is waiting to be opened."
+);
+rfLine2 = If(
+    rfIsNew && !IsBlank(_purposeName), "with " & _purposeName & " already turned on.",
+    rfIsOpen && !IsBlank(_purposeName), "with every part of the entry.",
+    !rfOk, "Close this panel, then open the entry again.",
+    ""
+);
+// True once five seconds have passed with the panel still open: the reminder about a stopped new tab is shown from then on. READ BY: imgCard_rf.
+rfLate = rfOk && Coalesce(gblLeft, 0) > 0 && gblLeft <= _closeSeconds - 5;
+
+----- STEP 3.  SharePointIntegration > OnNew -----
+// A NEW entry was asked for from the list.
+// What was asked for is recorded first. The Open App button can only ever repeat what is recorded here.
+// SharePointIntegration.Selected is not read anywhere in this form: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "new");
+Set(gblItemId, 0);
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened in a new tab; the purpose of this list is passed on when the form has one.
+// Where this is stopped by a pop-up blocker, the same is done by the Open App button.
+If(IsBlank(_purpose), Launch(_appURL), Launch(_appURL, {p: _purpose}))
+
+----- STEP 4.  SharePointIntegration > OnEdit -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 5.  SharePointIntegration > OnView (the same text as OnEdit) -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 6.  SharePointIntegration > OnSave -----
+// Nothing is saved by this form: every entry is saved by the main app. Save on the SharePoint panel is left without effect.
+false
+
+----- STEP 7.  SharePointIntegration > OnCancel -----
+// The panel was closed by the user. What was recorded is dropped, so that nothing is carried into the next opening.
+// AFFECTS: gblAsked, gblItemId, gblLeft.
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0)
+
+----- STEP 8.  Paste the screen -----
+Open RedirectForm_B_Paste_Screen.txt, select all, copy.
+In the tree view, right-click the screen > Paste code.
+One container, conRoot_rf, is added, with everything inside it.
+
+----- STEP 9.  Check, save, publish -----
+No red error is left in the app checker.
+Preview is of no use here (nothing is asked for until SharePoint opens the form). File > Save, then Publish to SharePoint.
+Then on the list: New (the app opens, with Status Update turned on), and open a row (the app opens on that entry).
+
+==============================================================================
+FORM 6 OF 6: School Chronology Log
+==============================================================================
+An EXISTING redirect form.
+Where: Lists > School Chronology Log > Integrate > Power Apps > Customize forms.
+Main app: School Activity Form. Purpose passed on: Chronology (p=chrono).
+Address needed in step 2: the address of the unified app (School Activity Form 3.1.0): its Web link, from the app's Details page. The address of the old Chronology app is no longer used.
+
+----- STEP 1.  Empty the screen -----
+In the tree view, under the screen, delete: MessageContainer (with Message and LaunchApp inside it) and WaitTimer.
+Nothing but the screen itself is left. Red errors are shown from here until step 8; that is expected.
+
+----- STEP 2.  App > Formulas: replace EVERYTHING that is there with this block -----
+Then put the address between the quotes on the _appURL line.
+// ---- THIS FORM (the only lines that differ from list to list) ----
+// The name of the main app, shown in the top bar. READ BY: imgTop_rf.
+_appTitle = "School Activity Form";
+// The address of the main app. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, btnOpen_rf.
+_appURL = "PUT THE ADDRESS HERE";
+// The purpose that is turned on in the main app when it is opened from this list: "visit", "status" or "chrono".
+// It is "" for an app that has no purposes, and then nothing extra is put on the link. READ BY: the same four.
+_purpose = "chrono";
+// The same purpose in words, for the card ("" when there is none). READ BY: rfLine1, rfLine2.
+_purposeName = "Chronology";
+// This form's icon: the inside of a 32 by 32 drawing. READ BY: imgTop_rf, imgCard_rf.
+_iconPath = "<path d='M5 27V13l11-7 11 7v14M12 27v-8h8v8M5 27h22'/><circle cx='16' cy='13.5' r='1.8'/>";
+
+// ---- THE SAME IN EVERY REDIRECT FORM ----
+// The version of this redirect form, so that the build in use can be told in Studio. READ BY: nothing.
+_formVersion = "3.0.0";
+// After this many seconds the panel is closed by itself. READ BY: SharePointIntegration.OnNew, OnEdit, OnView, imgCard_rf, rfLate.
+_closeSeconds = 15;
+// What was asked for, worked out in one place from what was recorded by SharePointIntegration.OnNew, OnEdit and OnView.
+// READ BY: rfOk, rfPill, rfLine1, rfLine2.
+rfIsNew = gblAsked = "new";
+rfIsOpen = gblAsked = "open" && Coalesce(gblItemId, 0) > 0;
+// True while there is a recorded request that can be carried out. READ BY: rfTitle, rfLine2, rfLate, btnOpen_rf, imgFootHint_rf.
+rfOk = rfIsNew || rfIsOpen;
+// The words on the pill in the top bar. READ BY: imgTop_rf.
+rfPill = If(rfIsNew, "New entry", rfIsOpen, "Entry " & gblItemId, "No entry");
+// The heading and the two lines of the card. READ BY: imgCard_rf.
+rfTitle = If(rfOk, "Opening the app", "Not opened");
+rfLine1 = If(
+    rfIsNew, "A new form is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    rfIsOpen, "Entry " & gblItemId & " is opening in a new tab" & If(IsBlank(_purposeName), ".", ","),
+    gblAsked = "open", "SharePoint did not say which entry this is.",
+    "Nothing is waiting to be opened."
+);
+rfLine2 = If(
+    rfIsNew && !IsBlank(_purposeName), "with " & _purposeName & " already turned on.",
+    rfIsOpen && !IsBlank(_purposeName), "with every part of the entry.",
+    !rfOk, "Close this panel, then open the entry again.",
+    ""
+);
+// True once five seconds have passed with the panel still open: the reminder about a stopped new tab is shown from then on. READ BY: imgCard_rf.
+rfLate = rfOk && Coalesce(gblLeft, 0) > 0 && gblLeft <= _closeSeconds - 5;
+
+----- STEP 3.  SharePointIntegration > OnNew -----
+// A NEW entry was asked for from the list.
+// What was asked for is recorded first. The Open App button can only ever repeat what is recorded here.
+// SharePointIntegration.Selected is not read anywhere in this form: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "new");
+Set(gblItemId, 0);
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened in a new tab; the purpose of this list is passed on when the form has one.
+// Where this is stopped by a pop-up blocker, the same is done by the Open App button.
+If(IsBlank(_purpose), Launch(_appURL), Launch(_appURL, {p: _purpose}))
+
+----- STEP 4.  SharePointIntegration > OnEdit -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 5.  SharePointIntegration > OnView (the same text as OnEdit) -----
+// An EXISTING entry was opened from the list (the same formula is used for Edit and for View).
+// Its ID is taken from SelectedListItemID, which is set as soon as the form opens. Nothing is looked up, and
+// SharePointIntegration.Selected is not read: it can still hold the entry that was opened before.
+// AFFECTS: gblAsked, gblItemId, gblLeft. READ BY: rfIsNew, rfIsOpen, rfPill, rfLine1, rfLate (App > Formulas), btnOpen_rf, tmrTick_rf.
+Set(gblAsked, "open");
+Set(gblItemId, Coalesce(SharePointIntegration.SelectedListItemID, 0));
+// The count after which the panel is closed by itself is started (it is brought down once a second by tmrTick_rf).
+Set(gblLeft, _closeSeconds);
+// The main app is opened on that entry, in a new tab. When no ID was given by SharePoint nothing is opened, and the panel says so.
+If(gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose})))
+
+----- STEP 6.  SharePointIntegration > OnSave -----
+// Nothing is saved by this form: every entry is saved by the main app. Save on the SharePoint panel is left without effect.
+false
+
+----- STEP 7.  SharePointIntegration > OnCancel -----
+// The panel was closed by the user. What was recorded is dropped, so that nothing is carried into the next opening.
+// AFFECTS: gblAsked, gblItemId, gblLeft.
+Set(gblLeft, 0);
+Set(gblAsked, "");
+Set(gblItemId, 0)
+
+----- STEP 8.  Paste the screen -----
+Open RedirectForm_B_Paste_Screen.txt, select all, copy.
+In the tree view, right-click the screen > Paste code.
+One container, conRoot_rf, is added, with everything inside it.
+
+----- STEP 9.  Check, save, publish -----
+No red error is left in the app checker.
+Preview is of no use here (nothing is asked for until SharePoint opens the form). File > Save, then Publish to SharePoint.
+Then on the list: New (the app opens, with Chronology turned on), and open a row (the app opens on that entry).

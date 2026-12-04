@@ -1,0 +1,250 @@
+- conRoot_rf:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      Fill: =ColorValue("#F5F3F4")
+      Height: =Parent.Height
+      LayoutDirection: =LayoutDirection.Vertical
+      LayoutGap: =0
+      PaddingBottom: =0
+      PaddingLeft: =0
+      PaddingRight: =0
+      PaddingTop: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Width: =Parent.Width
+      X: =0
+      Y: =0
+    Children:
+      - imgTop_rf:
+          Control: Image@2.2.3
+          Properties:
+            AccessibleLabel: =_appTitle & ". " & rfPill
+            AlignInContainer: =AlignInContainer.Start
+            Height: =56
+            Image: |-
+              =// The top bar, drawn: this form's icon, the app's name, and a pill that says what was asked for.
+              // READS: _appTitle, _iconPath, rfPill (App > Formulas). Nothing is affected.
+              With({W: Self.Width, pw: RoundUp(Len(rfPill) * 6.6 + 30, 0)},
+                  "data:image/svg+xml;utf8," & EncodeUrl(
+                      "<svg xmlns='http://www.w3.org/2000/svg' width='" & W & "' height='56' viewBox='0 0 " & W & " 56'>" &
+                      "<rect width='" & W & "' height='56' fill='#FFFFFF'/>" &
+                      "<g transform='translate(14,12)' fill='none' stroke='#6A0032' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" & _iconPath & "</g>" &
+                      "<text x='56' y='34' font-family='Segoe UI,Arial,sans-serif' font-size='17' font-weight='700' fill='#6A0032'>" & _appTitle & "</text>" &
+                      "<rect x='" & (W - 14 - pw) & "' y='16' width='" & pw & "' height='24' rx='12' fill='#FFFFFF' stroke='#DDD6D9'/>" &
+                      "<circle cx='" & (W - pw - 1) & "' cy='28' r='3.5' fill='#6A0032'/>" &
+                      "<text x='" & (W - pw + 8) & "' y='32.5' font-family='Segoe UI,Arial,sans-serif' font-size='12' font-weight='600' fill='#6A0032'>" & rfPill & "</text>" &
+                      "</svg>")
+              )
+            Width: =Parent.Width
+      - conStrip_rf:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            AlignInContainer: =AlignInContainer.Stretch
+            DropShadow: =DropShadow.None
+            Fill: =ColorValue("#FFC82E")
+            FillPortions: =0
+            Height: =3
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+      - conBody_rf:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            AlignInContainer: =AlignInContainer.Stretch
+            DropShadow: =DropShadow.None
+            Fill: =ColorValue("#F5F3F4")
+            FillPortions: =1
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutMinHeight: =100
+            PaddingBottom: =0
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - imgCard_rf:
+                Control: Image@2.2.3
+                Properties:
+                  AccessibleLabel: =rfTitle & ". " & rfLine1 & " " & rfLine2
+                  AlignInContainer: =AlignInContainer.Start
+                  Height: =232
+                  Image: |-
+                    =// The card, drawn: the icon, what is happening, the reminder that is shown after five seconds, the bar that runs down, and the seconds left.
+                    // READS: rfTitle, rfLine1, rfLine2, rfLate, _iconPath, _closeSeconds (App > Formulas), gblLeft (tmrTick_rf). Nothing is affected.
+                    With({W: Self.Width, left: Coalesce(gblLeft, 0)},
+                        "data:image/svg+xml;utf8," & EncodeUrl(
+                            "<svg xmlns='http://www.w3.org/2000/svg' width='" & W & "' height='232' viewBox='0 0 " & W & " 232'>" &
+                            "<rect x='0.5' y='0.5' width='" & (W - 1) & "' height='231' rx='14' fill='#FFFFFF' stroke='#DDD6D9'/>" &
+                            "<rect x='16' y='16' width='48' height='48' rx='14' fill='#F6E8EE'/>" &
+                            "<g transform='translate(24,24)' fill='none' stroke='#6A0032' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" & _iconPath & "</g>" &
+                            "<text x='78' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='18' font-weight='700' fill='#1F1A1C'>" & rfTitle & "</text>" &
+                            "<text x='16' y='92' font-family='Segoe UI,Arial,sans-serif' font-size='13.5' fill='#6B6367'>" & rfLine1 & "</text>" &
+                            "<text x='16' y='112' font-family='Segoe UI,Arial,sans-serif' font-size='13.5' fill='#6B6367'>" & rfLine2 & "</text>" &
+                            If(rfLate,
+                                "<rect x='16' y='126' width='" & (W - 32) & "' height='46' rx='10' fill='#FFF4D6'/>" &
+                                "<text x='28' y='145' font-family='Segoe UI,Arial,sans-serif' font-size='12.5' fill='#8A5A00'><tspan font-weight='700'>Nothing opened?</tspan> The new tab may have been stopped</text>" &
+                                "<text x='28' y='163' font-family='Segoe UI,Arial,sans-serif' font-size='12.5' fill='#8A5A00'>by the browser. Press Open App.</text>",
+                                "") &
+                            "<rect x='16' y='188' width='" & (W - 32) & "' height='6' rx='3' fill='#E7E1E4'/>" &
+                            "<rect x='16' y='188' width='" & Round((W - 32) * left / _closeSeconds, 0) & "' height='6' rx='3' fill='#6A0032'/>" &
+                            "<text x='16' y='216' font-family='Segoe UI,Arial,sans-serif' font-size='12.5' fill='#6B6367'>" & If(left > 0, "This panel closes in " & left & " seconds.", "") & "</text>" &
+                            "</svg>")
+                    )
+                  Width: =Parent.Width - 32
+      - conFootLine_rf:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            AlignInContainer: =AlignInContainer.Stretch
+            DropShadow: =DropShadow.None
+            Fill: =ColorValue("#DDD6D9")
+            FillPortions: =0
+            Height: =1
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+      - conFoot_rf:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            AlignInContainer: =AlignInContainer.Stretch
+            DropShadow: =DropShadow.None
+            Fill: =ColorValue("#FFFFFF")
+            FillPortions: =0
+            Height: =64
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =10
+            LayoutJustifyContent: =LayoutJustifyContent.End
+            PaddingBottom: =0
+            PaddingLeft: =14
+            PaddingRight: =14
+            PaddingTop: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - imgFootHint_rf:
+                Control: Image@2.2.3
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  Height: =40
+                  Image: |-
+                    =// The line beside the buttons, drawn. It is shown while there is something that Open App can open.
+                    // READS: rfOk (App > Formulas). Nothing is affected.
+                    With({W: Self.Width},
+                        "data:image/svg+xml;utf8," & EncodeUrl(
+                            "<svg xmlns='http://www.w3.org/2000/svg' width='" & W & "' height='40' viewBox='0 0 " & W & " 40'>" &
+                            "<text x='0' y='24' font-family='Segoe UI,Arial,sans-serif' font-size='12' fill='#6B6367'>" & If(rfOk, "Nothing opened?", "") & "</text>" &
+                            "</svg>")
+                    )
+                  Width: |-
+                    =// What is left beside the two buttons, less 4 so that the row never fills to the exact pixel.
+                    Max(40, Parent.Width - 28 - 96 - 122 - 20 - 4)
+            - btnClose_rf:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =ColorValue("#DDD6D9")
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  Color: =ColorValue("#6A0032")
+                  Fill: =ColorValue("#FFFFFF")
+                  Height: =40
+                  HoverBorderColor: =ColorValue("#DDD6D9")
+                  HoverColor: =ColorValue("#6A0032")
+                  HoverFill: =ColorValue("#F6E8EE")
+                  OnSelect: |-
+                    =// The panel is closed without the app being opened again. What was recorded is dropped.
+                    // AFFECTS: gblLeft, gblAsked, gblItemId.
+                    Set(gblLeft, 0);
+                    Set(gblAsked, "");
+                    Set(gblItemId, 0);
+                    RequestHide()
+                  PressedBorderColor: =ColorValue("#6A0032")
+                  PressedColor: =ColorValue("#6A0032")
+                  PressedFill: =ColorValue("#F6E8EE")
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Size: =11
+                  Text: |-
+                    ="Close"
+                  Width: =96
+            - btnOpen_rf:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =ColorValue("#6A0032")
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  Color: =ColorValue("#FFFFFF")
+                  Fill: =ColorValue("#6A0032")
+                  Height: =40
+                  HoverBorderColor: =ColorValue("#6A0032")
+                  HoverColor: =ColorValue("#FFFFFF")
+                  HoverFill: =ColorFade(Self.Fill, -10%)
+                  OnSelect: |-
+                    =// The request that was recorded when the form opened is carried out. A press on a button is not stopped by a pop-up blocker.
+                    // SharePointIntegration.Selected is not read. Afterwards what was recorded is dropped and the panel is closed.
+                    // AFFECTS: gblLeft, gblAsked, gblItemId.
+                    If(
+                        gblAsked = "new", If(IsBlank(_purpose), Launch(_appURL), Launch(_appURL, {p: _purpose})),
+                        gblAsked = "open" && gblItemId > 0, If(IsBlank(_purpose), Launch(_appURL, {i: gblItemId}), Launch(_appURL, {i: gblItemId, p: _purpose}))
+                    );
+                    Set(gblLeft, 0);
+                    Set(gblAsked, "");
+                    Set(gblItemId, 0);
+                    RequestHide()
+                  PressedBorderColor: =ColorValue("#6A0032")
+                  PressedColor: =ColorValue("#FFFFFF")
+                  PressedFill: =ColorFade(Self.Fill, -30%)
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Size: =11
+                  Text: |-
+                    ="Open App"
+                  Visible: |-
+                    =// Shown from the first moment, whenever there is a recorded request that can be carried out.
+                    rfOk
+                  Width: =122
+      - tmrTick_rf:
+          Control: Timer@2.1.0
+          Properties:
+            AutoPause: =false
+            AutoStart: =true
+            Duration: =1000
+            OnSelect: =false
+            OnTimerEnd: |-
+              =// A one-second tick; the timer repeats for as long as the form is loaded.
+              // While a count is running it is brought down by one. At zero what was recorded is dropped and the panel is closed.
+              // The count is started by SharePointIntegration.OnNew, OnEdit and OnView. Nothing is done here while it is zero.
+              // AFFECTS: gblLeft, gblAsked, gblItemId. READ BY: imgCard_rf, rfLate.
+              If(gblLeft > 0,
+                  Set(gblLeft, gblLeft - 1);
+                  If(gblLeft = 0,
+                      Set(gblAsked, "");
+                      Set(gblItemId, 0);
+                      RequestHide()
+                  )
+              )
+            Repeat: =true
+            Start: =true
+            Visible: =false
