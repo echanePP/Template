@@ -1,0 +1,80 @@
+SCHOOL ACTIVITY FORM 3.1.1 - A ROW OPENED FROM A LIST CAME UP AS A NEW ENTRY
+4 Dec 2026. Three steps in the unified app, and one in the School Chronology Log redirect form.
+The FIND blocks were taken from the app as you saved it (in SchoolActivityLog_1_0_2.zip), so they match your file line for line.
+
+WHAT WAS WRONG
+App.OnStart gave the three rows (gblVis, gblSta, gblChr) their first value with three calls to SharePoint. While those calls were
+waited for, the load (btnLoad_fm) had already started and had read the row number from the link. OnStart then went on to its next
+lines and put gblOpenId back to 0. The load found 0, so it made a NEW entry: the purpose of the list turned on (that comes from the
+link's p), nothing else ticked, every field empty. Saving was never affected, because a new entry does not use that number.
+The mistake was in the build I gave you, not in your set-up.
+
+HOW TO TELL: before the fix, the pill in the top bar says "New entry" after a row is opened from a list. After the fix it says "Saved entry".
+
+==============================================================================
+PART 1 - THE UNIFIED APP (School Activity Form)
+==============================================================================
+
+----- STEP 1.  App > Formulas: the version -----
+FIND:
+_AppVersion = "3.1.0";
+
+REPLACE WITH:
+_AppVersion = "3.1.1";
+
+----- STEP 2.  App > OnStart: the three calls to SharePoint are taken out -----
+FIND (four lines):
+// The open entry: one row for each of the three lists. A typed blank = that part has not been saved. READ BY: entIsNew and the starting value of every input.
+Set(gblVis, LookUp('Schools Visit Log List', false));
+Set(gblSta, LookUp('Schools Status Update Log', false));
+Set(gblChr, LookUp('Schools Chronology Log List', false));
+
+REPLACE WITH (four comment lines; no Set is left in their place):
+// The open entry (gblVis, gblSta, gblChr: one row for each of the three lists) is not given a first value here.
+// Nothing in OnStart may call SharePoint: while such a call is waited for, the load (btnLoad_fm) has already started, and the lines
+// below would then put gblOpenId back to 0 after the link had been read, so that a row opened from a list came up as a new entry.
+// The three rows are given their type and emptied by btnLoad_fm itself, before anything is read.
+
+----- STEP 3.  scrMain > conLogic_fm > btnLoad_fm > OnSelect: the link is read later -----
+3a. FIND (near the top; two lines) and DELETE them:
+// ---- The link's row and list are read once in a session. gblOpenId and gblFrom are set by New entry and Open this entry themselves. ----
+If(!gblLoadedOnce && gblOpenId = 0, Set(gblOpenId, _Params.i); Set(gblFrom, _Params.p));
+
+3b. FIND (about a third of the way down; one line):
+// ---- The entry. The three rows are emptied first, so that nothing of the entry that was open before is carried over. ----
+
+REPLACE WITH (the two lines from 3a, with a new comment, then the same line again):
+// ---- The link's row and list are read once in a session, here and not at the top: by now the profile and the schools have been
+//      waited for, so App.OnStart has finished and cannot put these two back to their first values.
+//      gblOpenId and gblFrom are set by New entry and Open this entry themselves. ----
+If(!gblLoadedOnce && gblOpenId = 0, Set(gblOpenId, _Params.i); Set(gblFrom, _Params.p));
+
+// ---- The entry. The three rows are emptied first, so that nothing of the entry that was open before is carried over. ----
+
+----- STEP 4.  Check, save, publish -----
+No red error is left. Save and publish.
+Then, from each of the three lists, open a row of an entry that has more than one part:
+- the pill says "Saved entry";
+- the blue line under the top bar gives the Activity ID and the list the row was opened from;
+- every part that is on file is turned on and filled in.
+
+==============================================================================
+PART 2 - THE SCHOOL CHRONOLOGY LOG REDIRECT FORM
+==============================================================================
+In the form you sent, the Chronology form still has the values of the Visit form, so a Chronology row is sent to the app as a visit
+(the app then looks for that row number in School Visit Log).
+
+----- STEP 5.  School Chronology Log > Customize forms > App > Formulas: two lines -----
+FIND:
+_purpose = "visit";
+
+REPLACE WITH:
+_purpose = "chrono";
+
+FIND:
+_purposeName = "School-Related Visit";
+
+REPLACE WITH:
+_purposeName = "Chronology";
+
+Save, then Publish to SharePoint. The Visit and Status Update forms are right as they are.
