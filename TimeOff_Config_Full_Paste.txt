@@ -1,0 +1,165 @@
+{
+  "Submitted": {
+    "Updates": {
+      "WorkflowStep": "Pending Review"
+    },
+    "Notifications": [
+      {
+        "To": "@{triggerBody()?['Supervisor2/Email']}",
+        "CC": "",
+        "BCC": "",
+        "Subject": "Time Off Request for @{triggerBody()?['Requestor3/DisplayName']}",
+        "Body": [
+          "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#F6F3F4' style='background-color:#F6F3F4;'><tr><td align='center' style='padding:24px 12px;'><table role='presentation' width='600' cellpadding='0' cellspacing='0' border='0' style='width:600px;max-width:100%;'><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;padding:16px 28px;border:1px solid #DDD5D8;border-bottom:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'><tr><td style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#6A0032;'>Time Off Request</td><td align='right' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;color:#756C70;'>Center for Charter Schools</td></tr></table></td></tr><tr><td bgcolor='#FFC82E' height='4' style='background-color:#FFC82E;height:4px;line-height:4px;font-size:0;'>&nbsp;</td></tr><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;border:1px solid #DDD5D8;border-top:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td style='padding:24px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#E8F0FA' style='background-color:#E8F0FA;padding:4px 12px;border-radius:12px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#1D5FA8;'>Needs your approval</td></tr></table></td></tr>",
+          "<tr><td style='padding:10px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;color:#1F1A1C;'>New time off request</td></tr>",
+          "<tr><td style='padding:14px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#1F1A1C;'>Hello @{triggerBody()?['Supervisor2/DisplayName']},<br><br>A new time off request has been submitted for @{triggerBody()?['Requestor3/DisplayName']}.  Please review the request and complete the approval.</td></tr>",
+          "<tr><td style='padding:22px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#6A0032' style='background-color:#6A0032;padding:11px 24px;border-radius:4px;'><a href='@{outputs('App_URL')}&i=@{triggerBody()?['ID']}' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#FFFFFF;text-decoration:none;'>Open request</a></td></tr></table></td></tr>",
+          "<tr><td style='padding:8px 28px 26px 28px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td colspan='2' style='padding:18px 0 6px 0;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:0.6px;text-transform:uppercase;color:#6A0032;'>Details</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Requestor</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{triggerBody()?['Requestor3/DisplayName']}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Start Date</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{convertFromUtc(triggerBody()?['Start_x0020_Time'], 'Eastern Standard Time', 'g')}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>End Date</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{convertFromUtc(triggerBody()?['End_x0020_Time'], 'Eastern Standard Time', 'g')}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Time Type</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{triggerBody()?['Time_x0020_Type/Value']}</td></tr>",
+          "</table></td></tr></table></td></tr></table></td></tr></table>"
+        ],
+        "Importance": "Normal"
+      }
+    ]
+  },
+  "Auto-Sick": {
+    "Updates": {
+      "WorkflowStep": "Approved"
+    },
+    "Notifications": [
+      {
+        "To": "@{triggerBody()?['Supervisor2/Email']};@{triggerBody()?['Requestor3/Email']}",
+        "CC": "",
+        "BCC": "",
+        "Subject": "Request for Sick Time for @{triggerBody()?['Requestor3/DisplayName']}",
+        "Body": [
+          "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#F6F3F4' style='background-color:#F6F3F4;'><tr><td align='center' style='padding:24px 12px;'><table role='presentation' width='600' cellpadding='0' cellspacing='0' border='0' style='width:600px;max-width:100%;'><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;padding:16px 28px;border:1px solid #DDD5D8;border-bottom:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'><tr><td style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#6A0032;'>Time Off Request</td><td align='right' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;color:#756C70;'>Center for Charter Schools</td></tr></table></td></tr><tr><td bgcolor='#FFC82E' height='4' style='background-color:#FFC82E;height:4px;line-height:4px;font-size:0;'>&nbsp;</td></tr><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;border:1px solid #DDD5D8;border-top:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td style='padding:24px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#E7F4EC' style='background-color:#E7F4EC;padding:4px 12px;border-radius:12px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#1E7B46;'>Approved automatically</td></tr></table></td></tr>",
+          "<tr><td style='padding:10px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;color:#1F1A1C;'>Sick time approved automatically</td></tr>",
+          "<tr><td style='padding:14px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#1F1A1C;'>Hello @{triggerBody()?['Supervisor2/DisplayName']},<br><br>The following request for Sick leave for @{triggerBody()?['Requestor3/DisplayName']} has been automatically approved:</td></tr>",
+          "<tr><td style='padding:22px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#6A0032' style='background-color:#6A0032;padding:11px 24px;border-radius:4px;'><a href='@{outputs('App_URL')}&i=@{triggerBody()?['ID']}' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#FFFFFF;text-decoration:none;'>Open request</a></td></tr></table></td></tr>",
+          "<tr><td style='padding:8px 28px 26px 28px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td colspan='2' style='padding:18px 0 6px 0;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:0.6px;text-transform:uppercase;color:#6A0032;'>Details</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Requestor</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{triggerBody()?['Requestor3/DisplayName']}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Start Date</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{convertFromUtc(triggerBody()?['Start_x0020_Time'], 'Eastern Standard Time', 'g')}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>End Date</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{convertFromUtc(triggerBody()?['End_x0020_Time'], 'Eastern Standard Time', 'g')}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Time Type</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{triggerBody()?['Time_x0020_Type/Value']}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Employee Comments</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{triggerBody()?['Employee_x0020_Comments']}</td></tr>",
+          "</table></td></tr></table></td></tr></table></td></tr></table>"
+        ],
+        "Importance": "Normal"
+      }
+    ]
+  },
+  "Supervisor Approved": {
+    "Updates": {
+      "WorkflowStep": "Approved"
+    },
+    "Notifications": [
+      {
+        "To": "@{triggerBody()?['Requestor3/Email']}",
+        "CC": "",
+        "BCC": "",
+        "Subject": "Your Time Off Request for @{convertFromUtc(triggerBody()?['Start_x0020_Time'], 'Eastern Standard Time', 'd')} - Approved",
+        "Body": [
+          "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#F6F3F4' style='background-color:#F6F3F4;'><tr><td align='center' style='padding:24px 12px;'><table role='presentation' width='600' cellpadding='0' cellspacing='0' border='0' style='width:600px;max-width:100%;'><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;padding:16px 28px;border:1px solid #DDD5D8;border-bottom:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'><tr><td style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#6A0032;'>Time Off Request</td><td align='right' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;color:#756C70;'>Center for Charter Schools</td></tr></table></td></tr><tr><td bgcolor='#FFC82E' height='4' style='background-color:#FFC82E;height:4px;line-height:4px;font-size:0;'>&nbsp;</td></tr><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;border:1px solid #DDD5D8;border-top:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td style='padding:24px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#E7F4EC' style='background-color:#E7F4EC;padding:4px 12px;border-radius:12px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#1E7B46;'>Approved</td></tr></table></td></tr>",
+          "<tr><td style='padding:10px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;color:#1F1A1C;'>Your time off request was approved</td></tr>",
+          "<tr><td style='padding:14px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#1F1A1C;'>Hello @{triggerBody()?['Requestor3/DisplayName']},<br><br>Your time off request was approved by @{triggerBody()?['Supervisor2/DisplayName']}.</td></tr>",
+          "<tr><td style='padding:8px 28px 26px 28px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Supervisor Comments</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{Coalesce(triggerBody()?['Supervisor_x0020_Comments'], 'N/A')}</td></tr>",
+          "</table></td></tr></table></td></tr></table></td></tr></table>"
+        ],
+        "Importance": "Normal"
+      }
+    ]
+  },
+  "Supervisor Denied": {
+    "Updates": {
+      "WorkflowStep": "Denied"
+    },
+    "Notifications": [
+      {
+        "To": "@{triggerBody()?['Requestor3/Email']}",
+        "CC": "",
+        "BCC": "",
+        "Subject": "Your Time Off Request for @{convertFromUtc(triggerBody()?['Start_x0020_Time'], 'Eastern Standard Time', 'd')} - Denied",
+        "Body": [
+          "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#F6F3F4' style='background-color:#F6F3F4;'><tr><td align='center' style='padding:24px 12px;'><table role='presentation' width='600' cellpadding='0' cellspacing='0' border='0' style='width:600px;max-width:100%;'><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;padding:16px 28px;border:1px solid #DDD5D8;border-bottom:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'><tr><td style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#6A0032;'>Time Off Request</td><td align='right' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;color:#756C70;'>Center for Charter Schools</td></tr></table></td></tr><tr><td bgcolor='#FFC82E' height='4' style='background-color:#FFC82E;height:4px;line-height:4px;font-size:0;'>&nbsp;</td></tr><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;border:1px solid #DDD5D8;border-top:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td style='padding:24px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#FDECEA' style='background-color:#FDECEA;padding:4px 12px;border-radius:12px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#B42318;'>Denied</td></tr></table></td></tr>",
+          "<tr><td style='padding:10px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;color:#1F1A1C;'>Your time off request was denied</td></tr>",
+          "<tr><td style='padding:14px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#1F1A1C;'>Hello @{triggerBody()?['Requestor3/DisplayName']},<br><br>Your time off request was denied by @{triggerBody()?['Supervisor2/DisplayName']}.</td></tr>",
+          "<tr><td style='padding:8px 28px 26px 28px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Supervisor Comments</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{Coalesce(triggerBody()?['Supervisor_x0020_Comments'], 'N/A')}</td></tr>",
+          "</table></td></tr></table></td></tr></table></td></tr></table>"
+        ],
+        "Importance": "Normal"
+      }
+    ]
+  },
+  "Resubmitted": {
+    "Updates": {
+      "WorkflowStep": "Pending Review"
+    },
+    "Notifications": [
+      {
+        "To": "@{triggerBody()?['Supervisor2/Email']}",
+        "CC": "",
+        "BCC": "",
+        "Subject": "Time Off Request for @{triggerBody()?['Requestor3/DisplayName']} - Changed",
+        "Body": [
+          "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#F6F3F4' style='background-color:#F6F3F4;'><tr><td align='center' style='padding:24px 12px;'><table role='presentation' width='600' cellpadding='0' cellspacing='0' border='0' style='width:600px;max-width:100%;'><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;padding:16px 28px;border:1px solid #DDD5D8;border-bottom:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'><tr><td style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#6A0032;'>Time Off Request</td><td align='right' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;color:#756C70;'>Center for Charter Schools</td></tr></table></td></tr><tr><td bgcolor='#FFC82E' height='4' style='background-color:#FFC82E;height:4px;line-height:4px;font-size:0;'>&nbsp;</td></tr><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;border:1px solid #DDD5D8;border-top:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td style='padding:24px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#E8F0FA' style='background-color:#E8F0FA;padding:4px 12px;border-radius:12px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#1D5FA8;'>Needs your approval</td></tr></table></td></tr>",
+          "<tr><td style='padding:10px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;color:#1F1A1C;'>Time off request changed</td></tr>",
+          "<tr><td style='padding:14px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#1F1A1C;'>Hello @{triggerBody()?['Supervisor2/DisplayName']},<br><br>@{triggerBody()?['Requestor3/DisplayName']} changed a time off request that was already submitted.  Please review the request again and complete the approval.</td></tr>",
+          "<tr><td style='padding:22px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#6A0032' style='background-color:#6A0032;padding:11px 24px;border-radius:4px;'><a href='@{outputs('App_URL')}&i=@{triggerBody()?['ID']}' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#FFFFFF;text-decoration:none;'>Open request</a></td></tr></table></td></tr>",
+          "<tr><td style='padding:8px 28px 26px 28px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td colspan='2' style='padding:18px 0 6px 0;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:0.6px;text-transform:uppercase;color:#6A0032;'>Details</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Requestor</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{triggerBody()?['Requestor3/DisplayName']}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Start Date</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{convertFromUtc(triggerBody()?['Start_x0020_Time'], 'Eastern Standard Time', 'g')}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>End Date</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{convertFromUtc(triggerBody()?['End_x0020_Time'], 'Eastern Standard Time', 'g')}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Time Type</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{triggerBody()?['Time_x0020_Type/Value']}</td></tr>",
+          "</table></td></tr></table></td></tr></table></td></tr></table>"
+        ],
+        "Importance": "Normal"
+      }
+    ]
+  },
+  "Edited": {
+    "Updates": {
+      "WorkflowStep": "@{if(equals(triggerBody()?['Approval/Value'], 'Under Review'), 'Pending Review', triggerBody()?['Approval/Value'])}"
+    },
+    "Notifications": [
+      {
+        "To": "@{triggerBody()?['Requestor3/Email']}",
+        "CC": "",
+        "BCC": "",
+        "Subject": "Your Time Off Request for @{convertFromUtc(triggerBody()?['Start_x0020_Time'], 'Eastern Standard Time', 'd')} - Changed",
+        "Body": [
+          "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#F6F3F4' style='background-color:#F6F3F4;'><tr><td align='center' style='padding:24px 12px;'><table role='presentation' width='600' cellpadding='0' cellspacing='0' border='0' style='width:600px;max-width:100%;'><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;padding:16px 28px;border:1px solid #DDD5D8;border-bottom:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'><tr><td style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#6A0032;'>Time Off Request</td><td align='right' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;color:#756C70;'>Center for Charter Schools</td></tr></table></td></tr><tr><td bgcolor='#FFC82E' height='4' style='background-color:#FFC82E;height:4px;line-height:4px;font-size:0;'>&nbsp;</td></tr><tr><td bgcolor='#FFFFFF' style='background-color:#FFFFFF;border:1px solid #DDD5D8;border-top:0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td style='padding:24px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#F6E9EE' style='background-color:#F6E9EE;padding:4px 12px;border-radius:12px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#6A0032;'>Changed</td></tr></table></td></tr>",
+          "<tr><td style='padding:10px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;color:#1F1A1C;'>Your time off request was changed</td></tr>",
+          "<tr><td style='padding:14px 28px 0 28px;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#1F1A1C;'>Hello @{triggerBody()?['Requestor3/DisplayName']},<br><br>Your time off request was changed by @{triggerBody()?['Editor/DisplayName']}.  Its status is still @{triggerBody()?['Approval/Value']}; no new approval is needed.</td></tr>",
+          "<tr><td style='padding:22px 28px 0 28px;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#6A0032' style='background-color:#6A0032;padding:11px 24px;border-radius:4px;'><a href='@{outputs('App_URL')}&i=@{triggerBody()?['ID']}' style='font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#FFFFFF;text-decoration:none;'>Open request</a></td></tr></table></td></tr>",
+          "<tr><td style='padding:8px 28px 26px 28px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>",
+          "<tr><td colspan='2' style='padding:18px 0 6px 0;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:0.6px;text-transform:uppercase;color:#6A0032;'>Details</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Requestor</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{triggerBody()?['Requestor3/DisplayName']}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Start Date</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{convertFromUtc(triggerBody()?['Start_x0020_Time'], 'Eastern Standard Time', 'g')}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>End Date</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{convertFromUtc(triggerBody()?['End_x0020_Time'], 'Eastern Standard Time', 'g')}</td></tr>",
+          "<tr><td width='170' valign='top' style='padding:8px 12px 8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:13px;color:#5E5559;'>Time Type</td><td valign='top' style='padding:8px 0;border-bottom:1px solid #DDD5D8;font-family:Segoe UI,Arial,Helvetica,sans-serif;font-size:14px;color:#1F1A1C;'>@{triggerBody()?['Time_x0020_Type/Value']}</td></tr>",
+          "</table></td></tr></table></td></tr></table></td></tr></table>"
+        ],
+        "Importance": "Normal"
+      }
+    ]
+  },
+  "Default": {
+    "Updates": null,
+    "Notifications": []
+  }
+}
