@@ -1,0 +1,16 @@
+Full Test Config values for UAT with the configured people as recipients
+(Dev entry as in the export of 11 Dec; UAT entry changed. Paste each as the Current value of the variable.)
+
+Flow Mode of all three (School Activity Log Flow Mode, Time Off Request Flow Mode, BD Minutes Flow Mode):
+UAT
+
+School Activity Log Test Config  (Dev entry taken from the current value in the export):
+{"Dev":{"Prefix":"Dev - ","To":"cso-sharepoint@cmich.edu","CC":""},"UAT":{"Prefix":"UAT - ","CC":""}}
+
+Time Off Request Test Config  (Dev entry taken from the current value in the export):
+{"Dev":{"Prefix":"Dev - ","To":"cso-sharepoint@cmich.edu","CC":""},"UAT":{"Prefix":"UAT - "}}
+
+BD Minutes Test Config  (Dev entry taken from the default value in the export (no current value was exported)):
+{"Dev":{"Prefix":"Dev - ","To":"cso-sharepoint@cmich.edu","CC":""},"UAT":{"Prefix":"UAT - ","To":"","CC":""}}
+
+After saving a variable, turn its flow off and on again.
