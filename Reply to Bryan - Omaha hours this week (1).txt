@@ -1,0 +1,9 @@
+Got it, I'll leave Trade Approval out. For the current in-scope workflows I'd need about 8 hours this week:
+
+- Meeting prep (walkthrough of the in-scope workflows and the 11 questions): 1 h
+- Client meetings: 2 h (assuming two 1-hour sessions, or one longer session with both Rodney and Greg)
+- Follow-up after the meetings (writing up the answers, chasing anything left open): 1 h
+- Checks on the legacy sites and Kyle's HR flows that the client can't answer for us (workflow associations, list forms, run history): 2 h
+- Updating and reissuing the estimate with confirmed hours: 2 h
+
+One caveat: if the client wants the six UserRecons workflows converted (question 3), they would need their own review before I can estimate them, same as Trade Approval, so that is not in the 8 hours.
