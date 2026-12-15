@@ -1,0 +1,41 @@
+Subject: Center for Charter Schools forms: hours per application, 30 November to 11 December
+
+Hi,
+
+As requested, here is the time I worked on each application over the past two weeks (30 November to 11 December). Each figure covers the application and its flow, and matches the lines on my timesheet.
+
+Academy Insurance: 5 h
+Interface and save logic rebuilt, display of the minimum coverage amounts, app updates and finalization.
+
+School Activity Log / Academy Log (includes Chronology Log): 12.5 h
+Activity and Chronology forms rebuilt and then combined into a single form over three lists, list forms prepared, notification flow designed and built, testing and updates.
+
+Time Off Request: 14.75 h
+Form and save logic rebuilt, administrators panel, start and end time entry, approval changes, lead notification flow, testing and corrections.
+
+BD Minutes Review: 9 h
+App rebuilt on the selected design, checklist manager, notification analysis, notification flow design, development and testing.
+
+ESP Agreements: 3.25 h
+Design, build and verification of the new app.
+
+Lease Review: 3.25 h
+Design, build and verification of the new app.
+
+Total on the applications: 47.75 h
+
+ESP Agreements and Lease Review were worked on and logged together, so I divided those lines equally between the two.
+
+The remaining hours went to work that is not tied to a single application:
+
+- Analysis of the existing applications and their flows, process diagrams and the assessment document
+- Meetings and client questions, including the findings meeting, the client meeting and client discovery
+- Work shared by the applications: common design, list forms, flow connections and notification email templates
+- Project plan and estimates
+- End-to-end testing, tester access setup, and the client testing handover and demos
+- Test guides and user guides for each application
+- Estimates for Tenaska SP16 Omaha Farm, which is a separate project
+
+All of these are itemized on my timesheet. I can provide the hours for any of them if you need them.
+
+Kind regards,
